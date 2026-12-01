@@ -11,7 +11,7 @@ import { Text } from '@/components/ui/text';
 import { DateField, TimeField } from '@/components/ui/date-field';
 import { SelectSheet } from '@/components/ui/select-sheet';
 import { TextField } from '@/components/ui/text-field';
-import { BUDGETS, COMPANIONS, INTERESTS } from '@/features/profile/options';
+import { BUDGETS, INTERESTS, TRIP_COMPANIONS } from '@/features/profile/options';
 import { useFlightLookup } from '@/features/travel/flight-lookup';
 import { currentLanguage } from '@/i18n';
 import { currencyOption } from '@/lib/currency-label';
@@ -173,10 +173,15 @@ export function TripQuestions({ value, onChange, tripStart, tripEnd, errors, ask
       )}
 
       <Group label={t('tripQuestions.companion')}>
-        {COMPANIONS.map((c) => (
+        {TRIP_COMPANIONS.map((c) => (
           <Chip key={c.value} icon={c.icon} label={t(`companion.${c.value}`)} selected={value.companion === c.value} onPress={() => set({ companion: c.value })} />
         ))}
       </Group>
+      {value.companion === 'school' && (
+        <Text variant="caption" color="textSecondary">
+          {t('tripQuestions.schoolHint')}
+        </Text>
+      )}
 
       <Group label={t('tripQuestions.budget')}>
         {BUDGETS.map((b) => (

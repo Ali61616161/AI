@@ -20,7 +20,10 @@ import nl from './locales/nl.json';
 import pl from './locales/pl.json';
 import hi from './locales/hi.json';
 import id from './locales/id.json';
+import { Features } from '@/config/features';
+
 import { FALLBACK_LANGUAGE, isRTL, isSupportedLanguage, type LanguageCode } from './languages';
+import { neutralizeLimitTexts } from './neutral-limits';
 
 export const resources = {
   tr: { translation: tr },
@@ -40,6 +43,11 @@ export const resources = {
   hi: { translation: hi },
   id: { translation: id },
 } as const;
+
+// Ücretli plan arayüzü kapalıyken sınır metinlerindeki "Pro'ya geç / ücretsiz plan" ifadeleri nötr metinle değişir.
+if (!Features.monetization) {
+  for (const { translation } of Object.values(resources)) neutralizeLimitTexts(translation as unknown as Parameters<typeof neutralizeLimitTexts>[0]);
+}
 
 // Uygulamaya özel bir i18next örneği; global varsayılan örnekle karışmaz.
 // eslint-disable-next-line import/no-named-as-default-member

@@ -2,6 +2,7 @@ import { assert, assertEquals, assertStringIncludes } from 'jsr:@std/assert@1';
 
 import {
   buildItineraryPrompt,
+  COMPANION_RULES,
   datesBetween,
   fixedItemsByDate,
   minutesInDay,
@@ -279,4 +280,10 @@ Deno.test('ulaşım türü: araba park uyarısı, tren/otobüs/gemide havaliman�
   assertEquals(tripTimingRules({ ...timing, travel_modes: ['flight'] }, dates).length, 2);
   assertEquals(tripTimingRules({ ...timing, travel_modes: ['undecided'] }, dates).length, 2);
   assertEquals(tripTimingRules({ ...timing }, dates).length, 2);
+});
+
+Deno.test('okul gezisi: program sabit, yalnız boş zaman güvenli önerilerle doldurulur', () => {
+  const rule = COMPANION_RULES.school;
+  assert(rule.includes('never move'), 'okul programı taşınmamalı');
+  assert(/no bars, clubs, alcohol/.test(rule), 'gece hayatı/alkol önerilmemeli');
 });

@@ -3,6 +3,8 @@ import { useEffect } from 'react';
 import { Platform } from 'react-native';
 import mobileAds, { AdsConsent, MaxAdContentRating } from 'react-native-google-mobile-ads';
 
+import { Features } from '@/config/features';
+
 import { useAdsStore } from './ads-store';
 import { useIsFreePlan } from './use-show-ads';
 
@@ -18,7 +20,8 @@ export function useAdsBootstrap() {
   const setReady = useAdsStore((s) => s.setReady);
 
   useEffect(() => {
-    if (!free || started) return;
+    // Reklamlar kapalıyken onay formu ve Apple takip izni de istenmez (takip yoksa izin istenmemeli).
+    if (!Features.monetization || !free || started) return;
     started = true;
     (async () => {
       try {

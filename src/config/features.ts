@@ -16,4 +16,11 @@ export const Features = {
   social: true,
   /** Arkadaşını davet et. */
   referral: false,
+  /**
+   * Ücretli plan (Pro/Trip Pass) ve reklam arayüzü. Kapalıyken paywall, yükselt düğmeleri, plan kartı, reklamlar ve
+   * "reklam izle +1 hak" hiçbir yerde görünmez; sınır dolunca nötr "bugünkü sınır doldu" metni çıkar. Kod yerinde durur.
+   */
+  monetization: false,
+  /** Okul / grup gezisi seçeneği ("Kiminle?" sorusunda). Geçici; kapatınca seçenek görünmez, kayıtlı seyahatler çalışır. */
+  schoolTrips: true,
 } as const;

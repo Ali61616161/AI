@@ -119,7 +119,7 @@ export const EXTRACTION_RESPONSE_SCHEMA = {
   required: ['document_type', 'items'],
 };
 
-export const EXTRACTION_PROMPT = `You read travel documents: flight tickets, boarding passes, e-tickets, hotel or apartment bookings, train, bus and ferry tickets, car rentals and event tickets. The document may be in any language, and it may be a screenshot of an airline or booking app.
+export const EXTRACTION_PROMPT = `You read travel documents: flight tickets, boarding passes, e-tickets, hotel or apartment bookings, train, bus and ferry tickets, car rentals, event tickets and school or group trip programs. The document may be in any language, and it may be a screenshot of an airline or booking app.
 
 Extract every reservation in it as structured data:
 - One item per flight segment (a connecting flight is two items), per hotel stay, per train, bus or ferry ride, per rental, per event ticket.
@@ -131,7 +131,8 @@ Extract every reservation in it as structured data:
 - Write city names in English and country codes as ISO 3166-1 alpha-2.
 - Copy booking references, PNRs, flight numbers and codes character by character exactly as printed. Never add, complete or guess characters. A PNR is usually 6 characters; if what is printed is shorter or longer, copy what is printed and lower the confidence.
 - Never invent data that is not on the document. Use null when something is missing and give low confidence when you are unsure (blurry, cut off, ambiguous).
-- If the document is not a travel reservation, return document_type "other" and an empty items array.`;
+- The document can also be the official program or schedule of a school, class, workshop, exchange or group trip (often a table or list of days and times). Then extract every scheduled activity that has a date and a start time as its own "event" item: title = the activity as written, start/end = its times, place = the venue name, address and city when given. Meals, free time and travel to the hotel without a place are not items. Use the trip's city when the venue's city is not written.
+- If the document is neither a travel reservation nor a trip program, return document_type "other" and an empty items array.`;
 
 /** İstemin sonuna bugünün tarihini ekler: yılı yazmayan belgelerde doğru yılı seçmek için gerekli. */
 export function buildExtractionPrompt(today: string, kind: 'file' | 'text' = 'file'): string {

@@ -4,10 +4,7 @@ import { StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import { Button } from '@/components/ui/button';
-import { Card } from '@/components/ui/card';
-import { Chip } from '@/components/ui/chip';
 import { Text } from '@/components/ui/text';
-import { PlaceMeta } from '@/features/places/place-row';
 import type { PlanItemRow } from '@/features/trips/queries';
 import { formatTime } from '@/lib/format';
 import { Radius, Spacing } from '@/theme/tokens';
@@ -79,42 +76,36 @@ export function LiveHero({ stop, index, total, status, nowMs, timezone, etaMin, 
           ? { title: t('live.act.undo'), icon: 'arrow-undo' as const, onPress: onUndo }
           : { title: t('live.act.go'), icon: 'navigate' as const, onPress: onGo };
 
-  return (
-    <Card variant="glow" padding={Spacing.lg}>
-      <View style={styles.head}>
-        {actions && (
-          <View style={[styles.badge, { backgroundColor: tone }]}>
-            <Text variant="caption" style={{ color: colors.onPrimary, fontWeight: '800' }}>
-              {t(`live.status.${status}`)}
-            </Text>
-          </View>
-        )}
-        <Text variant="caption" color="textMuted">
-          {index + 1}/{total}
-        </Text>
-        {stop.is_locked && <Ionicons name="lock-closed" size={13} color={colors.textMuted} />}
-      </View>
+  // Tek büyük düğme: bugünün planında akışı ilerletir; okuma modunda (başka gün) yol tarifini açar.
+  const main = actions ? primary : { title: t('route.howToGet'), icon: 'navigate' as const, onPress: onDirections };
 
-      <Text variant="title" numberOfLines={2} style={status === 'skipped' ? styles.strike : undefined}>
-        {stop.title}
-      </Text>
-      <Text variant="caption" color="textSecondary" numberOfLines={1}>
-        {[start && end ? `${start} – ${end}` : start, stop.address].filter(Boolean).join(' · ')}
-      </Text>
-      {stop.rating !== null && <PlaceMeta rating={stop.rating} ratingCount={stop.rating_count} priceLevel={null} distanceM={null} />}
+  return (
+    <View style={styles.card}>
+      <View style={styles.head}>
+        <View style={[styles.num, { backgroundColor: tone }]}>
+          <Text variant="caption" style={{ color: colors.onPrimary, fontWeight: '800' }}>
+            {index + 1}
+          </Text>
+        </View>
+        <View style={styles.flex}>
+          <Text variant="subtitle" numberOfLines={1} style={status === 'skipped' ? styles.strike : undefined}>
+            {stop.title}
+          </Text>
+          <Text variant="caption" color="textSecondary" numberOfLines={1}>
+            {[actions ? t(`live.status.${status}`) : null, start && end ? `${start} – ${end}` : start, `${index + 1}/${total}`].filter(Boolean).join(' · ')}
+          </Text>
+        </View>
+        {stop.is_locked && <Ionicons name="lock-closed" size={14} color={colors.textMuted} />}
+      </View>
 
       {(when || etaMin !== null || leave !== null) && status !== 'done' && status !== 'skipped' && (
         <View style={styles.pills}>
-          {when && (
-            <View style={[styles.pill, { backgroundColor: colors.surfaceMuted }]}>
-              <Ionicons name="time-outline" size={14} color={colors.textSecondary} />
-              <Text variant="caption">{when}</Text>
-            </View>
-          )}
           {etaMin !== null && status !== 'here' && (
             <View style={[styles.pill, { backgroundColor: colors.surfaceMuted }]}>
-              <Ionicons name={MODE_ICON[etaMode]} size={14} color={colors.textSecondary} />
-              <Text variant="caption">{t('live.strip.eta', { min: etaMin })}</Text>
+              <Ionicons name={MODE_ICON[etaMode]} size={14} color={colors.text} />
+              <Text variant="caption" style={styles.bold}>
+                {t('live.strip.eta', { min: etaMin })}
+              </Text>
             </View>
           )}
           {leave !== null && (
@@ -124,40 +115,48 @@ export function LiveHero({ stop, index, total, status, nowMs, timezone, etaMin, 
               </Text>
             </View>
           )}
+          {when && (
+            <View style={[styles.pill, { backgroundColor: colors.surfaceMuted }]}>
+              <Ionicons name="time-outline" size={14} color={colors.textSecondary} />
+              <Text variant="caption">{when}</Text>
+            </View>
+          )}
         </View>
       )}
 
       {extra}
 
-      {actions && <Button title={primary.title} icon={primary.icon} onPress={primary.onPress} style={styles.primary} />}
-      <View style={styles.row}>
-        {actions && status !== 'done' && status !== 'skipped' && <Chip icon="play-skip-forward-outline" label={t('live.guidance.skip')} onPress={onSkip} />}
-        {actions && (status === 'next' || status === 'now' || status === 'later' || status === 'past') && <Chip icon="location-outline" label={t('live.act.here')} onPress={onArrive} />}
-        <Chip icon="navigate-outline" label={t('route.howToGet')} onPress={onDirections} />
-        {onDetails && <Chip icon="images-outline" label={t('place.details')} onPress={onDetails} />}
+      <Button title={main.title} icon={main.icon} onPress={main.onPress} style={styles.primary} />
+      <View style={styles.links}>
+        {actions && status !== 'done' && status !== 'skipped' && (
+          <Text variant="caption" color="textSecondary" onPress={onSkip} accessibilityRole="button" style={styles.link}>
+            {t('live.guidance.skip')}
+          </Text>
+        )}
+        {onDetails && (
+          <Text variant="caption" color="textSecondary" onPress={onDetails} accessibilityRole="button" style={styles.link}>
+            {t('place.details')}
+          </Text>
+        )}
+        <Text variant="caption" color="textMuted" numberOfLines={1} style={styles.flex}>
+          {following ? t('live.hero.after', { title: following.title, time: following.starts_at ? formatTime(following.starts_at, timezone) : '–' }) : t('live.hero.lastStop')}
+        </Text>
       </View>
-
-      {following ? (
-        <Text variant="caption" color="textMuted" numberOfLines={1} style={styles.after}>
-          {t('live.hero.after', { title: following.title, time: following.starts_at ? formatTime(following.starts_at, timezone) : '–' })}
-        </Text>
-      ) : (
-        <Text variant="caption" color="textMuted" style={styles.after}>
-          {t('live.hero.lastStop')}
-        </Text>
-      )}
-    </Card>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
-  head: { flexDirection: 'row', alignItems: 'center', gap: Spacing.sm, marginBottom: Spacing.xs },
-  badge: { paddingHorizontal: Spacing.sm, paddingVertical: 2, borderRadius: Radius.pill },
+  card: { gap: Spacing.sm },
+  flex: { flex: 1 },
+  head: { flexDirection: 'row', alignItems: 'center', gap: Spacing.md },
+  num: { width: 30, height: 30, borderRadius: 15, alignItems: 'center', justifyContent: 'center' },
   strike: { textDecorationLine: 'line-through' },
-  pills: { flexDirection: 'row', flexWrap: 'wrap', gap: Spacing.sm, marginTop: Spacing.sm },
+  pills: { flexDirection: 'row', flexWrap: 'wrap', gap: Spacing.sm },
   pill: { flexDirection: 'row', alignItems: 'center', gap: 4, paddingHorizontal: Spacing.sm, paddingVertical: 4, borderRadius: Radius.pill },
   pillText: { color: '#FFFFFF', fontWeight: '700' },
-  primary: { marginTop: Spacing.md },
-  row: { flexDirection: 'row', flexWrap: 'wrap', gap: Spacing.sm, marginTop: Spacing.sm },
-  after: { marginTop: Spacing.sm },
+  bold: { fontWeight: '700' },
+  primary: { marginTop: Spacing.xs },
+  links: { flexDirection: 'row', alignItems: 'center', gap: Spacing.lg },
+  link: { textDecorationLine: 'underline' },
 });

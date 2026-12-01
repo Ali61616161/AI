@@ -127,7 +127,7 @@ export default function ProfileScreen() {
         )}
       </Card>
 
-      {session && (
+      {session && Features.monetization && (
         <Card variant={isPro ? 'glass' : 'gradient'} onPress={() => router.push('/paywall')} accessibilityLabel={t('paywall.currentPlan', { plan: t(`paywall.plans.${plan ?? 'free'}` as 'paywall.plans.free') })}>
           <View style={styles.identity}>
             <View style={[styles.planIcon, { backgroundColor: isPro ? colors.surfaceMuted : 'rgba(255,255,255,0.2)' }]}>
@@ -218,7 +218,7 @@ export default function ProfileScreen() {
           <ListRow icon="shield-checkmark-outline" label={t('legal.privacy')} onPress={() => router.push({ pathname: '/legal', params: { doc: 'privacy' } })} />
           <ListRow icon="document-text-outline" label={t('legal.terms')} onPress={() => router.push({ pathname: '/legal', params: { doc: 'terms' } })} />
           <ListRow icon="reader-outline" label={t('legal.kvkk')} onPress={() => router.push({ pathname: '/legal', params: { doc: 'kvkk' } })} />
-          {adPrivacyOptionsAvailable && !isPro && <ListRow icon="megaphone-outline" label={t('ads.privacyOptions')} onPress={openAdPrivacyOptions} />}
+          {Features.monetization && adPrivacyOptionsAvailable && !isPro && <ListRow icon="megaphone-outline" label={t('ads.privacyOptions')} onPress={openAdPrivacyOptions} />}
           <ListRow icon="log-out-outline" label={t('profile.signOut')} onPress={confirmSignOut} />
           {session && isSupabaseConfigured() && (
             <ListRow icon="trash-outline" label={t('profile.deleteAccount')} danger onPress={() => setConfirmDelete(true)} />

@@ -1842,7 +1842,7 @@ export type Database = {
     };
     Enums: {
       budget_tier: 'low' | 'mid' | 'lux';
-      companion_type: 'solo' | 'couple' | 'family' | 'friends';
+      companion_type: 'solo' | 'couple' | 'family' | 'friends' | 'school';
       consent_type: 'terms' | 'privacy' | 'location' | 'social_matching' | 'id_verification' | 'marketing';
       document_status: 'uploaded' | 'processing' | 'parsed' | 'confirmed' | 'failed';
       expense_category: 'food' | 'transport' | 'accommodation' | 'activity' | 'shopping' | 'other';
@@ -1989,7 +1989,7 @@ export const Constants = {
   public: {
     Enums: {
       budget_tier: ['low', 'mid', 'lux'],
-      companion_type: ['solo', 'couple', 'family', 'friends'],
+      companion_type: ['solo', 'couple', 'family', 'friends', 'school'],
       consent_type: ['terms', 'privacy', 'location', 'social_matching', 'id_verification', 'marketing'],
       document_status: ['uploaded', 'processing', 'parsed', 'confirmed', 'failed'],
       expense_category: ['food', 'transport', 'accommodation', 'activity', 'shopping', 'other'],

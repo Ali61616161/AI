@@ -109,7 +109,9 @@
     "family": "Rodzina z dziećmi",
     "family_desc": "Miejsca przyjazne dzieciom, spokojne tempo",
     "friends": "Z przyjaciółmi",
-    "friends_desc": "Zajęcia grupowe i życie nocne"
+    "friends_desc": "Zajęcia grupowe i życie nocne",
+    "school": "Wycieczka szkolna / grupowa",
+    "school_desc": "Najważniejszy jest program szkoły"
   },
   "budget": {
     "low": "Niski (backpacker)",
@@ -1805,7 +1807,8 @@
     "flightInvalid": "Użyj formatu TK 1861",
     "flightChecking": "Szukam lotu…",
     "flightFound": "{{from}} → {{to}} · {{dep}} – {{arr}}",
-    "flightNotFound": "Nie znaleziono lotu. Możesz kontynuować i dodać bilet później."
+    "flightNotFound": "Nie znaleziono lotu. Możesz kontynuować i dodać bilet później.",
+    "schoolHint": "Masz program od szkoły (PDF lub zdjęcie)? Dodaj go przez „Prześlij bilet lub hotel”, a Yola ułoży dni wokół niego. Bez programu plan zostaje pusty; poproś asystenta o pomysły, kiedy chcesz."
   },
   "flex": {
     "other": "Inne",
@@ -2078,5 +2081,14 @@
     "a6": "Subskrypcjami zarządza się w App Store: Ustawienia → twoje Apple ID → Subskrypcje. Usunięcie konta nie anuluje subskrypcji, więc najpierw anuluj ją tam.",
     "a7": "Profil → Usuń konto. Konto, podróże, dokumenty i wiadomości zostaną trwale usunięte.",
     "a8": "Nie. To ogólne wskazówki przygotowane z pomocą AI; przed podróżą zawsze potwierdź je w ambasadzie lub na oficjalnej stronie rządowej."
+  },
+  "limits": {
+    "daily": "Osiągnięto dzisiejszy limit dla tej funkcji. Spróbuj jutro.",
+    "weekly": "Osiągnięto limit tego tygodnia dla tej funkcji. Spróbuj w przyszłym tygodniu.",
+    "truncated": "Na razie zaplanowano tylko pierwsze dni podróży. Kolejne przystanki możesz dodać z asystentem.",
+    "translationsLeft": "Pozostałe tłumaczenia na dziś: {{count}}",
+    "voiceLeft": "Pozostały czas rozmowy na dziś: {{minutes}}:{{seconds}}",
+    "shareUnavailable": "Udostępnianie nie jest jeszcze dostępne na twoim koncie.",
+    "faq": "Tak, Yola jest darmowa. Niektóre funkcje (planowanie z AI, tłumaczenie, wyszukiwanie miejsc) mają limity dzienne lub tygodniowe, aby usługa działała szybko."
   }
 }

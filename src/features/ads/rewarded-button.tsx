@@ -6,6 +6,7 @@ import { useRewardedAd } from 'react-native-google-mobile-ads';
 import { useTranslation } from 'react-i18next';
 
 import { Tap } from '@/components/ui/tap';
+import { Features } from '@/config/features';
 import { Text } from '@/components/ui/text';
 import { haptic } from '@/lib/haptics';
 import { getSupabase } from '@/lib/supabase';
@@ -27,7 +28,11 @@ async function dailyLimit(feature: RewardableFeature): Promise<number | null> {
  * Günlük hak dolunca "Reklam izle, +1 hak". Hak, Google'ın sunucu doğrulaması
  * (ad-reward) ulaşınca verilir; düğme sunucuda limit artana kadar bekler.
  */
-export function RewardedButton({ feature, onRewarded }: { feature: RewardableFeature; onRewarded?: () => void }) {
+export function RewardedButton(props: { feature: RewardableFeature; onRewarded?: () => void }) {
+  return Features.monetization ? <RewardedButtonInner {...props} /> : null;
+}
+
+function RewardedButtonInner({ feature, onRewarded }: { feature: RewardableFeature; onRewarded?: () => void }) {
   const { t } = useTranslation();
   const { colors } = useTheme();
   const queryClient = useQueryClient();

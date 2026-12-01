@@ -109,7 +109,9 @@
     "family": "Family with kids",
     "family_desc": "Kid-friendly places, a relaxed pace",
     "friends": "With friends",
-    "friends_desc": "Group activities and nightlife"
+    "friends_desc": "Group activities and nightlife",
+    "school": "School / group trip",
+    "school_desc": "Your school's program is the plan"
   },
   "budget": {
     "low": "Low (Backpacker)",
@@ -1729,7 +1731,8 @@
     "flightInvalid": "Use the format TK 1861",
     "flightChecking": "Looking up the flight…",
     "flightFound": "{{from}} → {{to}} · {{dep}} – {{arr}}",
-    "flightNotFound": "Flight not found. You can continue and add your ticket later."
+    "flightNotFound": "Flight not found. You can continue and add your ticket later.",
+    "schoolHint": "Have the school's program (PDF or photo)? Add it with “Upload ticket or hotel” and Yola builds the days around it. Without a program the plan stays empty; ask the assistant whenever you want ideas."
   },
   "flex": {
     "other": "Other",
@@ -2000,5 +2003,14 @@
     "a6": "Subscriptions are managed in the App Store: Settings → your Apple ID → Subscriptions. Deleting your account does not cancel it, so cancel there first.",
     "a7": "Profile → Delete account. Your account, trips, documents and messages are permanently deleted.",
     "a8": "No. It is general guidance prepared with AI; always confirm with the embassy or an official government website before you travel."
+  },
+  "limits": {
+    "daily": "You've reached today's limit for this feature. Try again tomorrow.",
+    "weekly": "You've reached this week's limit for this feature. Try again next week.",
+    "truncated": "For now only the first days of your trip are planned. You can add more stops with the assistant.",
+    "translationsLeft": "Translations left today: {{count}}",
+    "voiceLeft": "Conversation time left today: {{minutes}}:{{seconds}}",
+    "shareUnavailable": "Sharing isn't available on your account yet.",
+    "faq": "Yes, Yola is free. Some features (AI planning, translation, place search) have daily or weekly limits to keep the service fast."
   }
 }

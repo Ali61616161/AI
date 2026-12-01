@@ -2,7 +2,7 @@
 import { localToUtcIso } from '../../../supabase/functions/_shared/documents.ts';
 import { normalizeFlightNumber, type FlightInfo } from '../../../supabase/functions/_shared/flight-status.ts';
 
-export type Companion = 'solo' | 'couple' | 'family' | 'friends';
+export type Companion = 'solo' | 'couple' | 'family' | 'friends' | 'school';
 export type BudgetChoice = 'low' | 'mid' | 'lux' | 'custom';
 export type LocalTransport = 'transit' | 'car' | 'mixed';
 /** Gidilen yere ulaşım türü; 'undecided' = henüz karar verilmedi. */

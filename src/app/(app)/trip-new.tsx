@@ -63,8 +63,10 @@ export default function NewTripScreen() {
       interests: answers.interests,
       answers,
     });
-    // Rota arka planda üretilir; tam ekran sayfa en az 10 sn gösterilir ve hazır seyahat doğrudan açılır.
-    router.replace({ pathname: '/trip-building', params: { tripId: id } });
+    // Okul / grup gezisinde plan kendiliğinden üretilmez: okulun programı belge olarak eklenince ya da kullanıcı
+    // istediğinde ("Rotamı oluştur") kurulur. Diğerlerinde rota arka planda üretilir ve hazır seyahat açılır.
+    if (answers.companion === 'school') router.replace({ pathname: '/trip/[id]', params: { id } });
+    else router.replace({ pathname: '/trip-building', params: { tripId: id } });
   }
 
   return (

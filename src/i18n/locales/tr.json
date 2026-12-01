@@ -109,7 +109,9 @@
     "family": "Aile / Çocuklu",
     "family_desc": "Çocuk dostu yerler, sakin tempo",
     "friends": "Arkadaşlarla",
-    "friends_desc": "Grup aktiviteleri ve gece hayatı"
+    "friends_desc": "Grup aktiviteleri ve gece hayatı",
+    "school": "Okul / grup gezisi",
+    "school_desc": "Okulun programı esas alınır"
   },
   "budget": {
     "low": "Düşük (Backpacker)",
@@ -1729,7 +1731,8 @@
     "flightInvalid": "TK 1861 biçiminde yaz",
     "flightChecking": "Uçuş aranıyor…",
     "flightFound": "{{from}} → {{to}} · {{dep}} – {{arr}}",
-    "flightNotFound": "Uçuş bulunamadı. Devam edip biletini sonra ekleyebilirsin."
+    "flightNotFound": "Uçuş bulunamadı. Devam edip biletini sonra ekleyebilirsin.",
+    "schoolHint": "Okulun programı (PDF veya fotoğraf) varsa “Bilet veya otel yükle” ile ekle, Yola günleri onun etrafında kurar. Program yoksa plan boş kalır; istediğinde asistandan öneri iste."
   },
   "flex": {
     "other": "Diğer",
@@ -2000,5 +2003,14 @@
     "a6": "Abonelik App Store'dan yönetilir: Ayarlar → Apple Kimliğin → Abonelikler. Hesabı silmek aboneliği iptal etmez, önce oradan iptal et.",
     "a7": "Profil → Hesabı sil. Hesabın, seyahatlerin, belgelerin ve mesajların kalıcı olarak silinir.",
     "a8": "Hayır. Bunlar yapay zekâ ile hazırlanmış genel bilgilerdir; seyahatten önce mutlaka büyükelçilik ya da resmî devlet sitesinden doğrula."
+  },
+  "limits": {
+    "daily": "Bu özellik için bugünkü sınıra ulaştın. Yarın tekrar dene.",
+    "weekly": "Bu özellik için bu haftaki sınıra ulaştın. Gelecek hafta tekrar dene.",
+    "truncated": "Şimdilik seyahatinin yalnızca ilk günleri planlandı. Asistanla daha fazla durak ekleyebilirsin.",
+    "translationsLeft": "Bugün kalan çeviri: {{count}}",
+    "voiceLeft": "Bugün kalan konuşma süresi: {{minutes}}:{{seconds}}",
+    "shareUnavailable": "Paylaşım hesabında henüz kullanılamıyor.",
+    "faq": "Evet, Yola ücretsiz. Hizmetin hızlı kalması için bazı özelliklerin (yapay zekâ planı, çeviri, yer arama) günlük veya haftalık sınırı var."
   }
 }

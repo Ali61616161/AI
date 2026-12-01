@@ -109,7 +109,9 @@
     "family": "Keluarga dengan anak",
     "family_desc": "Tempat ramah anak, tempo santai",
     "friends": "Bersama teman",
-    "friends_desc": "Aktivitas kelompok dan hiburan malam"
+    "friends_desc": "Aktivitas kelompok dan hiburan malam",
+    "school": "Perjalanan sekolah / grup",
+    "school_desc": "Program sekolah jadi acuan"
   },
   "budget": {
     "low": "Rendah (backpacker)",
@@ -1691,7 +1693,8 @@
     "flightInvalid": "Gunakan format TK 1861",
     "flightChecking": "Mencari penerbangan…",
     "flightFound": "{{from}} → {{to}} · {{dep}} – {{arr}}",
-    "flightNotFound": "Penerbangan tidak ditemukan. Kamu bisa lanjut dan menambahkan tiket nanti."
+    "flightNotFound": "Penerbangan tidak ditemukan. Kamu bisa lanjut dan menambahkan tiket nanti.",
+    "schoolHint": "Punya program dari sekolah (PDF atau foto)? Tambahkan lewat “Unggah tiket atau hotel”, lalu Yola menyusun hari-hari di sekitarnya. Tanpa program, rencana tetap kosong; minta ide ke asisten kapan saja."
   },
   "flex": {
     "other": "Lainnya",
@@ -1961,5 +1964,14 @@
     "a6": "Langganan dikelola di App Store: Pengaturan → Apple ID-mu → Langganan. Menghapus akun tidak membatalkan langganan, jadi batalkan di sana lebih dulu.",
     "a7": "Profil → Hapus akun. Akun, perjalanan, dokumen, dan pesanmu dihapus permanen.",
     "a8": "Bukan. Ini panduan umum yang disusun dengan AI; selalu konfirmasi ke kedutaan atau situs resmi pemerintah sebelum bepergian."
+  },
+  "limits": {
+    "daily": "Kamu sudah mencapai batas hari ini untuk fitur ini. Coba lagi besok.",
+    "weekly": "Kamu sudah mencapai batas minggu ini untuk fitur ini. Coba lagi minggu depan.",
+    "truncated": "Untuk saat ini hanya hari-hari pertama perjalananmu yang direncanakan. Kamu bisa menambah tempat dengan asisten.",
+    "translationsLeft": "Sisa terjemahan hari ini: {{count}}",
+    "voiceLeft": "Sisa waktu percakapan hari ini: {{minutes}}:{{seconds}}",
+    "shareUnavailable": "Berbagi belum tersedia untuk akunmu.",
+    "faq": "Ya, Yola gratis. Beberapa fitur (perencanaan AI, terjemahan, pencarian tempat) punya batas harian atau mingguan agar layanan tetap cepat."
   }
 }

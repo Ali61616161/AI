@@ -99,7 +99,6 @@ export default function TripLiveScreen() {
   const statuses = useMemo(() => (isToday ? flowStatuses(stops, nowMs, marks, steps) : null), [isToday, stops, nowMs, marks, steps]);
   const summary = daySummary(stops, marks);
   const finished = statuses ? statuses.filter((s) => s === 'done' || s === 'skipped' || s === 'past').length : 0;
-  const ratio = stops.length ? finished / stops.length : 0;
   const freeKey = activeDay ? freeDayKey(tripId, activeDay.date) : null;
   const freeDay = guidance.freeDay;
   const dayFlag = freeKey ? dayFlags[freeKey] : undefined;
@@ -153,12 +152,11 @@ export default function TripLiveScreen() {
     return { coords: thin(decodePolyline(polyline), 400), mode: guidance.etaMode };
   }, [isToday, chosen?.polyline, guidance.etaMode]);
 
-  // Tam ekran harita: paneller gizlenir, yalnızca harita ve küçük düğmeler kalır.
-  const [fullMap, setFullMap] = useState(false);
+  // Moovit tarzı: harita her zaman tam ekran. Altta küçük çekmece (sıradaki durak + tek düğme); dokununca açılır.
   const [expanded, setExpanded] = useState(false);
   // Haritanın üstte ve altta kaplanan alanları ölçülür; duraklar bu boşluğa sığdırılır.
-  const [topHeight, setTopHeight] = useState(insets.top + 110);
-  const [bottomHeight, setBottomHeight] = useState(300);
+  const [topHeight, setTopHeight] = useState(insets.top + 64);
+  const [bottomHeight, setBottomHeight] = useState(260);
 
   const select = (id: string) => {
     if (!activeDay) return;
@@ -166,7 +164,6 @@ export default function TripLiveScreen() {
     map.current?.focus(id);
   };
 
-  const top = insets.top + 8;
   const numberFormat = new Intl.NumberFormat(undefined, { maximumFractionDigits: 1 });
   const hopText = (index: number) => {
     const prev = index > 0 ? stops[index - 1] : null;
@@ -228,7 +225,8 @@ export default function TripLiveScreen() {
   const showStart = isToday && !freeDay && !dayFlag && !hasProgress && stops.length > 0 && (!Number.isFinite(firstStart) || nowMs < firstStart + 30 * 60_000);
   const showEnd = isToday && !freeDay && !ended && (allClosed || endOpen);
   const readOnlyActions = isToday && canEdit && !freeDay && !ended;
-  const collapsedMax = Math.min(340, height * 0.42);
+
+  const shortTitle = (text: string) => (text.length > 18 ? `${text.slice(0, 17)}…` : text);
 
   return (
     <View style={[styles.root, { backgroundColor: colors.background }]}>
@@ -248,41 +246,42 @@ export default function TripLiveScreen() {
           onSelect={(id) => select(id)}
           guide={guide}
           here={guidance.here}
-          topInset={fullMap ? insets.top + 72 : topHeight}
-          bottomInset={fullMap ? insets.bottom + 96 : bottomHeight}
+          topInset={topHeight}
+          bottomInset={bottomHeight}
         />
       )}
 
-      {fullMap && (
-        <View style={[styles.fullTop, { top }]} pointerEvents="box-none">
+      {/* Üst: kapat + gün özeti; altında (varsa) tek bir uyarı (araçtasın, havalimanına çık, gecikme…). */}
+      <View style={[styles.top, { paddingTop: insets.top + 8 }]} pointerEvents="box-none" onLayout={(e) => setTopHeight(e.nativeEvent.layout.height)}>
+        <View style={styles.titleRow} pointerEvents="box-none">
           <Tap accessibilityRole="button" accessibilityLabel={t('common.close')} onPress={goBack} hitSlop={12} feedback="press">
             <View style={[styles.round, { backgroundColor: colors.surface, borderColor: colors.border }]}>
               <Ionicons name="close" size={20} color={colors.text} />
+            </View>
+          </Tap>
+          <Tap accessibilityRole="button" accessibilityLabel={t('live.expand')} onPress={() => setExpanded(true)} feedback="select" style={styles.flex}>
+            <View style={[styles.titlePill, { backgroundColor: colors.surface, borderColor: colors.border }]}>
+              <Text variant="bodyStrong" numberOfLines={1} style={styles.flex}>
+                {[isToday ? t('tabs.today') : activeDay ? t('plan.dayLabel', { n: dayIndex + 1 }) : trip?.title, city].filter(Boolean).join(' · ')}
+              </Text>
+              {isToday && stops.length > 0 && (
+                <Text variant="caption" color="textSecondary">
+                  {finished}/{stops.length}
+                </Text>
+              )}
+              <Ionicons name="chevron-down" size={16} color={colors.textSecondary} />
             </View>
           </Tap>
         </View>
-      )}
-      <View style={[styles.top, { paddingTop: top }, fullMap && styles.hidden]} pointerEvents={fullMap ? 'none' : 'box-none'} onLayout={(e) => setTopHeight(e.nativeEvent.layout.height)}>
-        <View style={styles.titleRow}>
-          <Tap accessibilityRole="button" accessibilityLabel={t('common.close')} onPress={goBack} hitSlop={12} feedback="press">
-            <View style={[styles.round, { backgroundColor: colors.surface, borderColor: colors.border }]}>
-              <Ionicons name="close" size={20} color={colors.text} />
-            </View>
-          </Tap>
-          <View style={styles.flex}>
-            <Text variant="bodyStrong" numberOfLines={1}>
-              {trip?.title ?? ''}
-            </Text>
-            <Text variant="caption" color="textSecondary" numberOfLines={1}>
-              {t('live.subtitle', { city: city ?? '', count: stops.length })}
-            </Text>
+        {isToday && !freeDay && !ended && !expanded && (
+          <View style={styles.banner} pointerEvents="box-none">
+            <GuidancePanel tripId={tripId} guidance={guidance} timezone={timezone} nowMs={nowMs} canEdit={canEdit} limit={1} />
           </View>
-        </View>
-        {days.length > 0 && <DaySelector days={days} selected={dayIndex} onSelect={setPickedDay} />}
+        )}
       </View>
 
-      {stops.length > 0 && (
-        <View style={[styles.controls, { bottom: fullMap ? insets.bottom + Spacing.lg : bottomHeight + Spacing.sm }]} pointerEvents="box-none">
+      {stops.length > 0 && !expanded && (
+        <View style={[styles.controls, { bottom: bottomHeight + Spacing.sm }]} pointerEvents="box-none">
           {guidance.here && (
             <Tap accessibilityRole="button" accessibilityLabel={t('live.locate')} onPress={() => map.current?.locate()} feedback="select">
               <View style={[styles.round, { backgroundColor: colors.surface, borderColor: colors.border }]}>
@@ -297,19 +296,6 @@ export default function TripLiveScreen() {
               </View>
             </Tap>
           )}
-          <Tap
-            accessibilityRole="button"
-            accessibilityLabel={fullMap ? t('live.exitFullMap') : t('live.fullMap')}
-            onPress={() => {
-              setFullMap((v) => !v);
-              // Paneller kapanıp açılınca duraklar yeni boşluğa yeniden sığdırılır.
-              setTimeout(() => map.current?.fit(), 350);
-            }}
-            feedback="select">
-            <View style={[styles.round, { backgroundColor: colors.surface, borderColor: colors.border }]}>
-              <Ionicons name={fullMap ? 'contract-outline' : 'expand-outline'} size={20} color={colors.text} />
-            </View>
-          </Tap>
         </View>
       )}
 
@@ -320,37 +306,16 @@ export default function TripLiveScreen() {
       ) : stops.length === 0 ? (
         <View style={[styles.center, styles.pad]}>
           <EmptyState icon="map-outline" title={hasPlans ? t('live.emptyTitle') : t('live.emptyNoPlanTitle')} description={hasPlans ? t('live.emptyBody') : t('live.emptyNoPlanBody')} />
+          {days.length > 1 && <DaySelector days={days} selected={dayIndex} onSelect={setPickedDay} />}
         </View>
       ) : (
-        <View
-          style={[styles.sheet, { backgroundColor: colors.background, borderColor: colors.border, paddingBottom: insets.bottom + Spacing.sm }, fullMap && styles.hidden]}
-          pointerEvents={fullMap ? 'none' : 'auto'}
-          onLayout={(e) => setBottomHeight(e.nativeEvent.layout.height)}>
+        <View style={[styles.sheet, { backgroundColor: colors.background, borderColor: colors.border, paddingBottom: insets.bottom + Spacing.sm }]} onLayout={(e) => setBottomHeight(e.nativeEvent.layout.height)}>
           <Tap accessibilityRole="button" accessibilityLabel={expanded ? t('live.collapse') : t('live.expand')} onPress={() => setExpanded((v) => !v)} feedback="select" hitSlop={12}>
             <View style={styles.handleBox}>
               <View style={[styles.handle, { backgroundColor: colors.border }]} />
             </View>
           </Tap>
-          <ScrollView style={{ maxHeight: expanded ? height * 0.66 : collapsedMax }} contentContainerStyle={styles.content} showsVerticalScrollIndicator={false} nestedScrollEnabled>
-            {isToday && (
-              <View style={styles.progressRow}>
-                <View style={[styles.track, { backgroundColor: colors.surfaceMuted }]}>
-                  <View style={[styles.fill, { width: `${Math.round(ratio * 100)}%`, backgroundColor: colors.success }]} />
-                </View>
-                <Text variant="caption" color="textMuted">
-                  {t('live.strip.progress', { done: finished, total: stops.length })}
-                </Text>
-              </View>
-            )}
-
-            {freeDay && (
-              <Card variant="solid" padding={Spacing.md}>
-                <Text variant="caption" color="textSecondary">
-                  {t('live.freeDayNote')}
-                </Text>
-              </Card>
-            )}
-
+          <ScrollView style={{ maxHeight: expanded ? height * 0.7 : height * 0.5 }} contentContainerStyle={styles.content} showsVerticalScrollIndicator={false} nestedScrollEnabled>
             {isToday && ended ? (
               <DayEndedCard done={summary.done} skipped={summary.skipped} onJournal={() => router.push({ pathname: '/trip-journal', params: { tripId } })} onReopen={() => freeKey && setDayFlag(freeKey, null)} />
             ) : showEnd ? (
@@ -386,7 +351,7 @@ export default function TripLiveScreen() {
                   etaMode={guidance.etaMode}
                   leaveIn={selected.id === activeId ? (chosen ? leaveInMin(nowMs, chosen.durationMin, selected.starts_at) : guidance.leaveIn) : null}
                   extra={
-                    isToday && selected.id === activeId && selectedStatus !== 'here' && selectedStatus !== 'done' && selectedStatus !== 'skipped' && options.length > 0 ? (
+                    isToday && selected.id === activeId && selectedStatus !== 'here' && selectedStatus !== 'done' && selectedStatus !== 'skipped' && options.length > 1 ? (
                       <RouteOptions routes={options} selected={routeIndex} nowMs={nowMs} onSelect={(index) => activeId && setRoutePick({ id: activeId, index })} />
                     ) : undefined
                   }
@@ -407,47 +372,61 @@ export default function TripLiveScreen() {
               )
             )}
 
-            {isToday && !freeDay && !ended && <GuidancePanel tripId={tripId} guidance={guidance} timezone={timezone} nowMs={nowMs} canEdit={canEdit} />}
+            {/* Durak şeridi: dokununca haritada o durağa gider. */}
+            {stops.length > 1 && (
+              <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.quick}>
+                {stops.map((s, i) => (
+                  <Chip key={s.id} label={`${i + 1}. ${shortTitle(s.place_name ?? s.title)}`} selected={s.id === selectedId} onPress={() => select(s.id)} />
+                ))}
+              </ScrollView>
+            )}
 
-            {rainy && (
-              <Card variant="solid" padding={Spacing.md}>
-                <View style={styles.row}>
-                  <Ionicons name="rainy" size={22} color={colors.accent} />
-                  <View style={styles.flex}>
-                    <Text variant="bodyStrong">{t('live.rain.title', { pct: Math.round(todayWeather?.rainChance ?? 0) })}</Text>
+            {expanded && (
+              <>
+                {days.length > 1 && <DaySelector days={days} selected={dayIndex} onSelect={setPickedDay} />}
+                {freeDay && (
+                  <Card variant="solid" padding={Spacing.md}>
                     <Text variant="caption" color="textSecondary">
-                      {t('live.rain.body', { title: activeStop?.title ?? '' })}
+                      {t('live.freeDayNote')}
                     </Text>
-                  </View>
-                </View>
-                <View style={styles.actions}>
-                  <Chip icon="umbrella-outline" label={replan.isPending ? t('common.loading') : t('live.rain.action')} onPress={() => (replan.isPending ? undefined : rearrange('rain'))} />
-                </View>
-              </Card>
-            )}
-            {rearranged && (
-              <Text variant="caption" color={rearranged === 'ok' ? 'success' : 'danger'}>
-                {rearranged === 'ok' ? t('live.guidance.rearranged') : t('live.guidance.rearrangeFailed')}
-              </Text>
-            )}
-
-            {canEdit && <AskYolaBar tripId={tripId} />}
-
-            <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.quick}>
-              {isToday && <Chip icon="cafe-outline" label={t('live.nearby')} onPress={() => router.dismissTo('/explore')} />}
-              <Chip icon="wallet-outline" label={t('live.quick.expense')} onPress={() => router.push({ pathname: '/expenses', params: { tripId } })} />
-              <Chip icon="camera-outline" label={t('live.quick.journal')} onPress={() => router.push({ pathname: '/trip-journal', params: { tripId } })} />
-              {isToday && canEdit && !freeDay && <Chip icon="shuffle-outline" label={replan.isPending ? t('common.loading') : t('live.quick.rearrange')} onPress={() => (replan.isPending ? undefined : rearrange('now'))} />}
-              {freeKey && <Chip icon={freeDay ? 'checkmark-circle' : 'sunny-outline'} label={isToday ? t('live.freeDay') : t('live.freeDayThis')} selected={freeDay} onPress={() => setFreeDay(freeKey, !freeDay)} />}
-            </ScrollView>
-
-            <Text variant="overline" color="textMuted" style={styles.sectionTitle}>
-              {t('live.timelineTitle')}
-            </Text>
-            <LiveTimeline stops={stops} statuses={statuses} selectedId={selectedId} hop={hopText} onSelect={select} />
-
-            {isToday && !freeDay && !ended && !showEnd && stops.length > 0 && (
-              <Chip icon="moon-outline" label={t('live.day.finishEarly')} onPress={() => setEndOpen(true)} />
+                  </Card>
+                )}
+                {rainy && (
+                  <Card variant="solid" padding={Spacing.md}>
+                    <View style={styles.row}>
+                      <Ionicons name="rainy" size={22} color={colors.accent} />
+                      <View style={styles.flex}>
+                        <Text variant="bodyStrong">{t('live.rain.title', { pct: Math.round(todayWeather?.rainChance ?? 0) })}</Text>
+                        <Text variant="caption" color="textSecondary">
+                          {t('live.rain.body', { title: activeStop?.title ?? '' })}
+                        </Text>
+                      </View>
+                    </View>
+                    <View style={styles.actions}>
+                      <Chip icon="umbrella-outline" label={replan.isPending ? t('common.loading') : t('live.rain.action')} onPress={() => (replan.isPending ? undefined : rearrange('rain'))} />
+                    </View>
+                  </Card>
+                )}
+                {isToday && !freeDay && !ended && <GuidancePanel tripId={tripId} guidance={guidance} timezone={timezone} nowMs={nowMs} canEdit={canEdit} />}
+                {rearranged && (
+                  <Text variant="caption" color={rearranged === 'ok' ? 'success' : 'danger'}>
+                    {rearranged === 'ok' ? t('live.guidance.rearranged') : t('live.guidance.rearrangeFailed')}
+                  </Text>
+                )}
+                {canEdit && <AskYolaBar tripId={tripId} />}
+                <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.quick}>
+                  {isToday && <Chip icon="cafe-outline" label={t('live.nearby')} onPress={() => router.dismissTo('/explore')} />}
+                  <Chip icon="wallet-outline" label={t('live.quick.expense')} onPress={() => router.push({ pathname: '/expenses', params: { tripId } })} />
+                  <Chip icon="camera-outline" label={t('live.quick.journal')} onPress={() => router.push({ pathname: '/trip-journal', params: { tripId } })} />
+                  {isToday && canEdit && !freeDay && <Chip icon="shuffle-outline" label={replan.isPending ? t('common.loading') : t('live.quick.rearrange')} onPress={() => (replan.isPending ? undefined : rearrange('now'))} />}
+                  {freeKey && <Chip icon={freeDay ? 'checkmark-circle' : 'sunny-outline'} label={isToday ? t('live.freeDay') : t('live.freeDayThis')} selected={freeDay} onPress={() => setFreeDay(freeKey, !freeDay)} />}
+                </ScrollView>
+                <Text variant="overline" color="textMuted" style={styles.sectionTitle}>
+                  {t('live.timelineTitle')}
+                </Text>
+                <LiveTimeline stops={stops} statuses={statuses} selectedId={selectedId} hop={hopText} onSelect={select} />
+                {isToday && !freeDay && !ended && !showEnd && stops.length > 0 && <Chip icon="moon-outline" label={t('live.day.finishEarly')} onPress={() => setEndOpen(true)} />}
+              </>
             )}
           </ScrollView>
         </View>
@@ -461,9 +440,9 @@ const styles = StyleSheet.create({
   flex: { flex: 1 },
   row: { flexDirection: 'row', alignItems: 'center', gap: Spacing.md },
   actions: { flexDirection: 'row', flexWrap: 'wrap', gap: Spacing.sm, marginTop: Spacing.sm },
-  hidden: { opacity: 0 },
-  fullTop: { position: 'absolute', left: Spacing.lg, zIndex: 5 },
   top: { position: 'absolute', top: 0, left: 0, right: 0, gap: Spacing.sm, paddingBottom: Spacing.sm },
+  titlePill: { flexDirection: 'row', alignItems: 'center', gap: Spacing.sm, minHeight: 40, paddingHorizontal: Spacing.md, borderRadius: Radius.pill, borderWidth: 1 },
+  banner: { paddingHorizontal: Spacing.lg },
   titleRow: { flexDirection: 'row', alignItems: 'center', gap: Spacing.md, paddingHorizontal: Spacing.lg },
   round: { width: 40, height: 40, borderRadius: Radius.pill, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
   center: { ...StyleSheet.absoluteFill, alignItems: 'center', justifyContent: 'center' },
@@ -473,9 +452,6 @@ const styles = StyleSheet.create({
   handleBox: { alignItems: 'center', paddingVertical: Spacing.sm },
   handle: { width: 40, height: 5, borderRadius: 3 },
   content: { gap: Spacing.md, paddingHorizontal: Spacing.lg, paddingBottom: Spacing.md },
-  progressRow: { flexDirection: 'row', alignItems: 'center', gap: Spacing.sm },
-  track: { flex: 1, height: 6, borderRadius: 3, overflow: 'hidden' },
-  fill: { height: 6, borderRadius: 3 },
   quick: { flexDirection: 'row', gap: Spacing.sm, paddingRight: Spacing.lg },
   sectionTitle: { marginTop: Spacing.xs },
 });

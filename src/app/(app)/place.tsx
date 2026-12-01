@@ -9,7 +9,7 @@ import { Card } from '@/components/ui/card';
 import { ModalHeader } from '@/components/ui/modal-header';
 import { Screen } from '@/components/ui/screen';
 import { Text } from '@/components/ui/text';
-import { openBookingLink, openInGoogleMaps, openInMaps, PlacesError } from '@/features/places/api';
+import { openBookingLink, openInMaps, PlacesError } from '@/features/places/api';
 import { usePlaceCard } from '@/features/places/place-card-api';
 import { PlaceMeta } from '@/features/places/place-row';
 import { UpgradeButton } from '@/features/subscription/upgrade-button';
@@ -114,8 +114,6 @@ export default function PlaceScreen() {
           {data?.phone && <Button title={t('place.call')} variant="secondary" icon="call-outline" onPress={() => Linking.openURL(`tel:${data.phone!.replace(/[^\d+]/g, '')}`)} style={styles.flex} />}
         </View>
       </View>
-
-      <Button title={t('place.googleMaps')} variant="ghost" icon="open-outline" onPress={() => openInGoogleMaps({ name, mapsUrl, placeId: p.id, lat, lng })} />
 
       {data && data.hours.length > 0 && (
         <Card variant="solid" padding={Spacing.md}>

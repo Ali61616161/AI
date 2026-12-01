@@ -9,7 +9,7 @@ import { useTranslation } from 'react-i18next';
 import { Chip } from '@/components/ui/chip';
 import { Tap } from '@/components/ui/tap';
 import { Text } from '@/components/ui/text';
-import { openBookingLink, openInMaps, type DayForecast } from '@/features/places/api';
+import { openBookingLink, type DayForecast } from '@/features/places/api';
 import { PlaceMeta } from '@/features/places/place-row';
 import { WeatherBadge } from '@/features/places/weather-badge';
 import type { PlanDayRow, PlanItemRow } from '@/features/trips/queries';
@@ -90,7 +90,6 @@ function TimelineItem({ item, last, city, from, tripId }: { item: PlanItemRow; l
   const time = item.starts_at ? formatTime(item.starts_at, item.timezone) : '';
   const endTime = item.ends_at ? formatTime(item.ends_at, item.timezone) : null;
   const closed = item.place_status === 'CLOSED_PERMANENTLY' || item.place_status === 'CLOSED_TEMPORARILY';
-  const mappable = !item.is_locked && item.kind !== 'transport' && Boolean(item.place_name || item.lat !== null);
   const routable = isRoutable(item);
   const title =
     item.category === 'check_in' ? `${t('plan.checkIn')} · ${item.title}` : item.category === 'check_out' ? `${t('plan.checkOut')} · ${item.title}` : item.title;
@@ -113,6 +112,13 @@ function TimelineItem({ item, last, city, from, tripId }: { item: PlanItemRow; l
         </View>
         {!last && <View style={[styles.line, { backgroundColor: colors.border }]} />}
       </View>
+      <Tap
+        accessibilityRole={item.google_place_id ? 'button' : undefined}
+        accessibilityLabel={item.google_place_id ? `${title}, ${t('place.details')}` : undefined}
+        scaleTo={item.google_place_id ? 0.98 : 1}
+        feedback={item.google_place_id ? 'select' : 'none'}
+        onPress={() => item.google_place_id && openPlaceCard({ id: item.google_place_id, name: item.place_name ?? item.title, address: item.address, lat: item.lat, lng: item.lng, mapsUrl: item.maps_url })}
+        style={styles.cardTap}>
       <View style={[styles.card, { backgroundColor: colors.surface, borderColor: item.is_locked ? colors.primary : colors.border }]}>
         <Text variant="bodyStrong">{title}</Text>
         {item.place_name && item.place_name !== item.title && (
@@ -155,35 +161,15 @@ function TimelineItem({ item, last, city, from, tripId }: { item: PlanItemRow; l
             <Badge icon={item.is_indoor ? 'home-outline' : 'sunny-outline'} label={item.is_indoor ? t('plan.indoor') : t('plan.outdoor')} />
           )}
         </View>
-        {(mappable || routable || item.booking_url) && (
+        {/* Sade: kartın kendisine dokununca yer ayrıntısı açılır; altta yalnızca yol tarifi (ve varsa bilet). */}
+        {(routable || item.booking_url) && (
           <View style={styles.actions}>
-            {item.google_place_id && (
-              <Chip
-                icon="images-outline"
-                label={t('place.details')}
-                onPress={() => openPlaceCard({ id: item.google_place_id!, name: item.place_name ?? item.title, address: item.address, lat: item.lat, lng: item.lng, mapsUrl: item.maps_url })}
-              />
-            )}
-            {mappable && (
-              <Chip
-                icon="navigate-outline"
-                label={t('map.openInMaps')}
-                onPress={() =>
-                  openInMaps({
-                    name: [item.place_name ?? item.title, item.google_place_id ? null : city].filter(Boolean).join(', '),
-                    mapsUrl: item.maps_url,
-                    placeId: item.google_place_id,
-                    lat: item.lat,
-                    lng: item.lng,
-                  })
-                }
-              />
-            )}
-            {routable && <Chip icon="git-branch-outline" label={t('route.howToGet')} onPress={() => openRoute(item, from, city, tripId)} />}
+            {routable && <Chip icon="navigate-outline" label={t('route.howToGet')} onPress={() => openRoute(item, from, city, tripId)} />}
             {item.booking_url && <Chip icon="ticket-outline" label={t('place.buyTicket')} onPress={() => openBookingLink(item.booking_url!)} />}
           </View>
         )}
       </View>
+      </Tap>
     </View>
   );
 }
@@ -264,6 +250,7 @@ const styles = StyleSheet.create({
   rail: { width: 28, alignItems: 'center' },
   dot: { width: 28, height: 28, borderRadius: Radius.pill, borderWidth: 2, alignItems: 'center', justifyContent: 'center', marginTop: Spacing.md },
   line: { flex: 1, width: 2, marginTop: Spacing.xs },
+  cardTap: { flex: 1 },
   card: { flex: 1, gap: Spacing.xs, padding: Spacing.md, borderRadius: Radius.lg, borderWidth: 1, marginBottom: Spacing.sm },
   badges: { flexDirection: 'row', flexWrap: 'wrap', gap: Spacing.xs, marginTop: Spacing.xxs },
   badge: { flexDirection: 'row', alignItems: 'center', gap: Spacing.xxs, paddingHorizontal: Spacing.sm, paddingVertical: 2, borderRadius: Radius.pill },

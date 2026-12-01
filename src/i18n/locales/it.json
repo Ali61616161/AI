@@ -109,7 +109,9 @@
     "family": "Famiglia con bambini",
     "family_desc": "Luoghi adatti ai bambini, ritmo tranquillo",
     "friends": "Con amici",
-    "friends_desc": "Attività di gruppo e vita notturna"
+    "friends_desc": "Attività di gruppo e vita notturna",
+    "school": "Gita scolastica / di gruppo",
+    "school_desc": "Il programma della scuola prima di tutto"
   },
   "budget": {
     "low": "Basso (Backpacker)",
@@ -1729,7 +1731,8 @@
     "flightInvalid": "Usa il formato TK 1861",
     "flightChecking": "Ricerca del volo…",
     "flightFound": "{{from}} → {{to}} · {{dep}} – {{arr}}",
-    "flightNotFound": "Volo non trovato. Puoi continuare e aggiungere il biglietto dopo."
+    "flightNotFound": "Volo non trovato. Puoi continuare e aggiungere il biglietto dopo.",
+    "schoolHint": "Hai il programma della scuola (PDF o foto)? Aggiungilo con «Carica biglietto o hotel» e Yola organizza le giornate intorno. Senza programma il piano resta vuoto; chiedi idee all’assistente quando vuoi."
   },
   "flex": {
     "other": "Altro",
@@ -2000,5 +2003,14 @@
     "a6": "Gli abbonamenti si gestiscono nell’App Store: Impostazioni → il tuo ID Apple → Abbonamenti. Eliminare l’account non lo annulla, quindi annullalo prima lì.",
     "a7": "Profilo → Elimina account. Account, viaggi, documenti e messaggi vengono eliminati definitivamente.",
     "a8": "No. Sono indicazioni generali preparate con l’IA; verifica sempre con l’ambasciata o un sito ufficiale del governo prima di partire."
+  },
+  "limits": {
+    "daily": "Hai raggiunto il limite di oggi per questa funzione. Riprova domani.",
+    "weekly": "Hai raggiunto il limite di questa settimana per questa funzione. Riprova la prossima settimana.",
+    "truncated": "Per ora sono pianificati solo i primi giorni del viaggio. Puoi aggiungere altre tappe con l’assistente.",
+    "translationsLeft": "Traduzioni rimaste oggi: {{count}}",
+    "voiceLeft": "Tempo di conversazione rimasto oggi: {{minutes}}:{{seconds}}",
+    "shareUnavailable": "La condivisione non è ancora disponibile sul tuo account.",
+    "faq": "Sì, Yola è gratuita. Alcune funzioni (pianificazione con IA, traduzione, ricerca di luoghi) hanno limiti giornalieri o settimanali per mantenere il servizio veloce."
   }
 }

@@ -4,7 +4,7 @@
 import { isValidTimeZone, localToUtcIso, utcToLocal } from './documents.ts';
 
 export type BudgetTier = 'low' | 'mid' | 'lux';
-export type Companion = 'solo' | 'couple' | 'family' | 'friends';
+export type Companion = 'solo' | 'couple' | 'family' | 'friends' | 'school';
 export type ItemKind = 'activity' | 'meal' | 'transport' | 'accommodation' | 'free_time' | 'reservation';
 export type BookingPartner = 'getyourguide' | 'tiqets';
 
@@ -252,6 +252,8 @@ export const COMPANION_RULES: Record<Companion, string> = {
   couple: 'Couple: romantic viewpoints, sunset spots, relaxed dinners, a balanced pace.',
   family: 'Family with children: kid-friendly places, shorter days with breaks, playgrounds or parks, early dinners, no nightlife.',
   friends: 'Group of friends: group activities, shared meals, nightlife only if it matches their interests.',
+  school:
+    'Student on a school or group trip (workshop, exchange, class trip). The locked items are the group\'s official program: never move, shorten or overlap them, and never add anything during them. Only fill the free time between and after them with short, safe, low-cost activities close to where the group is (cafés, a viewpoint, a short walk, a small museum, shopping streets). Daylight and busy public places; no bars, clubs, alcohol or late nights. If a day has no free time, leave it as the program only.',
 };
 
 // ---------------------------------------------------------------------------

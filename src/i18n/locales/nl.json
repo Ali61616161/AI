@@ -109,7 +109,9 @@
     "family": "Gezin met kinderen",
     "family_desc": "Kindvriendelijke plekken, rustig tempo",
     "friends": "Met vrienden",
-    "friends_desc": "Groepsactiviteiten en uitgaansleven"
+    "friends_desc": "Groepsactiviteiten en uitgaansleven",
+    "school": "School- / groepsreis",
+    "school_desc": "Het schoolprogramma staat voorop"
   },
   "budget": {
     "low": "Laag (backpacker)",
@@ -1729,7 +1731,8 @@
     "flightInvalid": "Gebruik de notatie TK 1861",
     "flightChecking": "Vlucht opzoeken…",
     "flightFound": "{{from}} → {{to}} · {{dep}} – {{arr}}",
-    "flightNotFound": "Vlucht niet gevonden. Je kunt doorgaan en later je ticket toevoegen."
+    "flightNotFound": "Vlucht niet gevonden. Je kunt doorgaan en later je ticket toevoegen.",
+    "schoolHint": "Heb je het programma van school (pdf of foto)? Voeg het toe via ‘Ticket of hotel uploaden’ en Yola plant de dagen eromheen. Zonder programma blijft het plan leeg; vraag de assistent om ideeën wanneer je wilt."
   },
   "flex": {
     "other": "Anders",
@@ -2000,5 +2003,14 @@
     "a6": "Abonnementen beheer je in de App Store: Instellingen → je Apple ID → Abonnementen. Je account verwijderen zegt het abonnement niet op, zeg het eerst daar op.",
     "a7": "Profiel → Account verwijderen. Je account, reizen, documenten en berichten worden definitief verwijderd.",
     "a8": "Nee. Het is algemene, met AI opgestelde informatie; controleer het vóór je reist altijd bij de ambassade of een officiële overheidswebsite."
+  },
+  "limits": {
+    "daily": "Je hebt de limiet van vandaag voor deze functie bereikt. Probeer het morgen opnieuw.",
+    "weekly": "Je hebt de limiet van deze week voor deze functie bereikt. Probeer het volgende week opnieuw.",
+    "truncated": "Voorlopig zijn alleen de eerste dagen van je reis gepland. Met de assistent kun je meer stops toevoegen.",
+    "translationsLeft": "Vertalingen over vandaag: {{count}}",
+    "voiceLeft": "Gesprekstijd over vandaag: {{minutes}}:{{seconds}}",
+    "shareUnavailable": "Delen is nog niet beschikbaar voor je account.",
+    "faq": "Ja, Yola is gratis. Sommige functies (AI-planning, vertaling, plekken zoeken) hebben dag- of weeklimieten zodat de dienst snel blijft."
   }
 }

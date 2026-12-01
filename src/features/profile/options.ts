@@ -1,6 +1,7 @@
 import type Ionicons from '@expo/vector-icons/Ionicons';
 import type { ComponentProps } from 'react';
 
+import { Features } from '@/config/features';
 import type { Enums } from '@/types/database';
 
 type IconName = ComponentProps<typeof Ionicons>['name'];
@@ -14,6 +15,9 @@ export const COMPANIONS: { value: Companion; icon: IconName }[] = [
   { value: 'family', icon: 'people-outline' },
   { value: 'friends', icon: 'beer-outline' },
 ];
+
+/** Seyahat kurarken sorulan seçenekler: profildekilere ek olarak okul / grup gezisi (bayrakla). */
+export const TRIP_COMPANIONS: { value: Companion; icon: IconName }[] = Features.schoolTrips ? [...COMPANIONS, { value: 'school', icon: 'school-outline' }] : COMPANIONS;
 
 export const BUDGETS: { value: BudgetTier; icon: IconName; color: 'budgetLow' | 'budgetMid' | 'budgetLux' }[] = [
   { value: 'low', icon: 'wallet-outline', color: 'budgetLow' },

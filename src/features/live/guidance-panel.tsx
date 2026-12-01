@@ -19,13 +19,14 @@ import { useLiveStore } from './live-store';
 import { airportSearchName, type useLiveGuidance } from './use-live-guidance';
 
 type Guidance = ReturnType<typeof useLiveGuidance>;
-type Props = { tripId: string; guidance: Guidance; timezone: string | null; nowMs: number; canEdit?: boolean };
+/** `limit`: en fazla kaç kart gösterilsin (öncelik sırasıyla: araçta/durakta, havalimanı, gecikme…). */
+type Props = { tripId: string; guidance: Guidance; timezone: string | null; nowMs: number; canEdit?: boolean; limit?: number };
 
 /**
  * Canlı görünümde plana uyma kartları: saati geçmiş durağa "gittim / atla / düzenle", yetişemeyeceğin
  * durak uyarısı ve yaklaşan uçuş için havalimanına en geç çıkış zamanı.
  */
-export function GuidancePanel({ tripId, guidance, timezone, nowMs, canEdit = true }: Props) {
+export function GuidancePanel({ tripId, guidance, timezone, nowMs, canEdit = true, limit }: Props) {
   const { t } = useTranslation();
   const { colors } = useTheme();
   const mark = useLiveStore((s) => s.mark);
@@ -137,7 +138,8 @@ export function GuidancePanel({ tripId, guidance, timezone, nowMs, canEdit = tru
       </Card>,
     );
   }
-  return cards.length ? <View style={styles.wrap}>{cards}</View> : null;
+  const shown = limit !== undefined ? cards.slice(0, limit) : cards;
+  return shown.length ? <View style={styles.wrap}>{shown}</View> : null;
 }
 
 const styles = StyleSheet.create({
