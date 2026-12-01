@@ -448,7 +448,15 @@ export const PLACE_DETAIL_FIELDS = [
   'currentOpeningHours.openNow',
   'regularOpeningHours.weekdayDescriptions',
   'photos',
+  // Yorumlar: özet ve fiyat aralığıyla aynı ücret kademesinde (Enterprise + Atmosphere); ek maliyet yok.
+  'reviews',
 ] as const;
+
+/** Kartta gösterilen en fazla yorum ve yorum metni uzunluğu. */
+export const MAX_PLACE_REVIEWS = 3;
+const MAX_REVIEW_CHARS = 600;
+
+export type PlaceReview = { author: string | null; authorUrl: string | null; photo: string | null; rating: number | null; when: string | null; text: string; maps: string | null };
 
 export const MAX_PLACE_PHOTOS = 4;
 export const PHOTO_WIDTH_PX = 900;
@@ -467,6 +475,7 @@ export type PlaceDetails = Omit<Place, 'distanceM' | 'openNow'> & {
   openNow: boolean | null;
   hours: string[];
   photoRefs: PlacePhotoRef[];
+  reviews: PlaceReview[];
 };
 
 const httpsUrl = (v: unknown) => (typeof v === 'string' && v.startsWith('https://') ? v : null);
@@ -485,9 +494,31 @@ export function normalizePlaceDetails(raw: unknown): PlaceDetails | null {
     .slice(0, MAX_PLACE_PHOTOS)
     // deno-lint-ignore no-explicit-any
     .map((ph: any) => ({ name: ph.name, author: str(ph.authorAttributions?.[0]?.displayName), authorUrl: httpsUrl(ph.authorAttributions?.[0]?.uri) }));
+  // Google'ın "en alakalı" sırasıyla ilk yorumlar; metni olmayanlar atlanır. Yazar adı ve bağlantısı (Google'ın
+  // atıf kuralı gereği) birlikte gösterilir.
+  const reviews: PlaceReview[] = (Array.isArray(p.reviews) ? p.reviews : [])
+    // deno-lint-ignore no-explicit-any
+    .map((r: any) => {
+      const text = str(r?.text?.text) ?? str(r?.originalText?.text);
+      const rating = typeof r?.rating === 'number' && r.rating >= 1 && r.rating <= 5 ? Math.round(r.rating) : null;
+      return text
+        ? {
+            author: str(r.authorAttribution?.displayName),
+            authorUrl: httpsUrl(r.authorAttribution?.uri),
+            photo: httpsUrl(r.authorAttribution?.photoUri),
+            rating,
+            when: str(r.relativePublishTimeDescription),
+            text: text.length > MAX_REVIEW_CHARS ? `${text.slice(0, MAX_REVIEW_CHARS - 1).trimEnd()}…` : text,
+            maps: httpsUrl(r.googleMapsUri),
+          }
+        : null;
+    })
+    .filter((r: PlaceReview | null): r is PlaceReview => r !== null)
+    .slice(0, MAX_PLACE_REVIEWS);
   const { distanceM: _distance, ...rest } = base;
   return {
     ...rest,
+    reviews,
     typeLabel: str(p.primaryTypeDisplayName?.text),
     website: httpsUrl(p.websiteUri),
     phone: str(p.nationalPhoneNumber),

@@ -575,7 +575,8 @@
     "loadError": "Tidak bisa memuat detail. Kamu masih bisa melihat petunjuk arah.",
     "quotaReached": "Kartu tempat hari ini sudah terpakai. Lihat lebih banyak dengan Pro.",
     "poweredBy": "Data dari Google Maps",
-    "priceRange": "Kisaran harga menurut Google: {{range}}"
+    "priceRange": "Kisaran harga menurut Google: {{range}}",
+    "reviews": "Ulasan"
   },
   "weather": {
     "rain": "Hujan {{percent}}%",
@@ -883,7 +884,16 @@
     "promptSubtitle": "{{trip}} telah berakhir. Beri penilaian dan dapatkan laporan perjalananmu.",
     "promptRate": "Nilai {{trip}}",
     "promptCreate": "Buat laporan",
-    "promptLater": "Nanti saja"
+    "promptLater": "Nanti saja",
+    "pdf": "Bagikan sebagai PDF",
+    "pdfLabels": {
+      "dates": "Tanggal",
+      "program": "Program",
+      "report": "Laporan",
+      "highlights": "Sorotan",
+      "journal": "Jurnal",
+      "footer": "Dibuat dengan Yola"
+    }
   },
   "paywall": {
     "subtitle": "Rencanakan setiap hari, ubah rencana tanpa batas, dan terjemahkan dengan bebas.",
@@ -1476,7 +1486,8 @@
       "rerouting": "Menghitung ulang rute…",
       "voiceOn": "Aktifkan panduan suara",
       "voiceOff": "Matikan panduan suara"
-    }
+    },
+    "alsoAt": "Juga pukul {{times}}"
   },
   "widget": {
     "title": "Rencana hari ini",
@@ -2020,5 +2031,29 @@
     "backToHotel": "Kembali ke hotel",
     "programMap": "Program di peta",
     "meetingTitle": "Titik kumpul"
+  },
+  "identify": {
+    "title": "Apa ini?",
+    "short": "Apa ini?",
+    "subtitle": "Arahkan kamera ke gedung, patung, atau lukisan: Yola memberi tahu apa itu dan kisahnya.",
+    "looking": "Sedang melihat…",
+    "unknownTitle": "Tidak yakin apa ini",
+    "notSure": "Saya tidak bisa mengenalinya dengan pasti. Ini yang terlihat:",
+    "probably": "Kemungkinan:",
+    "aiNote": "Jawaban AI: bisa keliru, periksa fakta penting.",
+    "addToJournal": "Tambahkan ke jurnal hari ini",
+    "added": "Ditambahkan ke jurnal"
+  },
+  "morningBrief": {
+    "title": "Selamat pagi! Hari ini di {{city}}",
+    "weather": "{{max}}°/{{min}}° {{description}}.",
+    "umbrella": "Bawa payung ☔",
+    "first": "Pertama: {{time}} {{title}}."
+  },
+  "cityPass": {
+    "title": "{{pass}} bisa menghemat uangmu",
+    "body": "Rencanamu punya {{n}} tempat wisata di {{city}}. Satu kartu mencakup tiket masuk.",
+    "bodyTransport": "Rencanamu punya {{n}} tempat wisata di {{city}}. Satu kartu mencakup tiket masuk dan transportasi umum.",
+    "compare": "Bandingkan harga di situs resmi"
   }
 }

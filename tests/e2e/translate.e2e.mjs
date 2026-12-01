@@ -97,4 +97,15 @@ await step('Ücretsiz planda günde 3 kamera çevirisi; 4. reddedilir', async ()
   assert.equal((await translate({ mode: 'image', image: JPEG, mime_type: 'image/jpeg', target: 'tr' })).status, 402);
 });
 
+await step('Bu ne?: konum ipucuyla tanıma, ayrı günlük kota (ücretsizde 5)', async () => {
+  const r = await translate({ mode: 'identify', image: JPEG, mime_type: 'image/jpeg', target: 'tr', lat: 47.8, lng: 13.04, city: 'Salzburg' });
+  assert.equal(r.status, 200, JSON.stringify(r.data));
+  assert.equal(r.data.landmark.recognized, true);
+  assert.equal(r.data.landmark.name, 'TEST Mozarts Geburtshaus');
+  assert.match(r.data.landmark.summary, /47\.8000/);
+  assert.equal((await translate({ mode: 'identify', image: JPEG, mime_type: 'image/jpeg', target: 'xx-invalid-language' })).status, 400);
+  for (let i = 0; i < 4; i++) assert.equal((await translate({ mode: 'identify', image: JPEG, mime_type: 'image/jpeg', target: 'tr' })).status, 200);
+  assert.equal((await translate({ mode: 'identify', image: JPEG, mime_type: 'image/jpeg', target: 'tr' })).status, 402);
+});
+
 console.log(`\n${steps.length} adım geçti.`);

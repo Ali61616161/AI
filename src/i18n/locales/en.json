@@ -582,7 +582,8 @@
     "loadError": "Couldn't load the details. You can still get directions.",
     "quotaReached": "You've used today's place cards. See more with Pro.",
     "poweredBy": "Data from Google Maps",
-    "priceRange": "Price range per Google: {{range}}"
+    "priceRange": "Price range per Google: {{range}}",
+    "reviews": "Reviews"
   },
   "weather": {
     "rain": "{{percent}}% rain",
@@ -902,7 +903,16 @@
     "promptSubtitle": "{{trip}} is over. Rate it and get your trip report.",
     "promptRate": "Rate {{trip}}",
     "promptCreate": "Create report",
-    "promptLater": "Not now"
+    "promptLater": "Not now",
+    "pdf": "Share as PDF",
+    "pdfLabels": {
+      "dates": "Dates",
+      "program": "Program",
+      "report": "Report",
+      "highlights": "Highlights",
+      "journal": "Journal",
+      "footer": "Created with Yola"
+    }
   },
   "paywall": {
     "subtitle": "Plan every day, replan without limits and translate freely.",
@@ -1513,7 +1523,8 @@
       "rerouting": "Recalculating route…",
       "voiceOn": "Turn voice guidance on",
       "voiceOff": "Turn voice guidance off"
-    }
+    },
+    "alsoAt": "Also at {{times}}"
   },
   "widget": {
     "title": "Today's plan",
@@ -2059,5 +2070,29 @@
     "backToHotel": "Back to hotel",
     "programMap": "Program on map",
     "meetingTitle": "Meeting"
+  },
+  "identify": {
+    "title": "What is this?",
+    "short": "What is this?",
+    "subtitle": "Point the camera at a building, statue or painting: Yola tells you what it is and its story.",
+    "looking": "Looking…",
+    "unknownTitle": "Not sure what this is",
+    "notSure": "I couldn't identify it with certainty. Here is what I can see:",
+    "probably": "Probably:",
+    "aiNote": "AI answer: may contain mistakes, check important facts.",
+    "addToJournal": "Add to today's journal",
+    "added": "Added to journal"
+  },
+  "morningBrief": {
+    "title": "Good morning! Today in {{city}}",
+    "weather": "{{max}}°/{{min}}° {{description}}.",
+    "umbrella": "Take an umbrella ☔",
+    "first": "First: {{time}} {{title}}."
+  },
+  "cityPass": {
+    "title": "{{pass}} could save you money",
+    "body": "You have {{n}} sights in {{city}} in your plan. One card covers entry fees.",
+    "bodyTransport": "You have {{n}} sights in {{city}} in your plan. One card covers entry fees and public transport.",
+    "compare": "Compare prices on the official site"
   }
 }

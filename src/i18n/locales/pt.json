@@ -589,7 +589,8 @@
     "quotaReached": "Você usou os cartões de lugar de hoje. Veja mais com o Pro.",
     "poweredBy": "Dados do Google Maps",
     "priceRange": "Faixa de preço segundo o Google: {{range}}",
-    "reviews_many": "{{formatted}} avaliações"
+    "reviews_many": "{{formatted}} avaliações",
+    "reviews": "Avaliações"
   },
   "weather": {
     "rain": "{{percent}}% de chuva",
@@ -921,7 +922,16 @@
     "promptRate": "Avaliar {{trip}}",
     "promptCreate": "Criar relatório",
     "promptLater": "Agora não",
-    "starsLabel_many": "{{count}} estrelas"
+    "starsLabel_many": "{{count}} estrelas",
+    "pdf": "Compartilhar como PDF",
+    "pdfLabels": {
+      "dates": "Datas",
+      "program": "Programa",
+      "report": "Relatório",
+      "highlights": "Destaques",
+      "journal": "Diário",
+      "footer": "Criado com o Yola"
+    }
   },
   "paywall": {
     "subtitle": "Planeje todos os dias, refaça planos sem limites e traduza à vontade.",
@@ -1550,7 +1560,8 @@
     "minutes_many": "{{count}} min",
     "transfers_many": "{{count}} baldeações",
     "walk_many": "Caminhar {{count}} min",
-    "stops_many": "{{count}} paradas"
+    "stops_many": "{{count}} paradas",
+    "alsoAt": "Também às {{times}}"
   },
   "widget": {
     "title": "Plano de hoje",
@@ -2098,5 +2109,29 @@
     "backToHotel": "Voltar ao hotel",
     "programMap": "Programa no mapa",
     "meetingTitle": "Encontro"
+  },
+  "identify": {
+    "title": "O que é isto?",
+    "short": "O que é isto?",
+    "subtitle": "Aponte a câmera para um prédio, estátua ou pintura: o Yola diz o que é e conta a história.",
+    "looking": "Olhando…",
+    "unknownTitle": "Não sei ao certo o que é",
+    "notSure": "Não consegui identificar com certeza. Isto é o que vejo:",
+    "probably": "Provavelmente:",
+    "aiNote": "Resposta de IA: pode conter erros, confira fatos importantes.",
+    "addToJournal": "Adicionar ao diário de hoje",
+    "added": "Adicionado ao diário"
+  },
+  "morningBrief": {
+    "title": "Bom dia! Hoje em {{city}}",
+    "weather": "{{max}}°/{{min}}° {{description}}.",
+    "umbrella": "Leve guarda-chuva ☔",
+    "first": "Primeiro: {{time}} {{title}}."
+  },
+  "cityPass": {
+    "title": "{{pass}} pode te fazer economizar",
+    "body": "Seu plano tem {{n}} atrações em {{city}}. Um cartão cobre as entradas.",
+    "bodyTransport": "Seu plano tem {{n}} atrações em {{city}}. Um cartão cobre entradas e transporte público.",
+    "compare": "Compare preços no site oficial"
   }
 }

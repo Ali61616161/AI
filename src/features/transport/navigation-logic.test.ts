@@ -1,6 +1,6 @@
-import { assertEquals } from 'jsr:@std/assert@1';
+import { assert, assertEquals } from 'jsr:@std/assert@1';
 
-import { defaultFromChoice, formatDistance, isArrived, remainingMeters } from './navigation-logic.ts';
+import { defaultFromChoice, formatDistance, isArrived, remainingMeters, stepCamera, zoomForSmoothSpeed } from './navigation-logic.ts';
 
 const istanbul = { lat: 41.0, lng: 28.6 };
 const zurich = { lat: 47.37, lng: 8.54 };
@@ -98,4 +98,32 @@ Deno.test('remainingAlongPath: dolambaçlı rotada kuş uçuşundan uzun, düz r
   assertEquals(Math.abs(straight - remainingMeters(line[0], line)!) < 5, true);
   assertEquals(remainingAlongPath(null, path), null);
   assertEquals(remainingAlongPath(path[0], []), null);
+});
+
+Deno.test('stepCamera: kare hızından bağımsız akıcı takip, yakınlaştırma dur-kalkta sıçramaz', () => {
+  const fix = { lat: 41, lng: 29, heading: 0, speed: 10, at: 0 };
+  // 1 sn boyunca 60 fps ve 15 fps: kamera yaklaşık aynı yere gelir.
+  const run = (fps: number) => {
+    let c: ReturnType<typeof stepCamera> | null = null;
+    for (let t = 0; t <= 1000; t += 1000 / fps) c = stepCamera(c, fix, t);
+    return c!;
+  };
+  const a = run(60);
+  const b = run(15);
+  assert(Math.abs(a.lat - b.lat) * 111_320 < 1.5, 'farklı kare hızında konum farkı 1,5 m altında');
+  // Konum her karede ileri gider (geri sıçrama yok).
+  let c = stepCamera(null, fix, 0);
+  for (let t = 33; t < 1000; t += 33) {
+    const n = stepCamera(c, fix, t);
+    assert(n.lat >= c.lat);
+    c = n;
+  }
+  // Otobüs durunca (hız 0) yakınlaştırma 1 sn içinde ancak çok az değişir.
+  const moving = { ...c, speed: 15, zoom: zoomForSmoothSpeed(15) };
+  let z = moving;
+  for (let t = moving.t + 33; t < moving.t + 1000; t += 33) z = stepCamera(z, { ...fix, speed: 0, at: t }, t);
+  assert(Math.abs(z.zoom - moving.zoom) < 0.05, `zoom ${moving.zoom} → ${z.zoom}`);
+  // İlk GPS düzeltmesindeki büyük sıçramada doğrudan gidilir.
+  const far = stepCamera(c, { ...fix, lat: 41.01, at: c.t + 33 }, c.t + 33);
+  assertEquals(far.lat, 41.01);
 });

@@ -575,7 +575,8 @@
     "loadError": "상세 정보를 불러오지 못했어요. 길찾기는 계속 쓸 수 있어요.",
     "quotaReached": "오늘의 장소 카드를 모두 사용했어요. Pro로 더 보세요.",
     "poweredBy": "데이터 제공: Google 지도",
-    "priceRange": "Google 기준 가격대: {{range}}"
+    "priceRange": "Google 기준 가격대: {{range}}",
+    "reviews": "리뷰"
   },
   "weather": {
     "rain": "비 {{percent}}%",
@@ -883,7 +884,16 @@
     "promptSubtitle": "{{trip}}이(가) 끝났어요. 평가하고 여행 리포트를 받아 보세요.",
     "promptRate": "{{trip}} 평가하기",
     "promptCreate": "리포트 만들기",
-    "promptLater": "나중에"
+    "promptLater": "나중에",
+    "pdf": "PDF로 공유",
+    "pdfLabels": {
+      "dates": "날짜",
+      "program": "일정",
+      "report": "리포트",
+      "highlights": "하이라이트",
+      "journal": "일기",
+      "footer": "Yola로 작성"
+    }
   },
   "paywall": {
     "subtitle": "매일을 계획하고, 제한 없이 다시 짜고, 자유롭게 번역하세요.",
@@ -1476,7 +1486,8 @@
       "rerouting": "경로를 다시 계산하는 중…",
       "voiceOn": "음성 안내 켜기",
       "voiceOff": "음성 안내 끄기"
-    }
+    },
+    "alsoAt": "다른 출발 {{times}}"
   },
   "widget": {
     "title": "오늘의 계획",
@@ -2020,5 +2031,29 @@
     "backToHotel": "호텔로 돌아가기",
     "programMap": "지도에서 일정 보기",
     "meetingTitle": "집합"
+  },
+  "identify": {
+    "title": "이건 뭐예요?",
+    "short": "이건 뭐예요?",
+    "subtitle": "건물, 조각상, 그림에 카메라를 대면 Yola가 무엇인지와 그 이야기를 알려 줘요.",
+    "looking": "찾는 중…",
+    "unknownTitle": "무엇인지 확실하지 않아요",
+    "notSure": "정확히 알아내지 못했어요. 보이는 것은 이래요:",
+    "probably": "아마도:",
+    "aiNote": "AI 답변: 오류가 있을 수 있으니 중요한 정보는 확인하세요.",
+    "addToJournal": "오늘 일기에 추가",
+    "added": "일기에 추가됨"
+  },
+  "morningBrief": {
+    "title": "좋은 아침! 오늘은 {{city}}",
+    "weather": "{{max}}°/{{min}}° {{description}}.",
+    "umbrella": "우산 챙기세요 ☔",
+    "first": "첫 일정: {{time}} {{title}}."
+  },
+  "cityPass": {
+    "title": "{{pass}}로 절약할 수 있어요",
+    "body": "플랜에 {{city}} 명소가 {{n}}곳 있어요. 카드 한 장으로 입장료가 해결돼요.",
+    "bodyTransport": "플랜에 {{city}} 명소가 {{n}}곳 있어요. 카드 한 장으로 입장료와 대중교통이 해결돼요.",
+    "compare": "공식 사이트에서 가격 비교"
   }
 }

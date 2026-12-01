@@ -71,7 +71,33 @@ export type RouteOption = {
   steps: RouteStep[];
   /** Rotanın tamamı: kodlanmış çizgi (Google encoded polyline, 1e-5 hassasiyet); uygulama kendi haritasında çizer. */
   polyline: string | null;
+  /** Aynı hatlarla daha sonraki kalkışlar ("12:52"): ayrı kart yerine bu rotanın altında gösterilir. */
+  alsoAt: string[];
 };
+
+/** Aynı hatlar ve duraklar (toplu taşıma) ya da aynı çizgi (araba, yürüyüş) aynı rota sayılır. */
+export function routeSignature(r: Pick<RouteOption, 'steps' | 'polyline' | 'distanceKm'>): string {
+  const transit = r.steps.filter((s) => s.transit);
+  if (transit.length) return transit.map((s) => `${s.transit!.lineShort ?? s.transit!.line ?? s.transit!.vehicle}|${s.transit!.from}|${s.transit!.to}`).join('>');
+  return r.polyline ?? `${r.distanceKm}|${r.steps.map((s) => s.instruction ?? '').join('>')}`;
+}
+
+/** Tekrarlayan rotaları birleştirir (ilk kalır, sonrakilerin kalkış saatleri alsoAt'a eklenir); en fazla `max` rota. */
+export function dedupeRoutes(routes: RouteOption[], max = 3): RouteOption[] {
+  const out: RouteOption[] = [];
+  const bySig = new Map<string, RouteOption>();
+  for (const r of routes) {
+    const sig = routeSignature(r);
+    const first = bySig.get(sig);
+    if (first) {
+      if (r.departAt && r.departAt !== first.departAt && !first.alsoAt.includes(r.departAt)) first.alsoAt.push(r.departAt);
+      continue;
+    }
+    bySig.set(sig, r);
+    out.push(r);
+  }
+  return out.slice(0, max);
+}
 
 /** Çok uzun rotalarda (ör. kıtalar arası araba) cevabı şişirmemek için çizgi atılır. */
 const MAX_POLYLINE_CHARS = 60_000;
@@ -167,7 +193,7 @@ function transitInfo(d: any): TransitInfo {
 export function normalizeRoutes(data: any, mode: RouteMode): RouteOption[] {
   const routes = Array.isArray(data?.routes) ? data.routes : [];
   // deno-lint-ignore no-explicit-any
-  return routes.slice(0, 3).map((r: any): RouteOption => {
+  const all = routes.slice(0, 6).map((r: any): RouteOption => {
     // deno-lint-ignore no-explicit-any
     const rawSteps: any[] = (Array.isArray(r.legs) ? r.legs : []).flatMap((l: any) => (Array.isArray(l.steps) ? l.steps : []));
     const steps: RouteStep[] = [];
@@ -209,8 +235,10 @@ export function normalizeRoutes(data: any, mode: RouteMode): RouteOption[] {
       arriveAt: transit.findLast((t) => t.transit?.arriveAt)?.transit?.arriveAt ?? null,
       steps: visible,
       polyline: typeof r.polyline?.encodedPolyline === 'string' && r.polyline.encodedPolyline.length <= MAX_POLYLINE_CHARS ? r.polyline.encodedPolyline : null,
+      alsoAt: [],
     };
   });
+  return dedupeRoutes(all);
 }
 
 export async function computeRoutes(input: {

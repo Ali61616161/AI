@@ -2,14 +2,13 @@ import Ionicons from '@expo/vector-icons/Ionicons';
 import * as Linking from 'expo-linking';
 import { router } from 'expo-router';
 import { useEffect, useMemo, useState } from 'react';
-import { Platform, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { Chip } from '@/components/ui/chip';
 import { Text } from '@/components/ui/text';
-import { getCurrentLocation } from '@/features/plan/replan';
 import { hotelFor, hotelRouteParams } from '@/features/plan/hotel';
 import type { PlanDayRow, PlanItemRow } from '@/features/trips/queries';
 import { formatDayShort, formatTime, todayIsoDate } from '@/lib/format';
@@ -33,7 +32,7 @@ type Props = {
 
 /**
  * Okul / grup gezisi kartı: öğretmen ve buluşma bilgileri (telefonda, internetsiz), "boş zamanım var" önerisi,
- * öğretmene konum gönderme ve programdan önce hatırlatmalar.
+ * "Bu ne?" (kameradan tanıma) ve programdan önce hatırlatmalar.
  */
 export function SchoolCard({ tripId, days, dates, canEdit }: Props) {
   const { t } = useTranslation();
@@ -85,14 +84,6 @@ export function SchoolCard({ tripId, days, dates, canEdit }: Props) {
     const sameDay = next && new Date(next.starts_at!).toDateString() === new Date(now).toDateString();
     const prefill = sameDay ? t('school.freeTimePrompt', { time: formatTime(next.starts_at!, next.timezone), title: next.title }) : t('school.freeTimePromptOpen');
     router.push({ pathname: '/assistant', params: { tripId, prefill } });
-  }
-
-  async function sendLocation() {
-    const here = await getCurrentLocation();
-    if (!here || !info?.teacherPhone) return;
-    const body = encodeURIComponent(t('school.locationMessage', { url: `https://maps.google.com/?q=${here.lat.toFixed(5)},${here.lng.toFixed(5)}` }));
-    // iOS "&body=", Android "?body=" bekler.
-    Linking.openURL(`sms:${dialable(info.teacherPhone)}${Platform.OS === 'ios' ? '&' : '?'}body=${body}`).catch(() => undefined);
   }
 
   const filled = hasGroupInfo(info);
@@ -159,7 +150,7 @@ export function SchoolCard({ tripId, days, dates, canEdit }: Props) {
           <Chip icon="map-outline" label={t('school.programMap')} onPress={() => router.push({ pathname: '/map', params: { points: JSON.stringify(mapPoints), name: t('school.programMap') } })} />
         )}
         {canEdit && <Chip icon="sparkles-outline" label={t('school.freeTime')} onPress={freeTime} />}
-        {info?.teacherPhone ? <Chip icon="paper-plane-outline" label={t('school.sendLocation')} onPress={sendLocation} /> : null}
+        <Chip icon="camera-outline" label={t('identify.short')} onPress={() => router.push({ pathname: '/identify', params: { tripId } })} />
       </View>
 
       {reminderItems.length > 0 && reminders !== null && (

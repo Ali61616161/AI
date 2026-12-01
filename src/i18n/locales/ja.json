@@ -575,7 +575,8 @@
     "loadError": "詳細を読み込めませんでした。経路は引き続き確認できます。",
     "quotaReached": "本日の場所カードを使い切りました。Proならもっと見られます。",
     "poweredBy": "データ提供：Googleマップ",
-    "priceRange": "Googleによる価格帯：{{range}}"
+    "priceRange": "Googleによる価格帯：{{range}}",
+    "reviews": "レビュー"
   },
   "weather": {
     "rain": "降水確率{{percent}}%",
@@ -883,7 +884,16 @@
     "promptSubtitle": "{{trip}}は終了しました。評価して旅行レポートを受け取りましょう。",
     "promptRate": "{{trip}}を評価",
     "promptCreate": "レポートを作成",
-    "promptLater": "今はしない"
+    "promptLater": "今はしない",
+    "pdf": "PDFで共有",
+    "pdfLabels": {
+      "dates": "日付",
+      "program": "日程",
+      "report": "レポート",
+      "highlights": "ハイライト",
+      "journal": "日記",
+      "footer": "Yolaで作成"
+    }
   },
   "paywall": {
     "subtitle": "毎日を計画し、無制限にプランを組み替え、自由に翻訳できます。",
@@ -1476,7 +1486,8 @@
       "rerouting": "ルートを再計算しています…",
       "voiceOn": "音声案内をオンにする",
       "voiceOff": "音声案内をオフにする"
-    }
+    },
+    "alsoAt": "他の便 {{times}}"
   },
   "widget": {
     "title": "今日のプラン",
@@ -2020,5 +2031,29 @@
     "backToHotel": "ホテルに戻る",
     "programMap": "地図で日程を見る",
     "meetingTitle": "集合"
+  },
+  "identify": {
+    "title": "これは何？",
+    "short": "これは何？",
+    "subtitle": "建物や像、絵画にカメラを向けると、Yolaがそれが何か、その歴史を教えます。",
+    "looking": "確認中…",
+    "unknownTitle": "何かはっきりしません",
+    "notSure": "確実には特定できませんでした。見えるのは次のとおりです：",
+    "probably": "おそらく：",
+    "aiNote": "AIの回答：誤りを含む場合があります。重要な情報は確認してください。",
+    "addToJournal": "今日の日記に追加",
+    "added": "日記に追加しました"
+  },
+  "morningBrief": {
+    "title": "おはようございます！今日は{{city}}",
+    "weather": "{{max}}°/{{min}}° {{description}}。",
+    "umbrella": "傘を持っていきましょう ☔",
+    "first": "最初：{{time}} {{title}}。"
+  },
+  "cityPass": {
+    "title": "{{pass}}でお得になるかも",
+    "body": "プランに{{city}}の見どころが{{n}}か所あります。1枚のカードで入場料がカバーされます。",
+    "bodyTransport": "プランに{{city}}の見どころが{{n}}か所あります。1枚のカードで入場料と公共交通がカバーされます。",
+    "compare": "公式サイトで料金を比較"
   }
 }

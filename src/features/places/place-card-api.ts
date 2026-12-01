@@ -29,7 +29,11 @@ export type PlaceCard = {
   openNow: boolean | null;
   hours: string[];
   photos: PlaceCardPhoto[];
+  /** Google yorumları (en alakalı ilk 3; eski sunucu sürümünde boş). */
+  reviews?: PlaceCardReview[];
 };
+
+export type PlaceCardReview = { author: string | null; authorUrl: string | null; photo: string | null; rating: number | null; when: string | null; text: string; maps: string | null };
 
 /** Fotoğraf adresleri kısa ömürlüdür; bu yüzden kısa süre önbellekte tutulur. */
 export function usePlaceCard(placeId: string | undefined) {
@@ -58,3 +62,6 @@ export function openPlaceCard(p: PlaceCardParams) {
     },
   });
 }
+
+/** Google yer kimliği biçimi (sunucudaki PLACE_ID_PATTERN ile aynı); haritadan gelen kimlik doğrulanır. */
+export const PLACE_ID_PATTERN_CLIENT = /^[A-Za-z0-9_-]{10,200}$/;

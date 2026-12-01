@@ -582,7 +582,8 @@
     "loadError": "Impossibile caricare i dettagli. Puoi comunque ottenere le indicazioni.",
     "quotaReached": "Hai usato le schede dei luoghi di oggi. Altre con Pro.",
     "poweredBy": "Dati da Google Maps",
-    "priceRange": "Fascia di prezzo secondo Google: {{range}}"
+    "priceRange": "Fascia di prezzo secondo Google: {{range}}",
+    "reviews": "Recensioni"
   },
   "weather": {
     "rain": "{{percent}}% pioggia",
@@ -902,7 +903,16 @@
     "promptSubtitle": "{{trip}} è finito. Valutalo e ricevi il tuo resoconto di viaggio.",
     "promptRate": "Valuta {{trip}}",
     "promptCreate": "Crea resoconto",
-    "promptLater": "Non ora"
+    "promptLater": "Non ora",
+    "pdf": "Condividi come PDF",
+    "pdfLabels": {
+      "dates": "Date",
+      "program": "Programma",
+      "report": "Resoconto",
+      "highlights": "In evidenza",
+      "journal": "Diario",
+      "footer": "Creato con Yola"
+    }
   },
   "paywall": {
     "subtitle": "Pianifica ogni giorno, ripianifica senza limiti e traduci liberamente.",
@@ -1513,7 +1523,8 @@
       "rerouting": "Ricalcolo del percorso…",
       "voiceOn": "Attiva le indicazioni vocali",
       "voiceOff": "Disattiva le indicazioni vocali"
-    }
+    },
+    "alsoAt": "Anche alle {{times}}"
   },
   "widget": {
     "title": "Il piano di oggi",
@@ -2059,5 +2070,29 @@
     "backToHotel": "Torna in hotel",
     "programMap": "Programma sulla mappa",
     "meetingTitle": "Ritrovo"
+  },
+  "identify": {
+    "title": "Che cos’è?",
+    "short": "Che cos’è?",
+    "subtitle": "Inquadra un edificio, una statua o un dipinto: Yola ti dice cos’è e la sua storia.",
+    "looking": "Sto guardando…",
+    "unknownTitle": "Non sono sicuro di cosa sia",
+    "notSure": "Non sono riuscito a identificarlo con certezza. Ecco cosa vedo:",
+    "probably": "Probabilmente:",
+    "aiNote": "Risposta IA: può contenere errori, verifica i dati importanti.",
+    "addToJournal": "Aggiungi al diario di oggi",
+    "added": "Aggiunto al diario"
+  },
+  "morningBrief": {
+    "title": "Buongiorno! Oggi a {{city}}",
+    "weather": "{{max}}°/{{min}}° {{description}}.",
+    "umbrella": "Prendi l’ombrello ☔",
+    "first": "Prima: {{time}} {{title}}."
+  },
+  "cityPass": {
+    "title": "Con {{pass}} potresti risparmiare",
+    "body": "Nel tuo piano ci sono {{n}} visite a {{city}}. Una carta copre gli ingressi.",
+    "bodyTransport": "Nel tuo piano ci sono {{n}} visite a {{city}}. Una carta copre ingressi e trasporti pubblici.",
+    "compare": "Confronta i prezzi sul sito ufficiale"
   }
 }

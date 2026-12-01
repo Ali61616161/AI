@@ -430,6 +430,7 @@ export default function TripLiveScreen() {
                   {isToday && <Chip icon="cafe-outline" label={t('live.nearby')} onPress={() => router.dismissTo('/explore')} />}
                   <Chip icon="wallet-outline" label={t('live.quick.expense')} onPress={() => router.push({ pathname: '/expenses', params: { tripId } })} />
                   <Chip icon="camera-outline" label={t('live.quick.journal')} onPress={() => router.push({ pathname: '/trip-journal', params: { tripId } })} />
+                  <Chip icon="scan-outline" label={t('identify.short')} onPress={() => router.push({ pathname: '/identify', params: { tripId } })} />
                   {isToday && canEdit && !freeDay && <Chip icon="shuffle-outline" label={replan.isPending ? t('common.loading') : t('live.quick.rearrange')} onPress={() => (replan.isPending ? undefined : rearrange('now'))} />}
                   {freeKey && <Chip icon={freeDay ? 'checkmark-circle' : 'sunny-outline'} label={isToday ? t('live.freeDay') : t('live.freeDayThis')} selected={freeDay} onPress={() => setFreeDay(freeKey, !freeDay)} />}
                 </ScrollView>

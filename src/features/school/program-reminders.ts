@@ -9,7 +9,7 @@ export const BEFORE_MIN = 15;
 /** Akşam özeti saati (telefonun yerel saati). */
 export const EVENING_HOUR = 20;
 /** iOS bir uygulamaya en fazla 64 bekleyen bildirim izni verir; diğer hatırlatmalara yer bırakılır. */
-export const MAX_REMINDERS = 40;
+export const MAX_REMINDERS = 36;
 
 function localDateKey(d: Date): string {
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;

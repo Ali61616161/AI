@@ -271,3 +271,18 @@ Deno.test('rankNearby: Google gibi popülerlik ve yakınlık birlikte tartılır
   assertEquals(ranked.includes('Çok uzak'), false);
   assertEquals(ranked.at(-1), 'İyi ama uzak');
 });
+
+Deno.test('normalizePlaceDetails: en fazla 3 yorum, metinsizler atlanır, uzun metin kısalır, atıf korunur', () => {
+  const review = (text: string | null, rating = 5) => ({
+    rating,
+    text: text === null ? undefined : { text },
+    relativePublishTimeDescription: '2 hafta önce',
+    authorAttribution: { displayName: 'Ayşe', uri: 'https://www.google.com/maps/contrib/1', photoUri: 'https://lh3.googleusercontent.com/a' },
+  });
+  const d = normalizePlaceDetails({ ...detailRaw(), reviews: [review('Harika kahve'), review(null), review('x'.repeat(900), 4), review('Üçüncü'), review('Dördüncü')] })!;
+  assertEquals(d.reviews.length, 3);
+  assertEquals(d.reviews[0], { author: 'Ayşe', authorUrl: 'https://www.google.com/maps/contrib/1', photo: 'https://lh3.googleusercontent.com/a', rating: 5, when: '2 hafta önce', text: 'Harika kahve', maps: null });
+  assertEquals(d.reviews[1].text.length, 600);
+  assertEquals(d.reviews[1].rating, 4);
+  assertEquals(normalizePlaceDetails(detailRaw())!.reviews, []);
+});

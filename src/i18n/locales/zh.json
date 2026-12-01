@@ -575,7 +575,8 @@
     "loadError": "无法加载详情，但仍可获取路线。",
     "quotaReached": "今天的地点卡片次数已用完。升级 Pro 查看更多。",
     "poweredBy": "数据来自 Google 地图",
-    "priceRange": "谷歌价格区间：{{range}}"
+    "priceRange": "谷歌价格区间：{{range}}",
+    "reviews": "评价"
   },
   "weather": {
     "rain": "降雨 {{percent}}%",
@@ -883,7 +884,16 @@
     "promptSubtitle": "{{trip}} 已结束。给它打个分，生成你的旅行报告。",
     "promptRate": "为 {{trip}} 打分",
     "promptCreate": "生成报告",
-    "promptLater": "以后再说"
+    "promptLater": "以后再说",
+    "pdf": "以 PDF 分享",
+    "pdfLabels": {
+      "dates": "日期",
+      "program": "行程",
+      "report": "报告",
+      "highlights": "亮点",
+      "journal": "日记",
+      "footer": "由 Yola 生成"
+    }
   },
   "paywall": {
     "subtitle": "规划每一天，无限次调整计划，畅享翻译。",
@@ -1476,7 +1486,8 @@
       "rerouting": "正在重新规划路线…",
       "voiceOn": "开启语音导航",
       "voiceOff": "关闭语音导航"
-    }
+    },
+    "alsoAt": "其他班次 {{times}}"
   },
   "widget": {
     "title": "今日计划",
@@ -2020,5 +2031,29 @@
     "backToHotel": "回酒店",
     "programMap": "地图上的行程",
     "meetingTitle": "集合"
+  },
+  "identify": {
+    "title": "这是什么？",
+    "short": "这是什么？",
+    "subtitle": "把相机对准建筑、雕像或画作：Yola 告诉你它是什么以及背后的故事。",
+    "looking": "正在识别…",
+    "unknownTitle": "不确定这是什么",
+    "notSure": "无法确定识别。我能看到的是：",
+    "probably": "可能是：",
+    "aiNote": "AI 回答：可能有误，请核实重要信息。",
+    "addToJournal": "添加到今天的日记",
+    "added": "已添加到日记"
+  },
+  "morningBrief": {
+    "title": "早上好！今天在{{city}}",
+    "weather": "{{max}}°/{{min}}° {{description}}。",
+    "umbrella": "记得带伞 ☔",
+    "first": "第一项：{{time}} {{title}}。"
+  },
+  "cityPass": {
+    "title": "{{pass}} 可能帮你省钱",
+    "body": "你的计划中在{{city}}有 {{n}} 个景点。一张卡涵盖门票。",
+    "bodyTransport": "你的计划中在{{city}}有 {{n}} 个景点。一张卡涵盖门票和公共交通。",
+    "compare": "在官网比较价格"
   }
 }

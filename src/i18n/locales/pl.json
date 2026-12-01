@@ -596,7 +596,8 @@
     "poweredBy": "Dane z Map Google",
     "priceRange": "Przedział cenowy według Google: {{range}}",
     "reviews_few": "{{formatted}} opinie",
-    "reviews_many": "{{formatted}} opinii"
+    "reviews_many": "{{formatted}} opinii",
+    "reviews": "Opinie"
   },
   "weather": {
     "rain": "{{percent}}% deszczu",
@@ -940,7 +941,16 @@
     "promptCreate": "Utwórz raport",
     "promptLater": "Nie teraz",
     "starsLabel_few": "{{count}} gwiazdki",
-    "starsLabel_many": "{{count}} gwiazdek"
+    "starsLabel_many": "{{count}} gwiazdek",
+    "pdf": "Udostępnij jako PDF",
+    "pdfLabels": {
+      "dates": "Daty",
+      "program": "Program",
+      "report": "Raport",
+      "highlights": "Najważniejsze",
+      "journal": "Dziennik",
+      "footer": "Utworzono w Yola"
+    }
   },
   "paywall": {
     "subtitle": "Planuj każdy dzień, zmieniaj plany bez limitu i tłumacz swobodnie.",
@@ -1587,7 +1597,8 @@
     "walk_few": "Spacer {{count}} min",
     "walk_many": "Spacer {{count}} min",
     "stops_few": "{{count}} przystanki",
-    "stops_many": "{{count}} przystanków"
+    "stops_many": "{{count}} przystanków",
+    "alsoAt": "Także o {{times}}"
   },
   "widget": {
     "title": "Dzisiejszy plan",
@@ -2137,5 +2148,29 @@
     "backToHotel": "Powrót do hotelu",
     "programMap": "Program na mapie",
     "meetingTitle": "Zbiórka"
+  },
+  "identify": {
+    "title": "Co to jest?",
+    "short": "Co to jest?",
+    "subtitle": "Skieruj aparat na budynek, pomnik lub obraz: Yola powie, co to jest i opowie historię.",
+    "looking": "Sprawdzam…",
+    "unknownTitle": "Nie wiem na pewno, co to jest",
+    "notSure": "Nie udało się tego pewnie rozpoznać. Oto co widzę:",
+    "probably": "Prawdopodobnie:",
+    "aiNote": "Odpowiedź AI: może zawierać błędy, sprawdź ważne fakty.",
+    "addToJournal": "Dodaj do dzisiejszego dziennika",
+    "added": "Dodano do dziennika"
+  },
+  "morningBrief": {
+    "title": "Dzień dobry! Dziś w {{city}}",
+    "weather": "{{max}}°/{{min}}° {{description}}.",
+    "umbrella": "Weź parasol ☔",
+    "first": "Najpierw: {{time}} {{title}}."
+  },
+  "cityPass": {
+    "title": "{{pass}} może pomóc zaoszczędzić",
+    "body": "Masz w planie {{n}} atrakcji w {{city}}. Jedna karta obejmuje bilety wstępu.",
+    "bodyTransport": "Masz w planie {{n}} atrakcji w {{city}}. Jedna karta obejmuje bilety wstępu i komunikację.",
+    "compare": "Porównaj ceny na oficjalnej stronie"
   }
 }

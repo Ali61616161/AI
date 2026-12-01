@@ -10,11 +10,15 @@
 //     Google'ın doğal (Chirp 3 HD / Neural2) sesleriyle okur; hata olursa uygulama cihaz sesine döner.
 //   POST { "mode": "image", "image": base64, "mime_type", "target" }
 //     → { kind, source_language, summary, items[], quota }  (kota: menu_scan, 1)
+//   POST { "mode": "identify", "image": base64, "mime_type", "target", "lat"?, "lng"?, "city"? }
+//     → { landmark: { recognized, kind, name, summary, history, facts[], tip, confidence }, quota }  (kota: landmark_scan, 1)
+//     Kameradan "Bu ne?": bina, anıt, heykel, tablo tanıma; konum yalnızca ipucu.
 //
 // Sunucu sırları: GOOGLE_TRANSLATE_API_KEY (yoksa GOOGLE_MAPS_API_KEY), GEMINI_API_KEY.
 import { consumeQuota, userClient } from '../_shared/auth.ts';
 import { DEFAULT_GEMINI_MODEL, GeminiError, generateJson } from '../_shared/gemini.ts';
 import { corsHeaders, error, json } from '../_shared/http.ts';
+import { buildLandmarkPrompt, LANDMARK_RESPONSE_SCHEMA, normalizeLandmark } from '../_shared/landmark.ts';
 import { listTtsVoices, MAX_TTS_CHARS, pickTtsVoice, synthesize, TtsError } from '../_shared/tts.ts';
 import {
   buildImagePrompt,
@@ -141,5 +145,41 @@ Deno.serve(async (req) => {
     }
   }
 
-  return error('bad_request', 400, 'mode must be text, voice, speak or image');
+  if (body.mode === 'identify') {
+    const apiKey = Deno.env.get('GEMINI_API_KEY');
+    if (!apiKey) return error('not_configured', 503, 'GEMINI_API_KEY is not set');
+    const mime = String(body.mime_type ?? '');
+    const image = typeof body.image === 'string' ? body.image : '';
+    if (!IMAGE_TYPES.includes(mime)) return error('unsupported_file', 400);
+    if (!image) return error('bad_request', 400, 'image is required');
+    if (image.length * 0.75 > MAX_IMAGE_BYTES) return error('file_too_large', 413);
+    if (!isLanguageCode(body.target)) return error('bad_request', 400, 'target must be a language code');
+
+    const quota = await consumeQuota(supabase, 'landmark_scan', null);
+    if (!quota.allowed) return json({ error: { code: 'quota_exceeded', message: 'quota_exceeded' }, quota: { plan: quota.plan, remaining: quota.remaining } }, 402);
+
+    const lat = Number(body.lat);
+    const lng = Number(body.lng);
+    const near = Number.isFinite(lat) && Number.isFinite(lng) && Math.abs(lat) <= 90 && Math.abs(lng) <= 180
+      ? { lat, lng, city: typeof body.city === 'string' ? body.city.trim().slice(0, 80) || null : null }
+      : null;
+    const languageName = new Intl.DisplayNames(['en'], { type: 'language' }).of(body.target) ?? body.target;
+    try {
+      const raw = await generateJson({
+        apiBase: Deno.env.get('GEMINI_API_BASE'),
+        apiKey,
+        model: Deno.env.get('GEMINI_MODEL') ?? DEFAULT_MODEL,
+        prompt: buildLandmarkPrompt(languageName, near),
+        file: { mimeType: mime, base64: image },
+        responseSchema: LANDMARK_RESPONSE_SCHEMA,
+        timeoutMs: 60_000,
+      });
+      return json({ landmark: normalizeLandmark(raw), quota: { plan: quota.plan, remaining: quota.remaining } });
+    } catch (e) {
+      console.error('identify failed', e instanceof GeminiError ? e.message : String(e));
+      return error('ai_failed', 502);
+    }
+  }
+
+  return error('bad_request', 400, 'mode must be text, voice, speak, image or identify');
 });

@@ -7,6 +7,7 @@ import { useSessionStore } from '@/stores/session-store';
 import { useAdsBootstrap } from '@/features/ads/use-ads-bootstrap';
 import { useNotificationLinks } from '@/features/engagement/notification-links';
 import { useEndedTripPrompt } from '@/features/report/use-ended-trip-prompt';
+import { useMorningBriefs } from '@/features/engagement/morning-brief';
 import { useSyncLiveActivity } from '@/features/widget/use-sync-live-activity';
 import { useSyncWidget } from '@/features/widget/use-sync-widget';
 
@@ -20,6 +21,7 @@ export default function AppLayout() {
   useNotificationLinks();
   useSyncWidget();
   useSyncLiveActivity();
+  useMorningBriefs();
   useEndedTripPrompt();
   // Satın almalar Supabase kullanıcısına bağlanır (RevenueCat app_user_id).
   useEffect(() => {
@@ -47,6 +49,7 @@ export default function AppLayout() {
       <Stack.Screen name="currency" options={{ presentation: 'modal' }} />
       <Stack.Screen name="wallet" options={{ presentation: 'modal' }} />
       <Stack.Screen name="group-info" options={{ presentation: 'modal' }} />
+      <Stack.Screen name="identify" options={{ presentation: 'modal' }} />
       <Stack.Screen name="packing" options={{ presentation: 'modal' }} />
       <Stack.Screen name="visa" options={{ presentation: 'modal' }} />
       <Stack.Screen name="jetlag" options={{ presentation: 'modal' }} />

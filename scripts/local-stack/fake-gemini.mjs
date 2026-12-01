@@ -92,6 +92,8 @@ http
         ? 'itinerary'
         : prompt.includes('You are a travel translator')
           ? 'image'
+          : prompt.includes('knowledgeable, friendly local guide')
+            ? 'landmark'
           : prompt.includes('plans a short tourism trip')
             ? 'visa'
             : prompt.includes('end-of-trip summary')
@@ -113,6 +115,8 @@ http
         ? crisis(prompt)
         : kind === 'itinerary'
           ? itinerary(prompt)
+          : kind === 'landmark'
+            ? { recognized: true, kind: 'building', name: 'TEST Mozarts Geburtshaus', summary: `TEST near ${/latitude ([\d.-]+)/.exec(prompt)?.[1] ?? 'unknown'}`, history: 'TEST history', facts: ['1756'], tip: '', confidence: 'high' }
           : kind === 'image'
             ? {
                 kind: 'menu',

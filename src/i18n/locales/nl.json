@@ -582,7 +582,8 @@
     "loadError": "De details konden niet worden geladen. Je kunt nog wel de route bekijken.",
     "quotaReached": "Je hebt de plaatskaarten van vandaag gebruikt. Zie meer met Pro.",
     "poweredBy": "Gegevens van Google Maps",
-    "priceRange": "Prijsklasse volgens Google: {{range}}"
+    "priceRange": "Prijsklasse volgens Google: {{range}}",
+    "reviews": "Beoordelingen"
   },
   "weather": {
     "rain": "{{percent}}% regen",
@@ -902,7 +903,16 @@
     "promptSubtitle": "{{trip}} is voorbij. Beoordeel hem en ontvang je reisverslag.",
     "promptRate": "{{trip}} beoordelen",
     "promptCreate": "Verslag maken",
-    "promptLater": "Nu niet"
+    "promptLater": "Nu niet",
+    "pdf": "Delen als pdf",
+    "pdfLabels": {
+      "dates": "Data",
+      "program": "Programma",
+      "report": "Verslag",
+      "highlights": "Hoogtepunten",
+      "journal": "Dagboek",
+      "footer": "Gemaakt met Yola"
+    }
   },
   "paywall": {
     "subtitle": "Plan elke dag, plan onbeperkt opnieuw en vertaal vrij.",
@@ -1513,7 +1523,8 @@
       "rerouting": "Route opnieuw berekenen…",
       "voiceOn": "Spraakbegeleiding aanzetten",
       "voiceOff": "Spraakbegeleiding uitzetten"
-    }
+    },
+    "alsoAt": "Ook om {{times}}"
   },
   "widget": {
     "title": "Plan van vandaag",
@@ -2059,5 +2070,29 @@
     "backToHotel": "Terug naar hotel",
     "programMap": "Programma op de kaart",
     "meetingTitle": "Verzamelpunt"
+  },
+  "identify": {
+    "title": "Wat is dit?",
+    "short": "Wat is dit?",
+    "subtitle": "Richt de camera op een gebouw, standbeeld of schilderij: Yola vertelt wat het is en het verhaal erachter.",
+    "looking": "Even kijken…",
+    "unknownTitle": "Niet zeker wat dit is",
+    "notSure": "Ik kon het niet met zekerheid herkennen. Dit zie ik:",
+    "probably": "Waarschijnlijk:",
+    "aiNote": "AI-antwoord: kan fouten bevatten, controleer belangrijke feiten.",
+    "addToJournal": "Toevoegen aan dagboek van vandaag",
+    "added": "Toegevoegd aan dagboek"
+  },
+  "morningBrief": {
+    "title": "Goedemorgen! Vandaag in {{city}}",
+    "weather": "{{max}}°/{{min}}° {{description}}.",
+    "umbrella": "Neem een paraplu mee ☔",
+    "first": "Eerst: {{time}} {{title}}."
+  },
+  "cityPass": {
+    "title": "Met de {{pass}} kun je besparen",
+    "body": "Je plan heeft {{n}} bezienswaardigheden in {{city}}. Eén kaart dekt de entree.",
+    "bodyTransport": "Je plan heeft {{n}} bezienswaardigheden in {{city}}. Eén kaart dekt entree en openbaar vervoer.",
+    "compare": "Vergelijk prijzen op de officiële site"
   }
 }

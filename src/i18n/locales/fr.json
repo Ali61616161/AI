@@ -582,7 +582,8 @@
     "loadError": "Impossible de charger les détails. Tu peux quand même obtenir l’itinéraire.",
     "quotaReached": "Tu as utilisé les fiches de lieux du jour. Plus avec Pro.",
     "poweredBy": "Données de Google Maps",
-    "priceRange": "Fourchette de prix selon Google : {{range}}"
+    "priceRange": "Fourchette de prix selon Google : {{range}}",
+    "reviews": "Avis"
   },
   "weather": {
     "rain": "{{percent}} % de pluie",
@@ -902,7 +903,16 @@
     "promptSubtitle": "{{trip}} est terminé. Note-le et obtiens ton rapport de voyage.",
     "promptRate": "Noter {{trip}}",
     "promptCreate": "Créer le rapport",
-    "promptLater": "Pas maintenant"
+    "promptLater": "Pas maintenant",
+    "pdf": "Partager en PDF",
+    "pdfLabels": {
+      "dates": "Dates",
+      "program": "Programme",
+      "report": "Bilan",
+      "highlights": "Temps forts",
+      "journal": "Journal",
+      "footer": "Créé avec Yola"
+    }
   },
   "paywall": {
     "subtitle": "Planifie chaque jour, replanifie sans limite et traduis librement.",
@@ -1513,7 +1523,8 @@
       "rerouting": "Recalcul de l'itinéraire…",
       "voiceOn": "Activer le guidage vocal",
       "voiceOff": "Désactiver le guidage vocal"
-    }
+    },
+    "alsoAt": "Aussi à {{times}}"
   },
   "widget": {
     "title": "Programme du jour",
@@ -2059,5 +2070,29 @@
     "backToHotel": "Retour à l’hôtel",
     "programMap": "Programme sur la carte",
     "meetingTitle": "Rendez-vous"
+  },
+  "identify": {
+    "title": "Qu’est-ce que c’est ?",
+    "short": "C’est quoi ?",
+    "subtitle": "Pointez l’appareil vers un bâtiment, une statue ou un tableau : Yola vous dit ce que c’est et son histoire.",
+    "looking": "Je regarde…",
+    "unknownTitle": "Je ne sais pas ce que c’est",
+    "notSure": "Je n’ai pas pu l’identifier avec certitude. Voici ce que je vois :",
+    "probably": "Probablement :",
+    "aiNote": "Réponse IA : peut contenir des erreurs, vérifiez les faits importants.",
+    "addToJournal": "Ajouter au journal du jour",
+    "added": "Ajouté au journal"
+  },
+  "morningBrief": {
+    "title": "Bonjour ! Aujourd’hui à {{city}}",
+    "weather": "{{max}}°/{{min}}° {{description}}.",
+    "umbrella": "Prenez un parapluie ☔",
+    "first": "D’abord : {{time}} {{title}}."
+  },
+  "cityPass": {
+    "title": "{{pass}} pourrait vous faire économiser",
+    "body": "Votre plan compte {{n}} visites à {{city}}. Une carte couvre les entrées.",
+    "bodyTransport": "Votre plan compte {{n}} visites à {{city}}. Une carte couvre les entrées et les transports.",
+    "compare": "Comparez les prix sur le site officiel"
   }
 }

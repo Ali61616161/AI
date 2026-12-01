@@ -212,3 +212,42 @@ export function remainingAlongPath(here: LatLng | null, path: LatLng[]): number 
   for (let i = best.seg + 1; i < path.length - 1; i++) total += seg(i);
   return Math.round(total);
 }
+
+/** Akıcı takip kamerasının durumu (her karede güncellenir). */
+export type CamState = { lat: number; lng: number; heading: number; zoom: number; speed: number; t: number };
+
+/** Ortalama hıza göre kesintisiz yakınlaştırma: yürürken 18, ~80 km/s ve üstünde 16.3. */
+export function zoomForSmoothSpeed(speed: number): number {
+  return 18 - Math.min(Math.max((speed - 2) / 20, 0), 1) * 1.7;
+}
+
+/** Zaman sabitiyle (sn) üstel yumuşatma katsayısı; kare hızından bağımsız aynı akış. */
+const ease = (dtSec: number, tauSec: number) => 1 - Math.exp(-dtSec / tauSec);
+
+/**
+ * Kameranın bir sonraki karesi. Konum, tahmini konuma (hız ve yönle ilerletilmiş) yumuşakça yaklaşır; yön yavaşça
+ * döner; yakınlaştırma anlık değil birkaç saniyelik ortalama hıza göre ve yavaşça değişir (otobüs dur-kalk
+ * yaptıkça harita büyüyüp küçülmez). Kare hızı ne olursa olsun aynı akışı verir.
+ */
+export function stepCamera(prev: CamState | null, fix: Fix, nowMs: number): CamState {
+  const target = predictPosition(fix, nowMs, 1.5);
+  const fixSpeed = fix.speed ?? 0;
+  if (!prev) {
+    return { lat: target.lat, lng: target.lng, heading: fix.heading ?? 0, speed: fixSpeed, zoom: zoomForSmoothSpeed(fixSpeed), t: nowMs };
+  }
+  const dt = Math.min(Math.max((nowMs - prev.t) / 1000, 0), 0.5);
+  const p = ease(dt, 0.35);
+  // Çok uzağa sıçradıysa (ör. GPS ilk düzeltmesi) yumuşatma yapılmaz, doğrudan gidilir.
+  const jumpM = Math.hypot((target.lat - prev.lat) * M_PER_DEG, (target.lng - prev.lng) * M_PER_DEG * Math.cos((prev.lat * Math.PI) / 180));
+  const snap = jumpM > 300;
+  const speed = prev.speed + (fixSpeed - prev.speed) * ease(dt, 6);
+  const heading = fix.heading !== null && fixSpeed >= MOVING_MS ? blendHeading(prev.heading, fix.heading, ease(dt, 0.6)) : prev.heading;
+  return {
+    lat: snap ? target.lat : prev.lat + (target.lat - prev.lat) * p,
+    lng: snap ? target.lng : prev.lng + (target.lng - prev.lng) * p,
+    heading,
+    speed,
+    zoom: prev.zoom + (zoomForSmoothSpeed(speed) - prev.zoom) * ease(dt, 3),
+    t: nowMs,
+  };
+}

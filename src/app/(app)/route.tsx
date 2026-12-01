@@ -189,7 +189,7 @@ export default function RouteScreen() {
             </Card>
           ) : (
             <>
-              <RouteMap polyline={data.routes[Math.min(selected, data.routes.length - 1)]?.polyline ?? null} />
+              <RouteMap route={data.routes[Math.min(selected, data.routes.length - 1)] ?? null} walkOnly={mode === 'walk'} />
               {data.routes.map((r, i) => (
                 <RouteCard key={i} mode={mode} route={r} best={i === Math.min(selected, data.routes.length - 1)} onPress={() => setSelected(i)} />
               ))}
@@ -243,6 +243,11 @@ function RouteCard({ route, best, mode, onPress }: { route: RouteChoice; best: b
           </View>
         )}
       </View>
+      {route.alsoAt && route.alsoAt.length > 0 && (
+        <Text variant="caption" color="primary">
+          {t('route.alsoAt', { times: route.alsoAt.join(', ') })}
+        </Text>
+      )}
       {mode === 'transit' && route.steps.map((s, i) => <StepRow key={i} step={s} />)}
     </Card>
   );

@@ -18,20 +18,21 @@ import { useTheme } from '@/theme/use-theme';
 import { VEHICLE_ICONS, type RouteChoice, type RouteStepWithTickets } from './api';
 import { speakNatural, stopSpeaking } from '@/features/translate/speak';
 import { translateLanguage } from '@/features/translate/languages';
-import { blendHeading, currentStepIndex, destinationPoint, distanceToPathM, formatDistance, isArrived, isOffRoute, predictPosition, REROUTE_M, remainingAlongPath, remainingMeters, splitAtNearest, turnIcon, zoomForSpeed, type Fix, type TurnIcon } from './navigation-logic';
+import { currentStepIndex, destinationPoint, distanceToPathM, formatDistance, isArrived, isOffRoute, REROUTE_M, remainingAlongPath, remainingMeters, splitAtNearest, stepCamera, turnIcon, type CamState, type Fix, type TurnIcon } from './navigation-logic';
+import { PoiCard } from './poi-card';
 import { decodePolyline, thin } from './polyline';
 
 const LINE = '#FF5A36';
 const PASSED = '#8C97B2';
 /**
- * Kamera bu aralıkla (ms) güncellenir ve her güncelleme aynı sürede kayar (konum 1-2 sn'de bir gelse de harita akıcı).
- * Daha sık (200 ms) güncelleme, animasyonları üst üste bindirip haritayı kastırıyordu.
+ * Kamera her karede (en çok ~30 fps) animasyonsuz konumlanır; akış stepCamera'nın zamana bağlı yumuşatmasından gelir.
+ * Önceden yarım saniyede bir "yavaşla-dur" animasyonu veriliyordu: harita adım adım ilerliyor gibi görünüyordu.
  */
-const TICK_MS = 500;
-/** Kamera bu kadar (m / derece / yakınlaştırma) değişmediyse güncelleme atlanır. */
-const CAM_MIN_MOVE_M = 0.8;
-const CAM_MIN_HEADING = 1.5;
-const CAM_MIN_ZOOM = 0.03;
+const FRAME_MS = 33;
+/** Kamera bu kadar (m / derece / yakınlaştırma) değişmediyse kare atlanır. */
+const CAM_MIN_MOVE_M = 0.05;
+const CAM_MIN_HEADING = 0.1;
+const CAM_MIN_ZOOM = 0.002;
 /** Ekran durumu (yazılar, adım) en çok bu aralıkta (ms) yenilenir; kamera ve çizgi konumu ayrı çalışır. */
 const UI_REFRESH_MS = 800;
 /** Kamera merkezi, konumun bu kadar (m) önüne konur; böylece ok ekranın alt yarısında kalır (Google Haritalar gibi). */
@@ -78,6 +79,8 @@ export function NavigationView({ visible, route, googleUrl, destinationName, onC
   const list = useRef<FlatList<RouteStepWithTickets>>(null);
   const [theme, setTheme] = useState<MapTheme>('auto');
   const [satellite, setSatellite] = useState(false);
+  // Haritadaki bir mekân adına dokunulunca: puan, yorumlar ve saatler gezinmeden çıkmadan gösterilir.
+  const [poi, setPoi] = useState<{ id: string; name: string } | null>(null);
   // Sesli yönlendirme açık/kapalı (telefonda hatırlanır).
   const [voice, setVoice] = useState(true);
   useEffect(() => {
@@ -131,22 +134,24 @@ export function NavigationView({ visible, route, googleUrl, destinationName, onC
   const off = isOffRoute(here, path);
   const live = !off && following;
 
-  // Canlı takip: kamera konum, yön ve hıza göre akar. Her 200 ms'de tahmini konuma kısa bir kayma
-  // verilir (konum güncellemeleri arasında da); yön yumuşatılır, hızlandıkça uzaklaşır, ok altta kalır.
-  const camera = useRef({ heading: 0, zoom: 18, init: false });
+  // Canlı takip: kamera her karede tahmini konuma yumuşakça yaklaşır (Google Haritalar gibi kesintisiz akar);
+  // yön yavaşça döner, yakınlaştırma ortalama hıza göre ağır ağır değişir, ok ekranın altında kalır.
+  const camState = useRef<CamState | null>(null);
   const lastCamera = useRef<{ lat: number; lng: number; heading: number; zoom: number } | null>(null);
   useEffect(() => {
     if (!visible || !live) return;
     fitted.current = false;
     lastCamera.current = null;
-    const id = setInterval(() => {
+    let frame = 0;
+    let lastFrame = 0;
+    const tick = (ts: number) => {
+      frame = requestAnimationFrame(tick);
+      if (ts - lastFrame < FRAME_MS) return;
+      lastFrame = ts;
       const f = fix.current;
       if (!f) return;
-      const c = camera.current;
-      if (f.heading !== null && (f.speed ?? 0) >= 0.7) c.heading = c.init ? blendHeading(c.heading, f.heading, 0.25) : f.heading;
-      c.zoom = c.init ? c.zoom + (zoomForSpeed(f.speed) - c.zoom) * 0.08 : zoomForSpeed(f.speed);
-      c.init = true;
-      const at = destinationPoint(predictPosition(f, Date.now()), c.heading, AHEAD_M);
+      const c = (camState.current = stepCamera(camState.current, f, Date.now()));
+      const at = destinationPoint(c, c.heading, AHEAD_M);
       const last = lastCamera.current;
       if (last) {
         const metersMoved = Math.hypot((at.lat - last.lat) * 111_320, (at.lng - last.lng) * 111_320 * Math.cos((at.lat * Math.PI) / 180));
@@ -154,9 +159,10 @@ export function NavigationView({ visible, route, googleUrl, destinationName, onC
         if (metersMoved < CAM_MIN_MOVE_M && headingMoved < CAM_MIN_HEADING && Math.abs(c.zoom - last.zoom) < CAM_MIN_ZOOM) return;
       }
       lastCamera.current = { lat: at.lat, lng: at.lng, heading: c.heading, zoom: c.zoom };
-      map.current?.animateCamera({ center: { latitude: at.lat, longitude: at.lng }, heading: c.heading, zoom: c.zoom, pitch: 45 }, { duration: TICK_MS });
-    }, TICK_MS);
-    return () => clearInterval(id);
+      map.current?.setCamera({ center: { latitude: at.lat, longitude: at.lng }, heading: c.heading, zoom: c.zoom, pitch: 45 });
+    };
+    frame = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(frame);
   }, [visible, live]);
   // Önizleme: tüm rota görünür.
   useEffect(() => {
@@ -175,22 +181,25 @@ export function NavigationView({ visible, route, googleUrl, destinationName, onC
   const current = steps[idx];
   // Çizilecek çizgiler: önceki adımlar ve bu adımın geçilen kısmı gri, kalanı rengiyle.
   const routeLines = useMemo(() => {
-    const lines: { key: string; coords: { latitude: number; longitude: number }[]; color: string; width: number; z: number }[] = [];
+    const lines: { key: string; coords: { latitude: number; longitude: number }[]; color: string; width: number; z: number; walk: boolean }[] = [];
     const toMap = (pts: { lat: number; lng: number }[]) => pts.map((p) => ({ latitude: p.lat, longitude: p.lng }));
-    const add = (key: string, pts: { lat: number; lng: number }[], color: string, z: number) => pts.length > 1 && lines.push({ key, coords: toMap(pts), color, width: 6, z });
+    const add = (key: string, pts: { lat: number; lng: number }[], color: string, z: number, walk: boolean) => pts.length > 1 && lines.push({ key, coords: toMap(pts), color, width: 6, z, walk });
+    // Yürüyüş (yalnız yürüme rotası ya da toplu taşımadaki yürüme adımları) Google'daki gibi noktalı çizilir.
+    const walkRoute = route.steps.length > 0 && route.steps.every((st) => st.mode === 'walk');
     if (!stepPaths.some((parts) => parts.length > 0)) {
-      add('all', path, LINE, 2);
+      add('all', path, LINE, 2, walkRoute);
       return lines;
     }
     stepPaths.forEach((parts, i) => {
       const color = route.steps[i].transit?.color ?? LINE;
-      if (!auto || i > idx) parts.forEach((pts, j) => add(`s${i}-${j}`, pts, color, 2));
-      else if (i < idx) parts.forEach((pts, j) => add(`s${i}-${j}`, pts, PASSED, 2));
+      const walk = route.steps[i].mode === 'walk';
+      if (!auto || i > idx) parts.forEach((pts, j) => add(`s${i}-${j}`, pts, color, 2, walk));
+      else if (i < idx) parts.forEach((pts, j) => add(`s${i}-${j}`, pts, PASSED, 2, walk));
       else if (lineHere) {
         const { passed, rest } = splitAtNearest(parts, lineHere);
-        passed.forEach((pts, j) => add(`p${i}-${j}`, pts, PASSED, 2));
-        rest.forEach((pts, j) => add(`r${i}-${j}`, pts, color, 2));
-      } else parts.forEach((pts, j) => add(`s${i}-${j}`, pts, color, 2));
+        passed.forEach((pts, j) => add(`p${i}-${j}`, pts, PASSED, 2, walk));
+        rest.forEach((pts, j) => add(`r${i}-${j}`, pts, color, 2, walk));
+      } else parts.forEach((pts, j) => add(`s${i}-${j}`, pts, color, 2, walk));
     });
     return lines;
   }, [stepPaths, route.steps, path, auto, idx, lineHere]);
@@ -278,12 +287,17 @@ export function NavigationView({ visible, route, googleUrl, destinationName, onC
     () => (
       <>
         {/* Yol: koyu kenarlıklı düz çizgi (her haritada okunur). Toplu taşıma hat renginde; geçilen kısım gri. */}
-        {routeLines.map((l) => (
-          <Fragment key={l.key}>
-            <Polyline coordinates={l.coords} strokeColor={mapDark ? 'rgba(5,8,18,0.85)' : 'rgba(255,255,255,0.95)'} strokeWidth={l.width + 4} lineJoin="round" lineCap="round" zIndex={l.z} />
-            <Polyline coordinates={l.coords} strokeColor={l.color} strokeWidth={l.width} lineJoin="round" lineCap="round" zIndex={l.z + 1} />
-          </Fragment>
-        ))}
+        {routeLines.map((l) =>
+          l.walk ? (
+            // Yürüyüş: kenarlıksız iri noktalar (Google Haritalar'daki gibi).
+            <Polyline key={l.key} coordinates={l.coords} strokeColor={l.color} strokeWidth={8} lineCap="round" lineJoin="round" lineDashPattern={[1, 14]} zIndex={l.z + 1} />
+          ) : (
+            <Fragment key={l.key}>
+              <Polyline coordinates={l.coords} strokeColor={mapDark ? 'rgba(5,8,18,0.85)' : 'rgba(255,255,255,0.95)'} strokeWidth={l.width + 4} lineJoin="round" lineCap="round" zIndex={l.z} />
+              <Polyline coordinates={l.coords} strokeColor={l.color} strokeWidth={l.width} lineJoin="round" lineCap="round" zIndex={l.z + 1} />
+            </Fragment>
+          ),
+        )}
         {end && <Marker coordinate={end} title={destinationName} />}
       </>
     ),
@@ -308,6 +322,7 @@ export function NavigationView({ visible, route, googleUrl, destinationName, onC
             showsCompass={false}
             showsBuildings={false}
             toolbarEnabled={false}
+            onPoiClick={(e) => setPoi({ id: e.nativeEvent.placeId, name: e.nativeEvent.name.split('\n')[0] })}
             onPanDrag={() => setFollowing(false)}>
             {mapContent}
           </MapView>
@@ -370,7 +385,7 @@ export function NavigationView({ visible, route, googleUrl, destinationName, onC
                         <Txt variant="caption" color="textSecondary">
                           {[dist > 15 ? formatDistance(dist) : null, isCurrent ? null : t('route.nav.stepOf', { n: index + 1, total: steps.length })].filter(Boolean).join(' · ')}
                         </Txt>
-                        <Txt variant="title" numberOfLines={3} adjustsFontSizeToFit minimumFontScale={0.8}>
+                        <Txt variant="title" numberOfLines={3}>
                           {stepLabel(st)}
                         </Txt>
                         {place && (
@@ -410,6 +425,12 @@ export function NavigationView({ visible, route, googleUrl, destinationName, onC
           </Pressable>
         )}
 
+        {poi && (
+          <View style={[styles.poi, { bottom: insets.bottom + 140 }]}>
+            <PoiCard placeId={poi.id} name={poi.name} onClose={() => setPoi(null)} />
+          </View>
+        )}
+
         <View style={[styles.bottom, { paddingBottom: insets.bottom + Spacing.md, backgroundColor: ui.backgroundElevated, borderColor: ui.border }]}>
           {!off && remaining !== null && (
             <Txt variant="title">{arrived ? t('route.nav.arrivedShort') : t('route.nav.remaining', { distance: formatDistance(remaining) })}</Txt>
@@ -447,6 +468,7 @@ const styles = StyleSheet.create({
   controls: { position: 'absolute', right: Spacing.md, gap: Spacing.sm },
   control: { width: 48, height: 48, borderRadius: 24, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
   stop: { height: 48, borderRadius: Radius.pill, alignItems: 'center', justifyContent: 'center' },
+  poi: { position: 'absolute', left: Spacing.md, right: Spacing.md },
   recenter: { position: 'absolute', right: Spacing.md, width: 52, height: 52, borderRadius: 26, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
   bottom: { position: 'absolute', left: 0, right: 0, bottom: 0, gap: Spacing.md, padding: Spacing.lg, borderTopLeftRadius: Radius.xl, borderTopRightRadius: Radius.xl, borderWidth: 1 },
 });

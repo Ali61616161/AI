@@ -12,6 +12,7 @@ import { Text } from '@/components/ui/text';
 import { openBookingLink, openInMaps, PlacesError } from '@/features/places/api';
 import { usePlaceCard } from '@/features/places/place-card-api';
 import { PlaceMeta } from '@/features/places/place-row';
+import { PlaceReviews } from '@/features/places/place-reviews';
 import { UpgradeButton } from '@/features/subscription/upgrade-button';
 import { Radius, Spacing } from '@/theme/tokens';
 import { formatMoney } from '@/lib/format';
@@ -127,6 +128,8 @@ export default function PlaceScreen() {
           ))}
         </Card>
       )}
+
+      {data?.reviews && data.reviews.length > 0 && <PlaceReviews reviews={data.reviews} />}
 
       {data && (
         <Text variant="caption" color="textMuted" style={styles.attribution}>

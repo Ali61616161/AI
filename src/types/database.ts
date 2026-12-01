@@ -1866,7 +1866,8 @@ export type Database = {
         | 'city_plan'
         | 'getaway'
         | 'spin'
-        | 'city_search';
+        | 'city_search'
+        | 'landmark_scan';
       report_reason: 'harassment' | 'fake_profile' | 'unsafe_behavior' | 'spam' | 'other';
       reservation_type: 'flight' | 'hotel' | 'train' | 'bus' | 'ferry' | 'car_rental' | 'event' | 'other';
       subscription_plan: 'free' | 'trip_pass' | 'pro_monthly' | 'pro_yearly';
@@ -2014,6 +2015,7 @@ export const Constants = {
         'getaway',
         'spin',
         'city_search',
+        'landmark_scan',
       ],
       report_reason: ['harassment', 'fake_profile', 'unsafe_behavior', 'spam', 'other'],
       reservation_type: ['flight', 'hotel', 'train', 'bus', 'ferry', 'car_rental', 'event', 'other'],

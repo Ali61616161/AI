@@ -4,7 +4,10 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { getSupabase, isSupabaseConfigured } from '@/lib/supabase';
 import { useSessionStore } from '@/stores/session-store';
 
+import type { Landmark } from '../../../supabase/functions/_shared/landmark.ts';
 import type { ImageTranslation } from '../../../supabase/functions/_shared/translate.ts';
+
+export type { Landmark };
 
 export type TranslateErrorCode = 'quota_exceeded' | 'not_configured' | 'upstream_failed' | 'ai_failed' | 'file_too_large' | 'network';
 
@@ -64,10 +67,27 @@ export function useTranslateImage() {
   });
 }
 
+/** Kameradan "Bu ne?": bina, anıt, heykel, tablo tanıma (konum yalnızca ipucu). */
+export function useIdentify() {
+  const invalidate = useInvalidateQuota();
+  return useMutation({
+    mutationFn: (input: { base64: string; mimeType: string; target: string; near?: { lat: number; lng: number } | null; city?: string | null }) =>
+      invoke<{ landmark: Landmark; quota: Quota }>({
+        mode: 'identify',
+        image: input.base64,
+        mime_type: input.mimeType,
+        target: input.target,
+        ...(input.near ? { lat: input.near.lat, lng: input.near.lng } : {}),
+        ...(input.city ? { city: input.city } : {}),
+      }),
+    onSettled: () => invalidate('landmark_scan'),
+  });
+}
+
 export type QuotaStatus = { plan: string; per_day: number | null; used_today: number; per_trip: number | null; used_trip: number };
 
 /** Bugün kalan kullanım (ücretsiz plan limitlerini göstermek için). */
-export function useQuotaStatus(feature: 'text_translation' | 'voice_translation' | 'menu_scan' | 'nearby_search' | 'replan') {
+export function useQuotaStatus(feature: 'text_translation' | 'voice_translation' | 'menu_scan' | 'nearby_search' | 'replan' | 'landmark_scan') {
   const signedIn = useSessionStore((s) => Boolean(s.session));
   return useQuery({
     queryKey: ['quota', feature],

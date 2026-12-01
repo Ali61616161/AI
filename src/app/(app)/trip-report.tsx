@@ -12,17 +12,19 @@ import { ModalHeader } from '@/components/ui/modal-header';
 import { Screen } from '@/components/ui/screen';
 import { Text } from '@/components/ui/text';
 import { useGenerateReport, usePlaceRatings, useRatePlace, useTranslatedReport, useTripReport } from '@/features/report/api';
+import { useJournal } from '@/features/journal/api';
 import { JournalSummary } from '@/features/journal/journal-summary';
+import { shareReportPdf } from '@/features/report/export-pdf';
 import { ShareCard } from '@/features/report/share-card';
 import { Stars } from '@/features/report/stars';
 import { useActivePlan, useTrip } from '@/features/trips/queries';
-import { formatDayShort, formatMoney } from '@/lib/format';
+import { formatDateRange, formatDayShort, formatMoney } from '@/lib/format';
 import { Radius, Spacing, Typography } from '@/theme/tokens';
 import { useTheme } from '@/theme/use-theme';
 
 /** Seyahat sonrası: mekanları puanla, genel puan ver, AI özeti ve paylaşılabilir kart. */
 export default function TripReportScreen() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const { colors } = useTheme();
   const { tripId, overall: overallParam } = useLocalSearchParams<{ tripId: string; overall?: string }>();
   const { data: trip } = useTrip(tripId);
@@ -39,6 +41,34 @@ export default function TripReportScreen() {
   const [route, setRoute] = useState<number | null>(null);
   const [feedback, setFeedback] = useState<string | null>(null);
   const cardRef = useRef<View>(null);
+  const { data: journal } = useJournal(tripId);
+  const [pdfBusy, setPdfBusy] = useState(false);
+  const [pdfFailed, setPdfFailed] = useState(false);
+
+  // Rapor, program (okul gezisinde sabit etkinlikler), günlük notları ve fotoğraflar tek PDF'te; paylaşım ekranı açılır.
+  async function exportPdf() {
+    if (!trip) return;
+    setPdfBusy(true);
+    setPdfFailed(false);
+    try {
+      await shareReportPdf({
+        title: trip.title,
+        dates: formatDateRange(trip.start_date, trip.end_date),
+        summary: report?.ai_insights?.summary ?? null,
+        highlights: report?.ai_insights?.highlights ?? [],
+        days: plan?.day_plans ?? [],
+        programOnly: trip.companion_type === 'school',
+        journal: journal ?? [],
+        labels: { dates: t('report.pdfLabels.dates'), program: t('report.pdfLabels.program'), report: t('report.pdfLabels.report'), highlights: t('report.pdfLabels.highlights'), journal: t('report.pdfLabels.journal'), footer: t('report.pdfLabels.footer') },
+        lang: i18n.language,
+      });
+    } catch (e) {
+      console.warn('pdf export failed', e);
+      setPdfFailed(true);
+    } finally {
+      setPdfBusy(false);
+    }
+  }
 
   const places = (plan?.day_plans ?? []).flatMap((d) =>
     d.plan_items.filter((i) => !i.is_locked && i.kind !== 'transport' && i.kind !== 'free_time' && i.place_name).map((i) => ({ ...i, date: d.date })),
@@ -68,6 +98,12 @@ export default function TripReportScreen() {
           <>
             <ShareCard ref={cardRef} title={trip.title} start={trip.start_date} end={trip.end_date} report={report} />
             {Platform.OS !== 'web' && <Button title={t('report.share')} variant="secondary" onPress={share} />}
+            {Platform.OS !== 'web' && <Button title={t('report.pdf')} variant="secondary" icon="document-text-outline" loading={pdfBusy} onPress={exportPdf} />}
+            {pdfFailed && (
+              <Text variant="caption" color="danger">
+                {t('common.error')}
+              </Text>
+            )}
             {insights?.summary ? (
               <View style={[styles.box, { backgroundColor: colors.surface, borderColor: colors.border }]}>
                 <View style={styles.row}>

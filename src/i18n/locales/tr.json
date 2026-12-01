@@ -582,7 +582,8 @@
     "loadError": "Ayrıntılar yüklenemedi. Yine de yol tarifi alabilirsin.",
     "quotaReached": "Bugünkü mekân kartı hakkın doldu. Pro ile daha fazlasına bak.",
     "poweredBy": "Veriler Google Haritalar'dan",
-    "priceRange": "Google'a göre fiyat aralığı: {{range}}"
+    "priceRange": "Google'a göre fiyat aralığı: {{range}}",
+    "reviews": "Yorumlar"
   },
   "weather": {
     "rain": "%{{percent}} yağmur",
@@ -902,7 +903,16 @@
     "promptSubtitle": "{{trip}} sona erdi. Puan ver ve seyahat raporunu al.",
     "promptRate": "{{trip}} için puan ver",
     "promptCreate": "Raporu oluştur",
-    "promptLater": "Şimdi değil"
+    "promptLater": "Şimdi değil",
+    "pdf": "PDF olarak paylaş",
+    "pdfLabels": {
+      "dates": "Tarihler",
+      "program": "Program",
+      "report": "Rapor",
+      "highlights": "Öne çıkanlar",
+      "journal": "Günlük",
+      "footer": "Yola ile hazırlandı"
+    }
   },
   "paywall": {
     "subtitle": "Her günü planla, sınırsız yeniden planla ve dilediğince çevir.",
@@ -1513,7 +1523,8 @@
       "rerouting": "Rota yeniden hesaplanıyor…",
       "voiceOn": "Sesli yönlendirmeyi aç",
       "voiceOff": "Sesli yönlendirmeyi kapat"
-    }
+    },
+    "alsoAt": "Ayrıca {{times}}"
   },
   "widget": {
     "title": "Bugünün planı",
@@ -2059,5 +2070,29 @@
     "backToHotel": "Otele dön",
     "programMap": "Program haritada",
     "meetingTitle": "Buluşma"
+  },
+  "identify": {
+    "title": "Bu ne?",
+    "short": "Bu ne?",
+    "subtitle": "Kamerayı bir binaya, heykele ya da tabloya tut: Yola ne olduğunu ve hikâyesini anlatsın.",
+    "looking": "Bakıyorum…",
+    "unknownTitle": "Ne olduğundan emin değilim",
+    "notSure": "Kesin olarak tanıyamadım. Görebildiğim şu:",
+    "probably": "Büyük ihtimalle:",
+    "aiNote": "Yapay zekâ cevabı: hata içerebilir, önemli bilgileri kontrol et.",
+    "addToJournal": "Bugünkü günlüğe ekle",
+    "added": "Günlüğe eklendi"
+  },
+  "morningBrief": {
+    "title": "Günaydın! Bugün {{city}}",
+    "weather": "{{max}}°/{{min}}° {{description}}.",
+    "umbrella": "Şemsiye al ☔",
+    "first": "İlk: {{time}} {{title}}."
+  },
+  "cityPass": {
+    "title": "{{pass}} ile tasarruf edebilirsin",
+    "body": "Planında {{city}}'da {{n}} gezi yeri var. Tek kart giriş ücretlerini kapsıyor.",
+    "bodyTransport": "Planında {{city}}'da {{n}} gezi yeri var. Tek kart giriş ücretlerini ve toplu taşımayı kapsıyor.",
+    "compare": "Fiyatları resmi sitede karşılaştır"
   }
 }

@@ -30,6 +30,8 @@ export type LiveMapProps = {
   onSelect: (id: string) => void;
   /** Verilirse rota çizgisi olarak çizilir ve harita bu çizgiye sığdırılır (duraklar arası kesik çizgi yerine). */
   path?: { lat: number; lng: number }[];
+  /** Rota parçaları (path yerine): yürüyüş noktalı, toplu taşıma hat renginde çizilir. */
+  segments?: { coords: { lat: number; lng: number }[]; walk: boolean; color?: string | null }[];
   /** Konumdan sıradaki durağa çizgi; haritanın sığdırılmasını değiştirmez. */
   guide?: LiveGuide | null;
   /** Kullanıcının konumu ("beni göster" için). */

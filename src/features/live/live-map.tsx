@@ -32,11 +32,16 @@ function markerLook(status: StopStatus | undefined, selected: boolean) {
  * Seyahat canlı görünümünün haritası: durumuna göre renklenen numaralı duraklar (gidildi, atlandı,
  * şimdi, sıradaki), duraklar arası sıra çizgisi ve konumundan sıradaki durağa gerçek güzergah.
  */
-const NativeLiveMap = forwardRef<LiveMapHandle, LiveMapProps>(function NativeLiveMap({ points, selectedId, onSelect, topInset, bottomInset, path, guide, here }, ref) {
+const NativeLiveMap = forwardRef<LiveMapHandle, LiveMapProps>(function NativeLiveMap({ points, selectedId, onSelect, topInset, bottomInset, path, segments, guide, here }, ref) {
   const { colors, isDark } = useTheme();
   const map = useRef<MapView>(null);
   const coords = points.map((p) => ({ latitude: p.lat, longitude: p.lng }));
-  const pathCoords = path?.map((p) => ({ latitude: p.lat, longitude: p.lng })) ?? [];
+  const segmentLines = (segments ?? []).filter((sg) => sg.coords.length > 1).map((sg) => ({ ...sg, coords: sg.coords.map((p) => ({ latitude: p.lat, longitude: p.lng })) }));
+  const pathCoords = path?.map((p) => ({ latitude: p.lat, longitude: p.lng })) ?? segmentLines.flatMap((sg) => sg.coords);
+  // Çizgi değişince (ör. başka rota seçildi) Polyline yeniden kurulur: Google haritasında yalnız koordinat değişikliği
+  // bazen çizilmiyor, iki rota seçeneği aynı çizgiyi gösteriyordu.
+  const mid = pathCoords[Math.floor(pathCoords.length / 2)];
+  const pathKey = pathCoords.length ? `${pathCoords.length}:${pathCoords[0].latitude.toFixed(5)}:${mid.latitude.toFixed(5)},${mid.longitude.toFixed(5)}:${segmentLines.length}` : 'none';
   const guideCoords = guide?.coords.map((p) => ({ latitude: p.lat, longitude: p.lng })) ?? [];
   const fitCoords = pathCoords.length > 1 ? pathCoords : coords;
   // Özel işaretler bir kez çizilince takip kapatılır (performans); durum değişince yeniden çizilir.
@@ -71,7 +76,7 @@ const NativeLiveMap = forwardRef<LiveMapHandle, LiveMapProps>(function NativeLiv
   }));
 
   // Gün değişip duraklar yenilenince hepsi yeniden ekrana sığdırılır.
-  const pointsKey = `${points.map((p) => p.id).join(',')}|${path?.length ?? 0}`;
+  const pointsKey = `${points.map((p) => p.id).join(',')}|${pathKey}`;
   useEffect(() => {
     const id = setTimeout(fit, 250);
     return () => clearTimeout(id);
@@ -93,8 +98,16 @@ const NativeLiveMap = forwardRef<LiveMapHandle, LiveMapProps>(function NativeLiv
       showsBuildings
       toolbarEnabled={false}
       onMapReady={fit}>
-      {pathCoords.length > 1 ? (
-        <Polyline coordinates={pathCoords} strokeColor={colors.primary} strokeWidth={5} lineJoin="round" />
+      {segmentLines.length > 0 ? (
+        segmentLines.map((sg, i) =>
+          sg.walk ? (
+            <Polyline key={`${pathKey}-${i}`} coordinates={sg.coords} strokeColor={sg.color ?? colors.primary} strokeWidth={7} lineCap="round" lineDashPattern={[1, 12]} />
+          ) : (
+            <Polyline key={`${pathKey}-${i}`} coordinates={sg.coords} strokeColor={sg.color ?? colors.primary} strokeWidth={5} lineJoin="round" lineCap="round" />
+          ),
+        )
+      ) : pathCoords.length > 1 ? (
+        <Polyline key={pathKey} coordinates={pathCoords} strokeColor={colors.primary} strokeWidth={5} lineJoin="round" />
       ) : (
         coords.length > 1 && <Polyline coordinates={coords} strokeColor={isDark ? 'rgba(255,255,255,0.35)' : 'rgba(14,19,36,0.3)'} strokeWidth={3} lineDashPattern={[6, 8]} />
       )}

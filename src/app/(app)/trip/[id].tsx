@@ -19,6 +19,7 @@ import { TripTools } from '@/features/tools/trip-tools';
 import { TripHero } from '@/features/trips/trip-hero';
 import { tripDates } from '@/features/school/meeting';
 import { SchoolCard } from '@/features/school/school-card';
+import { CityPassCard } from '@/features/plan/city-pass-card';
 import { Features } from '@/config/features';
 import { useTripWeather } from '@/features/places/api';
 import { GenerateCard } from '@/features/plan/generate-card';
@@ -140,6 +141,7 @@ export default function TripScreen() {
 
       {/* Okul / grup gezisi: öğretmen ve buluşma bilgileri, boş zaman önerisi, program hatırlatmaları. */}
       {Features.schoolTrips && trip.companion_type === 'school' && <SchoolCard tripId={trip.id} days={plan?.day_plans ?? []} dates={tripDates(trip.start_date, trip.end_date)} canEdit={!readOnly} />}
+      {plan && <CityPassCard days={plan.day_plans} />}
 
       {trip.trip_destinations.length > 1 && (
         <View style={styles.chips}>

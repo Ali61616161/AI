@@ -1,6 +1,6 @@
 import { assert, assertEquals, assertRejects } from 'jsr:@std/assert@1';
 
-import { computeRoutes, normalizeRoutes, ROUTE_FIELD_MASK, routesRequest, RoutesError } from './routes.ts';
+import { computeRoutes, dedupeRoutes, normalizeRoutes, ROUTE_FIELD_MASK, routesRequest, RoutesError, type RouteOption } from './routes.ts';
 
 // Gerçek API biçiminde örnek: İsviçre'de bir köy treni + teleferik + yürüyüş.
 const SAMPLE = {
@@ -127,4 +127,17 @@ Deno.test('normalizeRoutes: yürüyüşte tüm manevralar ve adım çizgileri ge
   const [t] = normalizeRoutes(data, 'transit');
   assertEquals(t.steps.length, 1);
   assertEquals(t.steps[0].polylines, ['abc', 'def']);
+});
+
+Deno.test('dedupeRoutes: aynı hat bir kez, sonraki kalkışlar alsoAt; farklı hat ayrı kalır', () => {
+  const tr = (line: string, departAt: string, from = 'Halıcıoğlu', to = 'Florya'): RouteOption => ({
+    durationMin: 66, distanceKm: 18.7, durationText: null, distanceText: null, fare: null, fareText: null, departAt, arriveAt: null, polyline: `p${departAt}`, alsoAt: [],
+    steps: [{ mode: 'transit', durationMin: 42, distanceM: 1, instruction: null, maneuver: null, polylines: [], transit: { vehicle: 'bus', vehicleName: null, line: null, lineShort: line, color: null, textColor: null, headsign: null, agency: null, agencyUrl: null, from, to, departAt, arriveAt: null, departTime: null, stops: 14, longDistance: false } }],
+  });
+  const out = dedupeRoutes([tr('34AS', '12:51'), tr('34BZ', '12:52'), tr('34AS', '12:52'), tr('34AS', '13:05'), tr('34', '13:10')]);
+  assertEquals(out.map((r) => r.steps[0].transit!.lineShort), ['34AS', '34BZ', '34']);
+  assertEquals(out[0].alsoAt, ['12:52', '13:05']);
+  // Araba: aynı çizgi tekrar etmez, farklı çizgiler kalır.
+  const car = (pl: string): RouteOption => ({ ...tr('x', ''), steps: [], polyline: pl, departAt: null });
+  assertEquals(dedupeRoutes([car('a'), car('a'), car('b')]).map((r) => r.polyline), ['a', 'b']);
 });
