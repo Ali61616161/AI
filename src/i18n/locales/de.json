@@ -2012,5 +2012,32 @@
     "voiceLeft": "Heute verbleibende Gesprächszeit: {{minutes}}:{{seconds}}",
     "shareUnavailable": "Teilen ist für dein Konto noch nicht verfügbar.",
     "faq": "Ja, Yola ist kostenlos. Einige Funktionen (KI-Planung, Übersetzung, Ortssuche) haben Tages- oder Wochenlimits, damit der Dienst schnell bleibt."
+  },
+  "school": {
+    "title": "Klassenfahrt",
+    "groupInfo": "Gruppeninfos",
+    "teacherName": "Lehrkraft",
+    "teacherPhone": "Telefon der Lehrkraft",
+    "hotel": "Unterkunft",
+    "meetingPoint": "Treffpunkt",
+    "meetingTime": "Treffzeit",
+    "notes": "Notizen",
+    "call": "Anrufen",
+    "edit": "Bearbeiten",
+    "add": "Gruppeninfos hinzufügen",
+    "emptyHint": "Füge Telefon der Lehrkraft, Hotel und Treffpunkt hinzu. Sie bleiben auf deinem Handy und funktionieren ohne Internet.",
+    "offlineNote": "Nur auf diesem Handy gespeichert. Funktioniert ohne Internet.",
+    "save": "Speichern",
+    "freeTime": "Ich habe Freizeit",
+    "freeTimePrompt": "Ich habe gerade frei und muss um {{time}} bei „{{title}}“ sein. Schlag 3 sichere, günstige Orte in meiner Nähe vor, die jetzt geöffnet sind, damit ich rechtzeitig zurück bin.",
+    "freeTimePromptOpen": "Ich habe gerade frei. Schlag 3 sichere, günstige Orte in meiner Nähe vor, die jetzt geöffnet sind.",
+    "sendLocation": "Meinen Standort an die Lehrkraft senden",
+    "locationMessage": "Mein Standort: {{url}}",
+    "reminderTitle": "In 15 Min.: {{title}}",
+    "reminderBody": "Beginnt um {{time}}",
+    "eveningTitle": "Programm für morgen ({{count}})",
+    "eveningBody": "Zuerst: {{time}} · {{title}}",
+    "remindersOn": "Programmerinnerungen sind an (15 Min. vor jeder Aktivität).",
+    "remindersOff": "Aktiviere Mitteilungen, um Programmerinnerungen zu erhalten."
   }
 }

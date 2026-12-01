@@ -2012,5 +2012,32 @@
     "voiceLeft": "Bugün kalan konuşma süresi: {{minutes}}:{{seconds}}",
     "shareUnavailable": "Paylaşım hesabında henüz kullanılamıyor.",
     "faq": "Evet, Yola ücretsiz. Hizmetin hızlı kalması için bazı özelliklerin (yapay zekâ planı, çeviri, yer arama) günlük veya haftalık sınırı var."
+  },
+  "school": {
+    "title": "Okul gezisi",
+    "groupInfo": "Grup bilgileri",
+    "teacherName": "Öğretmen",
+    "teacherPhone": "Öğretmenin telefonu",
+    "hotel": "Kaldığınız yer",
+    "meetingPoint": "Buluşma noktası",
+    "meetingTime": "Buluşma saati",
+    "notes": "Notlar",
+    "call": "Ara",
+    "edit": "Düzenle",
+    "add": "Grup bilgilerini ekle",
+    "emptyHint": "Öğretmenin telefonunu, oteli ve buluşma noktasını ekle. Telefonunda saklanır, internet olmadan da görünür.",
+    "offlineNote": "Yalnızca bu telefonda saklanır. İnternet olmadan da görünür.",
+    "save": "Kaydet",
+    "freeTime": "Boş zamanım var",
+    "freeTimePrompt": "Şu an boşum ve saat {{time}}'da “{{title}}” için orada olmam gerekiyor. Yakınımda şu an açık, güvenli ve ucuz, zamanında dönebileceğim 3 yer öner.",
+    "freeTimePromptOpen": "Şu an boşum. Yakınımda şu an açık, güvenli ve ucuz 3 yer öner.",
+    "sendLocation": "Öğretmene konumumu gönder",
+    "locationMessage": "Konumum: {{url}}",
+    "reminderTitle": "15 dk sonra: {{title}}",
+    "reminderBody": "{{time}}'da başlıyor",
+    "eveningTitle": "Yarınki program ({{count}})",
+    "eveningBody": "İlki: {{time}} · {{title}}",
+    "remindersOn": "Program hatırlatmaları açık (her etkinlikten 15 dk önce).",
+    "remindersOff": "Program hatırlatmaları için bildirimleri aç."
   }
 }

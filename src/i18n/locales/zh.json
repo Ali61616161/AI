@@ -1973,5 +1973,32 @@
     "voiceLeft": "今天剩余对话时间：{{minutes}}:{{seconds}}",
     "shareUnavailable": "你的账户暂不支持分享。",
     "faq": "是的，Yola 免费。为保持服务流畅，部分功能（AI 规划、翻译、地点搜索）有每日或每周次数限制。"
+  },
+  "school": {
+    "title": "学校旅行",
+    "groupInfo": "团队信息",
+    "teacherName": "老师",
+    "teacherPhone": "老师电话",
+    "hotel": "住宿地点",
+    "meetingPoint": "集合地点",
+    "meetingTime": "集合时间",
+    "notes": "备注",
+    "call": "拨打",
+    "edit": "编辑",
+    "add": "添加团队信息",
+    "emptyHint": "添加老师电话、酒店和集合地点。信息保存在手机上，没有网络也能查看。",
+    "offlineNote": "仅保存在这部手机上，离线可用。",
+    "save": "保存",
+    "freeTime": "我有空闲时间",
+    "freeTimePrompt": "我现在有空，{{time}} 需要到“{{title}}”。推荐 3 个我附近现在营业、安全又便宜、能按时回来的地方。",
+    "freeTimePromptOpen": "我现在有空。推荐 3 个我附近现在营业、安全又便宜的地方。",
+    "sendLocation": "把我的位置发给老师",
+    "locationMessage": "我的位置：{{url}}",
+    "reminderTitle": "15 分钟后：{{title}}",
+    "reminderBody": "{{time}} 开始",
+    "eveningTitle": "明天的行程（{{count}}）",
+    "eveningBody": "第一项：{{time}} · {{title}}",
+    "remindersOn": "行程提醒已开启（每项活动前 15 分钟）。",
+    "remindersOff": "开启通知以接收行程提醒。"
   }
 }

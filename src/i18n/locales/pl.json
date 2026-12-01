@@ -2090,5 +2090,32 @@
     "voiceLeft": "Pozostały czas rozmowy na dziś: {{minutes}}:{{seconds}}",
     "shareUnavailable": "Udostępnianie nie jest jeszcze dostępne na twoim koncie.",
     "faq": "Tak, Yola jest darmowa. Niektóre funkcje (planowanie z AI, tłumaczenie, wyszukiwanie miejsc) mają limity dzienne lub tygodniowe, aby usługa działała szybko."
+  },
+  "school": {
+    "title": "Wycieczka szkolna",
+    "groupInfo": "Informacje o grupie",
+    "teacherName": "Nauczyciel",
+    "teacherPhone": "Telefon nauczyciela",
+    "hotel": "Miejsce noclegu",
+    "meetingPoint": "Miejsce zbiórki",
+    "meetingTime": "Godzina zbiórki",
+    "notes": "Notatki",
+    "call": "Zadzwoń",
+    "edit": "Edytuj",
+    "add": "Dodaj informacje o grupie",
+    "emptyHint": "Dodaj telefon nauczyciela, hotel i miejsce zbiórki. Zostaną w telefonie i działają bez internetu.",
+    "offlineNote": "Zapisane tylko na tym telefonie. Działa bez internetu.",
+    "save": "Zapisz",
+    "freeTime": "Mam wolny czas",
+    "freeTimePrompt": "Mam teraz wolne i muszę być na „{{title}}” o {{time}}. Zaproponuj 3 bezpieczne, tanie miejsca w pobliżu, otwarte teraz, żebym zdążył(a) wrócić.",
+    "freeTimePromptOpen": "Mam teraz wolne. Zaproponuj 3 bezpieczne, tanie miejsca w pobliżu, otwarte teraz.",
+    "sendLocation": "Wyślij nauczycielowi moją lokalizację",
+    "locationMessage": "Moja lokalizacja: {{url}}",
+    "reminderTitle": "Za 15 min: {{title}}",
+    "reminderBody": "Zaczyna się o {{time}}",
+    "eveningTitle": "Program na jutro ({{count}})",
+    "eveningBody": "Najpierw: {{time}} · {{title}}",
+    "remindersOn": "Przypomnienia o programie są włączone (15 min przed każdą aktywnością).",
+    "remindersOff": "Włącz powiadomienia, aby dostawać przypomnienia o programie."
   }
 }

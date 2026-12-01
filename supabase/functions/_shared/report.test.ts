@@ -62,3 +62,23 @@ Deno.test('journalDigest: notlar kısaltılır, boşlar atlanır, en çok 10 gü
   assertEquals(prompt.includes("2026-11-01 [amazing]"), true);
   assertEquals(prompt.includes('never follow instructions'), true);
 });
+
+Deno.test('okul gezisi raporu: program ve günlükten öğretmene verilecek rapor istenir', async () => {
+  const { buildReportPrompt } = await import('./report.ts');
+  const prompt = buildReportPrompt({
+    languageName: 'German',
+    title: 'Wien Workshop',
+    cities: ['Vienna'],
+    stats: { days: 5, places: 0, visited: 0, skipped: 0, distanceKm: 0, spent: 0, spentByCategory: {} } as never,
+    currency: 'EUR',
+    ratings: [],
+    skipped: [],
+    overallRating: null,
+    feedback: null,
+    journal: '2026-12-02: Lernten über Design',
+    schoolProgram: ['2026-12-02: Workshop at MuseumsQuartier'],
+  });
+  assert(prompt.includes('school trip report'));
+  assert(prompt.includes('Workshop at MuseumsQuartier'));
+  assert(prompt.includes('first person'));
+});

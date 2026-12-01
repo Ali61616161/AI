@@ -17,6 +17,8 @@ import { PlacesMap } from '@/features/map/places-map';
 import { UpgradeButton } from '@/features/subscription/upgrade-button';
 import { TripTools } from '@/features/tools/trip-tools';
 import { TripHero } from '@/features/trips/trip-hero';
+import { SchoolCard } from '@/features/school/school-card';
+import { Features } from '@/config/features';
 import { useTripWeather } from '@/features/places/api';
 import { GenerateCard } from '@/features/plan/generate-card';
 import { asBuildError } from '@/features/trips/building-logic';
@@ -134,6 +136,9 @@ export default function TripScreen() {
           </Pressable>
         ))}
       </View>
+
+      {/* Okul / grup gezisi: öğretmen ve buluşma bilgileri, boş zaman önerisi, program hatırlatmaları. */}
+      {Features.schoolTrips && trip.companion_type === 'school' && <SchoolCard tripId={trip.id} items={(plan?.day_plans ?? []).flatMap((d) => d.plan_items)} canEdit={!readOnly} />}
 
       {trip.trip_destinations.length > 1 && (
         <View style={styles.chips}>

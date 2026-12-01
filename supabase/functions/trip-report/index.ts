@@ -89,6 +89,8 @@ Deno.serve(async (req) => {
           overallRating: overall,
           feedback,
           journal: journalDigest((journal ?? []).map((j) => ({ date: j.entry_date as string, note: j.note as string, mood: j.mood as string | null }))),
+          // Okul / grup gezisi: okulun programı (sabit öğeler) okul raporu olarak yazılır.
+          schoolProgram: trip.ctx.companion === 'school' ? days.flatMap((d) => d.items.filter((i) => i.is_locked && i.kind !== 'transport').map((i) => `${d.date}: ${i.title}`)) : null,
         }),
         responseSchema: REPORT_RESPONSE_SCHEMA,
         timeoutMs: 45_000,

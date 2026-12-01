@@ -1973,5 +1973,32 @@
     "voiceLeft": "오늘 남은 대화 시간: {{minutes}}:{{seconds}}",
     "shareUnavailable": "계정에서 아직 공유를 사용할 수 없어요.",
     "faq": "네, Yola는 무료예요. 서비스를 빠르게 유지하기 위해 일부 기능(AI 계획, 번역, 장소 검색)에는 일일 또는 주간 한도가 있어요."
+  },
+  "school": {
+    "title": "학교 여행",
+    "groupInfo": "그룹 정보",
+    "teacherName": "선생님",
+    "teacherPhone": "선생님 전화번호",
+    "hotel": "숙소",
+    "meetingPoint": "집합 장소",
+    "meetingTime": "집합 시간",
+    "notes": "메모",
+    "call": "전화",
+    "edit": "편집",
+    "add": "그룹 정보 추가",
+    "emptyHint": "선생님 전화번호, 호텔, 집합 장소를 추가하세요. 휴대폰에 저장되어 인터넷 없이도 볼 수 있어요.",
+    "offlineNote": "이 휴대폰에만 저장돼요. 인터넷 없이도 작동해요.",
+    "save": "저장",
+    "freeTime": "자유 시간이 있어요",
+    "freeTimePrompt": "지금 자유 시간이고 {{time}}까지 ‘{{title}}’에 가야 해요. 근처에 지금 열려 있고 안전하고 저렴하며 제시간에 돌아올 수 있는 곳 3곳을 추천해 줘.",
+    "freeTimePromptOpen": "지금 자유 시간이에요. 근처에 지금 열려 있고 안전하고 저렴한 곳 3곳을 추천해 줘.",
+    "sendLocation": "선생님께 내 위치 보내기",
+    "locationMessage": "내 위치: {{url}}",
+    "reminderTitle": "15분 후: {{title}}",
+    "reminderBody": "{{time}}에 시작",
+    "eveningTitle": "내일 일정 ({{count}})",
+    "eveningBody": "첫 일정: {{time}} · {{title}}",
+    "remindersOn": "일정 알림이 켜져 있어요 (각 활동 15분 전).",
+    "remindersOff": "일정 알림을 받으려면 알림을 켜 주세요."
   }
 }

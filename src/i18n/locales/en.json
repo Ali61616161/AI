@@ -2012,5 +2012,32 @@
     "voiceLeft": "Conversation time left today: {{minutes}}:{{seconds}}",
     "shareUnavailable": "Sharing isn't available on your account yet.",
     "faq": "Yes, Yola is free. Some features (AI planning, translation, place search) have daily or weekly limits to keep the service fast."
+  },
+  "school": {
+    "title": "School trip",
+    "groupInfo": "Group info",
+    "teacherName": "Teacher",
+    "teacherPhone": "Teacher's phone",
+    "hotel": "Where you're staying",
+    "meetingPoint": "Meeting point",
+    "meetingTime": "Meeting time",
+    "notes": "Notes",
+    "call": "Call",
+    "edit": "Edit",
+    "add": "Add group info",
+    "emptyHint": "Add your teacher's phone, the hotel and the meeting point. They stay on your phone and work without internet.",
+    "offlineNote": "Saved only on this phone. Works without internet.",
+    "save": "Save",
+    "freeTime": "I have free time",
+    "freeTimePrompt": "I'm free now and need to be at “{{title}}” by {{time}}. Suggest 3 safe, cheap places near me that are open now and let me get back in time.",
+    "freeTimePromptOpen": "I'm free now. Suggest 3 safe, cheap places near me that are open now.",
+    "sendLocation": "Send my location to the teacher",
+    "locationMessage": "My location: {{url}}",
+    "reminderTitle": "In 15 min: {{title}}",
+    "reminderBody": "Starts at {{time}}",
+    "eveningTitle": "Tomorrow's program ({{count}})",
+    "eveningBody": "First: {{time}} · {{title}}",
+    "remindersOn": "Program reminders are on (15 min before each activity).",
+    "remindersOff": "Turn on notifications to get program reminders."
   }
 }

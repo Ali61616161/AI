@@ -1973,5 +1973,32 @@
     "voiceLeft": "本日の残り会話時間：{{minutes}}:{{seconds}}",
     "shareUnavailable": "お使いのアカウントでは共有はまだ利用できません。",
     "faq": "はい、Yola は無料です。サービスを快適に保つため、一部の機能（AI プラン作成、翻訳、スポット検索）には1日または1週間の上限があります。"
+  },
+  "school": {
+    "title": "学校旅行",
+    "groupInfo": "グループ情報",
+    "teacherName": "先生",
+    "teacherPhone": "先生の電話番号",
+    "hotel": "宿泊先",
+    "meetingPoint": "集合場所",
+    "meetingTime": "集合時間",
+    "notes": "メモ",
+    "call": "電話",
+    "edit": "編集",
+    "add": "グループ情報を追加",
+    "emptyHint": "先生の電話番号、ホテル、集合場所を追加しましょう。端末に保存され、オフラインでも表示できます。",
+    "offlineNote": "この端末にのみ保存されます。オフラインでも使えます。",
+    "save": "保存",
+    "freeTime": "自由時間がある",
+    "freeTimePrompt": "今は自由時間で、{{time}} に「{{title}}」へ行く必要があります。近くで今開いている、安全で安い場所を 3 つ提案して。時間内に戻れる所で。",
+    "freeTimePromptOpen": "今は自由時間です。近くで今開いている、安全で安い場所を 3 つ提案して。",
+    "sendLocation": "先生に現在地を送る",
+    "locationMessage": "現在地：{{url}}",
+    "reminderTitle": "15 分後：{{title}}",
+    "reminderBody": "{{time}} 開始",
+    "eveningTitle": "明日の日程（{{count}}）",
+    "eveningBody": "最初：{{time}} · {{title}}",
+    "remindersOn": "日程リマインダーがオンです（各活動の 15 分前）。",
+    "remindersOff": "日程のリマインダーを受け取るには通知をオンにしてください。"
   }
 }

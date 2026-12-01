@@ -2012,5 +2012,32 @@
     "voiceLeft": "Gesprekstijd over vandaag: {{minutes}}:{{seconds}}",
     "shareUnavailable": "Delen is nog niet beschikbaar voor je account.",
     "faq": "Ja, Yola is gratis. Sommige functies (AI-planning, vertaling, plekken zoeken) hebben dag- of weeklimieten zodat de dienst snel blijft."
+  },
+  "school": {
+    "title": "Schoolreis",
+    "groupInfo": "Groepsinfo",
+    "teacherName": "Docent",
+    "teacherPhone": "Telefoon docent",
+    "hotel": "Waar jullie verblijven",
+    "meetingPoint": "Verzamelpunt",
+    "meetingTime": "Verzameltijd",
+    "notes": "Notities",
+    "call": "Bellen",
+    "edit": "Bewerken",
+    "add": "Groepsinfo toevoegen",
+    "emptyHint": "Voeg het telefoonnummer van de docent, het hotel en het verzamelpunt toe. Ze blijven op je telefoon en werken zonder internet.",
+    "offlineNote": "Alleen op deze telefoon opgeslagen. Werkt zonder internet.",
+    "save": "Opslaan",
+    "freeTime": "Ik heb vrije tijd",
+    "freeTimePrompt": "Ik ben nu vrij en moet om {{time}} bij ‘{{title}}’ zijn. Stel 3 veilige, goedkope plekken bij mij in de buurt voor die nu open zijn, zodat ik op tijd terug ben.",
+    "freeTimePromptOpen": "Ik ben nu vrij. Stel 3 veilige, goedkope plekken bij mij in de buurt voor die nu open zijn.",
+    "sendLocation": "Mijn locatie naar de docent sturen",
+    "locationMessage": "Mijn locatie: {{url}}",
+    "reminderTitle": "Over 15 min: {{title}}",
+    "reminderBody": "Begint om {{time}}",
+    "eveningTitle": "Programma van morgen ({{count}})",
+    "eveningBody": "Eerst: {{time}} · {{title}}",
+    "remindersOn": "Programmaherinneringen staan aan (15 min voor elke activiteit).",
+    "remindersOff": "Zet meldingen aan om programmaherinneringen te krijgen."
   }
 }
