@@ -31,6 +31,10 @@ export type NextStopActivityProps = {
   detail: string;
   /** Geri sayımın hedef anı (ms): durağın başlangıcı ya da (süren durakta) bitişi. iOS sayacı kendisi akıtır. */
   targetMs: number;
+  /** İçeriğin hazırlandığı an (ms); sayaç bu andan hedefe kadar geri sayar ve 0:00'da durur (ileri saymaz). */
+  fromMs: number;
+  /** Buluşma durağı mı (simge bayrak olur). */
+  meeting: boolean;
   /** Geri sayımın önündeki kısa yazı ("Başlamasına" / "Bitmesine"). */
   countLabel: string;
 };

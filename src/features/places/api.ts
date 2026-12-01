@@ -12,8 +12,9 @@ import { useSessionStore } from '@/stores/session-store';
 
 import type { NearbyCategory, Place } from '../../../supabase/functions/_shared/places.ts';
 import type { DayForecast } from '../../../supabase/functions/_shared/weather.ts';
+import type { PlaceSuggestion } from '../../../supabase/functions/_shared/city-search.ts';
 
-export type { NearbyCategory, Place, DayForecast };
+export type { NearbyCategory, Place, DayForecast, PlaceSuggestion };
 
 type IconName = ComponentProps<typeof Ionicons>['name'];
 
@@ -170,3 +171,7 @@ export const suggestCities = (input: string, sessionToken: string) => invokePlac
 
 /** Seçilen önerinin şehir adı ve ülke kodu. */
 export const pickCityById = (placeId: string, sessionToken: string) => invokePlaces<{ city: PickedCity }>({ action: 'city_pick', place_id: placeId, session_token: sessionToken }).then((r) => r.city);
+
+/** Haritada yer arama: konumun çevresindeki yerler önce gelir (Google Places Autocomplete). */
+export const suggestPlaces = (input: string, sessionToken: string, near: Coords | null) =>
+  invokePlaces<{ places: PlaceSuggestion[] }>({ action: 'place_suggest', input, session_token: sessionToken, ...(near ? { lat: near.lat, lng: near.lng } : {}) }).then((r) => r.places);

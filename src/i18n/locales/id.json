@@ -1004,7 +1004,10 @@
     "locate": "Ke lokasiku",
     "needLocation": "Aku butuh akses lokasi untuk memusatkan peta padamu dan menampilkan tempat yang buka secara langsung.",
     "radar": "Tampilan radar · peta lengkap terbuka di ponselmu",
-    "openCount_other": "{{count}} tempat buka sekarang"
+    "openCount_other": "{{count}} tempat buka sekarang",
+    "searchPlaceholder": "Cari tempat",
+    "nearbyNow": "Terdekat sekarang",
+    "searchHint": "Ketik tempat, kafe, museum…"
   },
   "ads": {
     "sponsored": "Disponsori",
@@ -1045,6 +1048,16 @@
       "overline": "Kekuatan paspor",
       "title": "Lihat ke mana kamu bisa pergi",
       "body": "Tambahkan kewarganegaraan dan visamu: kami tampilkan setiap negara yang bisa kamu masuki tanpa visa, visa saat kedatangan, atau e-visa."
+    },
+    "live": {
+      "overline": "Tampilan langsung",
+      "title": "Harimu, langkah demi langkah",
+      "body": "Yola menghitung mundur ke perhentian berikutnya, memberi tahu kapan berangkat, dan menunjukkan jalan. Bahkan di layar kunci."
+    },
+    "explore": {
+      "overline": "Jelajahi",
+      "title": "Cari di peta, yang terdekat dulu",
+      "body": "Tempat yang buka sekarang di sekitarmu dan tempat apa pun yang kamu cari, yang terdekat di atas."
     }
   },
   "identity": {
@@ -1484,6 +1497,10 @@
       "start_day": {
         "title": "Selamat jalan! {{city}} menantimu",
         "body": "Rencana hari ini sudah siap. Ketuk untuk melihat tempat yang buka sekarang dan cuaca."
+      },
+      "journal": {
+        "title": "Bagaimana harimu di {{city}}?",
+        "body": "Tambahkan dua baris dan satu foto ke jurnalmu. Laporan perjalananmu terisi sendiri."
       }
     }
   },
@@ -1999,6 +2016,9 @@
     "eveningTitle": "Program besok ({{count}})",
     "eveningBody": "Pertama: {{time}} · {{title}}",
     "remindersOn": "Pengingat program aktif (15 menit sebelum tiap kegiatan).",
-    "remindersOff": "Nyalakan notifikasi untuk menerima pengingat program."
+    "remindersOff": "Nyalakan notifikasi untuk menerima pengingat program.",
+    "backToHotel": "Kembali ke hotel",
+    "programMap": "Program di peta",
+    "meetingTitle": "Titik kumpul"
   }
 }

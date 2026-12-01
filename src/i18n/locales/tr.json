@@ -1025,7 +1025,10 @@
     "needLocation": "Haritayı çevrene göre açmak ve açık yerleri canlı göstermek için konum iznine ihtiyacım var.",
     "radar": "Radar görünümü · haritalar telefonda açılır",
     "openCount_one": "{{count}} yer şu an açık",
-    "openCount_other": "{{count}} yer şu an açık"
+    "openCount_other": "{{count}} yer şu an açık",
+    "searchPlaceholder": "Yer ara",
+    "nearbyNow": "Şu an yakında",
+    "searchHint": "Bir yer, kafe, müze yaz…"
   },
   "ads": {
     "sponsored": "Sponsorlu",
@@ -1066,6 +1069,16 @@
       "overline": "Pasaport gücü",
       "title": "Nereye gidebileceğini gör",
       "body": "Vatandaşlığını ve vizelerini ekle: vizesiz, kapıda vizeyle veya e-vizeyle girebileceğin her ülkeyi gösterelim."
+    },
+    "live": {
+      "overline": "Canlı görünüm",
+      "title": "Günün adım adım",
+      "body": "Yola sıradaki durağa geri sayar, ne zaman çıkman gerektiğini söyler ve yolu gösterir. Kilit ekranında bile."
+    },
+    "explore": {
+      "overline": "Keşfet",
+      "title": "Haritada ara, önce yakındakiler",
+      "body": "Çevrende şu an açık yerler ve aradığın her yer; en yakın sonuçlar en üstte."
     }
   },
   "identity": {
@@ -1521,6 +1534,10 @@
       "start_day": {
         "title": "İyi yolculuklar! {{city}} seni bekliyor",
         "body": "Bugünün planı hazır. Şu an açık yerler ve hava durumu için dokun."
+      },
+      "journal": {
+        "title": "{{city}}'da bugün nasıldı?",
+        "body": "Günlüğüne iki satır ve bir fotoğraf ekle. Gezi raporun kendiliğinden dolsun."
       }
     }
   },
@@ -2038,6 +2055,9 @@
     "eveningTitle": "Yarınki program ({{count}})",
     "eveningBody": "İlki: {{time}} · {{title}}",
     "remindersOn": "Program hatırlatmaları açık (her etkinlikten 15 dk önce).",
-    "remindersOff": "Program hatırlatmaları için bildirimleri aç."
+    "remindersOff": "Program hatırlatmaları için bildirimleri aç.",
+    "backToHotel": "Otele dön",
+    "programMap": "Program haritada",
+    "meetingTitle": "Buluşma"
   }
 }

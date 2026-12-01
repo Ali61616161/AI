@@ -1,6 +1,6 @@
 import { assert, assertEquals } from 'jsr:@std/assert@1';
 
-import { autocompleteBody, cleanQuery, parsePick, parseSuggestions, pickCity, suggestCities } from './city-search.ts';
+import { autocompleteBody, cleanQuery, parsePick, parsePlaceSuggestions, parseSuggestions, pickCity, placeAutocompleteBody, suggestCities } from './city-search.ts';
 
 Deno.test('cleanQuery: kırpar, kontrol karakteri atar, sınırlar', () => {
   assertEquals(cleanQuery('  Roma \n'), 'Roma');
@@ -62,4 +62,23 @@ Deno.test('suggestCities/pickCity: istek biçimi ve hata', async () => {
   let threw = false;
   await suggestCities({ apiKey: 'K', input: 'Rom', language: 'tr', sessionToken: 'abcdefgh12', fetchImpl: (() => Promise.resolve(new Response('no', { status: 403 }))) as typeof fetch }).catch(() => (threw = true));
   assert(threw);
+});
+
+Deno.test('placeAutocompleteBody: konum varsa çevre önceliği ve mesafe kaynağı', () => {
+  const b = placeAutocompleteBody('kahve', 'tr', 'abcdefgh12', { lat: 48.2, lng: 16.37 });
+  assertEquals(b.locationBias?.circle.center, { latitude: 48.2, longitude: 16.37 });
+  assertEquals(b.origin, { latitude: 48.2, longitude: 16.37 });
+  assertEquals('includedPrimaryTypes' in b, false);
+  assertEquals('locationBias' in placeAutocompleteBody('x y', 'tr', 'abcdefgh12', null), false);
+});
+
+Deno.test('parsePlaceSuggestions: yakındakiler önce, geçersizler atılır', () => {
+  const pred = (id: string, name: string, d?: number) => ({ placePrediction: { placeId: id, structuredFormat: { mainText: { text: name }, secondaryText: { text: 'Wien' } }, distanceMeters: d, types: ['cafe'] } });
+  const out = parsePlaceSuggestions({
+    suggestions: [pred('FAR_PLACE_ID_1', 'Uzak', 900_000), pred('NEAR_PLACE_ID_1', 'Yakın', 350), { placePrediction: { placeId: 'bad id' } }, pred('NODIST_PLACE_1', 'Mesafesiz')],
+  });
+  assertEquals(out.map((x) => x.name), ['Yakın', 'Uzak', 'Mesafesiz']);
+  assertEquals(out[0].distance_m, 350);
+  assertEquals(out[0].type, 'cafe');
+  assertEquals(out[2].distance_m, null);
 });

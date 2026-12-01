@@ -23,7 +23,7 @@ import { adminClient } from '../_shared/admin.ts';
 import { consumeQuota, userClient } from '../_shared/auth.ts';
 import { cleanNote } from '../_shared/itinerary.ts';
 import { destinationCoords, googleConfig, MAX_LOOKUP_DESTINATIONS } from '../_shared/enrich.ts';
-import { cleanQuery, pickCity, SESSION_TOKEN, suggestCities } from '../_shared/city-search.ts';
+import { cleanQuery, pickCity, SESSION_TOKEN, suggestCities, suggestPlaces } from '../_shared/city-search.ts';
 import { corsHeaders, error, json } from '../_shared/http.ts';
 import { distanceMeters, fetchPhotoUri, fetchPlaceDetails, hotelRequest, isNearbyCategory, openNowRequest, PLACE_ID_PATTERN, PlacesError, searchText } from '../_shared/places.ts';
 import { computeRoutes, type RouteMode, type RoutePoint, RoutesError, type VehicleKind } from '../_shared/routes.ts';
@@ -112,8 +112,10 @@ Deno.serve(async (req) => {
         return await citySuggest();
       case 'city_pick':
         return await cityPick();
+      case 'place_suggest':
+        return await placeSuggest();
       default:
-        return error('bad_request', 400, 'action must be open_now, hotels, weather, route, place, city_suggest or city_pick');
+        return error('bad_request', 400, 'action must be open_now, hotels, weather, route, place, city_suggest, city_pick or place_suggest');
     }
   } catch (e) {
     if (e instanceof RoutesError) {
@@ -159,6 +161,17 @@ Deno.serve(async (req) => {
     if (!quota.allowed) return error('quota_exceeded', 402);
     const cities = await suggestCities({ apiKey, apiBase: google.placesBase, input, language, sessionToken: body.session_token });
     return json({ cities });
+  }
+
+  /** Haritada yer arama: konumun çevresindeki mekânlar önce. Günlük 'city_search' kotasından düşer. */
+  async function placeSuggest() {
+    const input = cleanQuery(body.input);
+    if (!input || typeof body.session_token !== 'string' || !SESSION_TOKEN.test(body.session_token)) return error('bad_request', 400, 'input and session_token are required');
+    const quota = await consumeQuota(supabase, 'city_search', null);
+    if (!quota.allowed) return error('quota_exceeded', 402);
+    const near = isCoord(body.lat, body.lng) ? { lat: body.lat as number, lng: body.lng as number } : null;
+    const places = await suggestPlaces({ apiKey, apiBase: google.placesBase, input, language, sessionToken: body.session_token, near });
+    return json({ places });
   }
 
   /** Seçilen şehrin adı, ülke kodu ve koordinatı. */

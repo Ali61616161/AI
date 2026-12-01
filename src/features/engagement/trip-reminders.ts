@@ -24,7 +24,7 @@ export async function scheduleTripReminders(trips: ReminderTrip[]): Promise<void
         content: {
           title: i18n.t(`engagement.tripReminder.${r.kind}.title`, { city }),
           body: i18n.t(`engagement.tripReminder.${r.kind}.body`, { city }),
-          data: { url: `/trip/${r.tripId}` },
+          data: { url: r.kind === 'journal' ? `/trip-journal?tripId=${r.tripId}` : `/trip/${r.tripId}` },
         },
         trigger: { type: Notifications.SchedulableTriggerInputTypes.DATE, date: r.date },
       }),

@@ -44,7 +44,7 @@ export function useTrips() {
         reservation_count: trip.reservations[0]?.count ?? 0,
       }));
       // Seyahat öncesi hatırlatmalar her listede yeniden kurulur (tarih değişse de doğru kalır).
-      scheduleTripReminders(trips.map((t) => ({ id: t.id, start_date: t.start_date, status: t.status, city: t.trip_destinations[0]?.city ?? null }))).catch(() => undefined);
+      scheduleTripReminders(trips.map((t) => ({ id: t.id, start_date: t.start_date, end_date: t.end_date, status: t.status, city: t.trip_destinations[0]?.city ?? null }))).catch(() => undefined);
       return trips;
     },
   });

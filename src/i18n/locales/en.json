@@ -1025,7 +1025,10 @@
     "needLocation": "I need location access to center the map on you and show open places live.",
     "radar": "Radar view · the full map opens on your phone",
     "openCount_one": "{{count}} place open now",
-    "openCount_other": "{{count}} places open now"
+    "openCount_other": "{{count}} places open now",
+    "searchPlaceholder": "Search places",
+    "nearbyNow": "Nearby now",
+    "searchHint": "Type a place, café, museum…"
   },
   "ads": {
     "sponsored": "Sponsored",
@@ -1066,6 +1069,16 @@
       "overline": "Passport power",
       "title": "See where you can go",
       "body": "Add your citizenship and visas: we show every country you can enter visa-free, on arrival or with an e-visa."
+    },
+    "live": {
+      "overline": "Live view",
+      "title": "Your day, step by step",
+      "body": "Yola counts down to your next stop, tells you when to leave and shows the way. Even on your lock screen."
+    },
+    "explore": {
+      "overline": "Explore",
+      "title": "Search the map, nearby first",
+      "body": "Places open now around you, and any place you search, closest results on top."
     }
   },
   "identity": {
@@ -1521,6 +1534,10 @@
       "start_day": {
         "title": "Have a great trip! {{city}} awaits",
         "body": "Today's plan is ready. Tap for places open now and the weather."
+      },
+      "journal": {
+        "title": "How was today in {{city}}?",
+        "body": "Add two lines and a photo to your journal. Your trip report fills itself."
       }
     }
   },
@@ -2038,6 +2055,9 @@
     "eveningTitle": "Tomorrow's program ({{count}})",
     "eveningBody": "First: {{time}} · {{title}}",
     "remindersOn": "Program reminders are on (15 min before each activity).",
-    "remindersOff": "Turn on notifications to get program reminders."
+    "remindersOff": "Turn on notifications to get program reminders.",
+    "backToHotel": "Back to hotel",
+    "programMap": "Program on map",
+    "meetingTitle": "Meeting"
   }
 }

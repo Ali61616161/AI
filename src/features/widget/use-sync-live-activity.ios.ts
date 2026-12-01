@@ -4,6 +4,8 @@ import { AppState } from 'react-native';
 
 import brand from '@/config/brand.json';
 import { useLiveStore } from '@/features/live/live-store';
+import { useGroupInfoStore } from '@/features/school/group-info-store';
+import { meetingStops, parseMeetingTime } from '@/features/school/meeting';
 import { useActivePlan, useTrips } from '@/features/trips/queries';
 import { formatTime, todayIsoDate } from '@/lib/format';
 
@@ -56,6 +58,8 @@ export function useSyncLiveActivity() {
   const trip = pickWidgetTrip(trips);
   const started = Boolean(trip?.start_date && trip.start_date <= todayIsoDate());
   const { data: plan } = useActivePlan(started ? trip?.id : undefined);
+  // Okul / grup gezisinde günlük buluşma saati de bir durak gibi geri sayılır.
+  const group = useGroupInfoStore((s) => (trip ? s.byTrip[trip.id] : undefined));
 
   useEffect(() => {
     const sub = AppState.addEventListener('change', (state) => {
@@ -73,8 +77,14 @@ export function useSyncLiveActivity() {
   useEffect(() => {
     const f = getFactory();
     if (!f || trips === undefined) return;
-    const today = plan?.day_plans.find((d) => d.date === todayIsoDate());
-    const stop = started && today ? pickNextStop(today.plan_items, Date.now(), formatTime, { marks, steps }) : null;
+    const todayDate = todayIsoDate();
+    const today = plan?.day_plans.find((d) => d.date === todayDate);
+    const ended = Boolean(trip?.end_date && trip.end_date < todayDate);
+    const meeting = started && !ended ? meetingStops([todayDate], parseMeetingTime(group?.meetingTime), t('school.meetingTitle'), group?.meetingPoint ?? null) : [];
+    const items = [...(today?.plan_items ?? []), ...meeting];
+    const nowMs = Date.now();
+    const stop = started && items.length ? pickNextStop(items, nowMs, formatTime, { marks, steps }) : null;
+    const isMeeting = Boolean(stop?.id?.startsWith('meeting:'));
     const city = today?.city ?? null;
     const tripId = trip?.id ?? null;
     enqueue(async () => {
@@ -86,12 +96,14 @@ export function useSyncLiveActivity() {
           return;
         }
         const props: NextStopActivityProps = {
-          heading: t(stop.now ? 'liveActivity.now' : 'liveActivity.next'),
+          heading: isMeeting ? t('school.meetingTitle') : t(stop.now ? 'liveActivity.now' : 'liveActivity.next'),
           title: stop.title,
           time: stop.time,
           detail: [stop.time, city, stop.later > 0 ? t('liveActivity.later', { count: stop.later }) : null].filter(Boolean).join(' · '),
           targetMs: stop.targetMs,
           countLabel: t(stop.now ? 'liveActivity.endsIn' : 'liveActivity.startsIn'),
+          fromMs: nowMs,
+          meeting: isMeeting,
         };
         const stale = new Date(stop.staleAtMs);
         if (instances.length > 0) {
@@ -110,5 +122,5 @@ export function useSyncLiveActivity() {
         if (__DEV__) console.warn('[live activity] sync failed', e);
       }
     });
-  }, [t, i18n.language, trips, trip, started, plan, marks, steps, tick]);
+  }, [t, i18n.language, trips, trip, started, plan, marks, steps, tick, group]);
 }

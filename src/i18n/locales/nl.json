@@ -1025,7 +1025,10 @@
     "needLocation": "Ik heb locatietoegang nodig om de kaart op jou te centreren en open plekken live te tonen.",
     "radar": "Radarweergave · de volledige kaart opent op je telefoon",
     "openCount_one": "{{count}} plek nu open",
-    "openCount_other": "{{count}} plekken nu open"
+    "openCount_other": "{{count}} plekken nu open",
+    "searchPlaceholder": "Plaatsen zoeken",
+    "nearbyNow": "Nu in de buurt",
+    "searchHint": "Typ een plek, café, museum…"
   },
   "ads": {
     "sponsored": "Gesponsord",
@@ -1066,6 +1069,16 @@
       "overline": "Paspoortkracht",
       "title": "Zie waar je naartoe kunt",
       "body": "Voeg je nationaliteit en visa toe: we tonen elk land waar je visumvrij, bij aankomst of met een e-visum naartoe kunt."
+    },
+    "live": {
+      "overline": "Live weergave",
+      "title": "Je dag, stap voor stap",
+      "body": "Yola telt af naar je volgende stop, zegt wanneer je moet vertrekken en wijst de weg. Zelfs op je vergrendelscherm."
+    },
+    "explore": {
+      "overline": "Ontdekken",
+      "title": "Zoek op de kaart, dichtbij eerst",
+      "body": "Plekken die nu open zijn om je heen en elke plek die je zoekt, de dichtstbijzijnde bovenaan."
     }
   },
   "identity": {
@@ -1521,6 +1534,10 @@
       "start_day": {
         "title": "Goede reis! {{city}} wacht op je",
         "body": "Het plan van vandaag staat klaar. Tik voor plekken die nu open zijn en het weer."
+      },
+      "journal": {
+        "title": "Hoe was je dag in {{city}}?",
+        "body": "Voeg twee regels en een foto toe aan je dagboek. Je reisverslag vult zich vanzelf."
       }
     }
   },
@@ -2038,6 +2055,9 @@
     "eveningTitle": "Programma van morgen ({{count}})",
     "eveningBody": "Eerst: {{time}} · {{title}}",
     "remindersOn": "Programmaherinneringen staan aan (15 min voor elke activiteit).",
-    "remindersOff": "Zet meldingen aan om programmaherinneringen te krijgen."
+    "remindersOff": "Zet meldingen aan om programmaherinneringen te krijgen.",
+    "backToHotel": "Terug naar hotel",
+    "programMap": "Programma op de kaart",
+    "meetingTitle": "Verzamelpunt"
   }
 }

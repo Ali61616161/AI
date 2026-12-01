@@ -54,7 +54,8 @@ import {
 import { loadProfile, loadTrip, type LoadedTrip } from '../_shared/trip-context.ts';
 
 const DEFAULT_MODEL = DEFAULT_GEMINI_MODEL;
-const FREE_MAX_DAYS = 3;
+// Ücretsiz planda da tüm seyahat planlanır; maliyet için yalnızca çok uzun seyahatler 10 günde kesilir.
+const FREE_MAX_DAYS = 10;
 const MAX_DAYS = 30;
 const DATES_CHUNK_DAYS = 3;
 const DATE = /^\d{4}-\d{2}-\d{2}$/;

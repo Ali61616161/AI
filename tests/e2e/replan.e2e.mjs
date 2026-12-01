@@ -78,15 +78,15 @@ await step('Belgeden seyahat oluşturma (dün → 2 gün sonra, otel + dönüş 
   tripId = r.data;
 });
 
-await step('AI rota: ücretsiz planda ilk 3 gün, otel girişi kilitli durak', async () => {
+await step('AI rota: ücretsiz planda da tüm günler, otel girişi kilitli durak', async () => {
   const r = await call('/functions/v1/generate-itinerary', { trip_id: tripId });
   assert.equal(r.status, 200, JSON.stringify(r.data));
-  assert.equal(r.data.days_planned, 3);
+  assert.equal(r.data.days_planned, 4);
   assert.equal(r.data.days_total, 4);
-  assert.equal(r.data.truncated, true);
+  assert.equal(r.data.truncated, false);
   firstPlan = await activePlan(tripId);
   assert.equal(firstPlan.version, 1);
-  assert.equal(firstPlan.day_plans.length, 3);
+  assert.equal(firstPlan.day_plans.length, 4);
   const day1 = firstPlan.day_plans[0].plan_items;
   assert.ok(day1.some((i) => i.is_locked && i.title === 'E2E Hotel'), 'otel girişi kilitli durak olmalı');
   assert.ok(day1.some((i) => i.title === `TEST museum ${start}`));
@@ -166,12 +166,12 @@ await step('Kısaltma (2 gün): dönüş uçuşu tarih dışında uyarısı, ön
   assert.equal(reservations.length, 2, 'rezervasyonlar silinmemeli');
 });
 
-await step('Uzatma (4 gün): mevcut günler aynen kalır, sadece yeni gün planlanır (ücretsizde ilk 3)', async () => {
+await step('Uzatma (4 gün): mevcut günler aynen kalır, sadece yeni günler planlanır', async () => {
   const r = await call('/functions/v1/replan', { mode: 'dates', trip_id: tripId, new_start: start, new_end: end });
   assert.equal(r.status, 200, JSON.stringify(r.data));
   assert.deepEqual(r.data.analysis.addedDates, [romeDate(1), end]);
   const plan = await activePlan(tripId);
-  assert.equal(plan.day_plans.length, 3);
+  assert.equal(plan.day_plans.length, 4);
   const titles = (p, date) => p.day_plans.find((d) => d.date === date)?.plan_items.map((i) => i.title).sort();
   assert.deepEqual(titles(plan, start), titles(shortened, start));
   assert.deepEqual(titles(plan, today), titles(shortened, today));

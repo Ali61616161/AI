@@ -1046,7 +1046,10 @@
     "radar": "Visão de radar · o mapa completo abre no seu celular",
     "openCount_one": "{{count}} lugar aberto agora",
     "openCount_other": "{{count}} lugares abertos agora",
-    "openCount_many": "{{count}} lugares abertos agora"
+    "openCount_many": "{{count}} lugares abertos agora",
+    "searchPlaceholder": "Buscar lugares",
+    "nearbyNow": "Perto agora",
+    "searchHint": "Digite um lugar, café, museu…"
   },
   "ads": {
     "sponsored": "Patrocinado",
@@ -1087,6 +1090,16 @@
       "overline": "Poder do passaporte",
       "title": "Veja para onde você pode ir",
       "body": "Adicione sua cidadania e seus vistos: mostramos todos os países que você pode visitar sem visto, com visto na chegada ou com e-visa."
+    },
+    "live": {
+      "overline": "Visão ao vivo",
+      "title": "Seu dia, passo a passo",
+      "body": "O Yola faz a contagem regressiva até a próxima parada, avisa quando sair e mostra o caminho. Até na tela de bloqueio."
+    },
+    "explore": {
+      "overline": "Explorar",
+      "title": "Busque no mapa, o mais perto primeiro",
+      "body": "Lugares abertos agora ao seu redor e qualquer lugar que você buscar, os mais próximos no topo."
     }
   },
   "identity": {
@@ -1558,6 +1571,10 @@
       "start_day": {
         "title": "Boa viagem! {{city}} espera por você",
         "body": "O plano de hoje está pronto. Toque para ver lugares abertos agora e o clima."
+      },
+      "journal": {
+        "title": "Como foi hoje em {{city}}?",
+        "body": "Adicione duas linhas e uma foto ao seu diário. O relatório da viagem se preenche sozinho."
       }
     }
   },
@@ -2077,6 +2094,9 @@
     "eveningTitle": "Programa de amanhã ({{count}})",
     "eveningBody": "Primeiro: {{time}} · {{title}}",
     "remindersOn": "Lembretes do programa ativados (15 min antes de cada atividade).",
-    "remindersOff": "Ative as notificações para receber lembretes do programa."
+    "remindersOff": "Ative as notificações para receber lembretes do programa.",
+    "backToHotel": "Voltar ao hotel",
+    "programMap": "Programa no mapa",
+    "meetingTitle": "Encontro"
   }
 }

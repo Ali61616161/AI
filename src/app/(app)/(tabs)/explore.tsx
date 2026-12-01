@@ -5,7 +5,7 @@ import * as Location from 'expo-location';
 import { router } from 'expo-router';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { FlatList, Platform, ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
-import Animated, { FadeIn, FadeInDown, FadeOut, useAnimatedStyle, useSharedValue, withRepeat, withTiming } from 'react-native-reanimated';
+import Animated, { FadeIn, FadeInDown, FadeOut } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
 
@@ -20,6 +20,7 @@ import { Tap } from '@/components/ui/tap';
 import { Text } from '@/components/ui/text';
 import { stableOrigin } from '@/features/live/live-logic';
 import { ExploreMap } from '@/features/explore/explore-map';
+import { MapSearchBar } from '@/features/explore/map-search-bar';
 import { distanceM, type Coords, type ExploreMapHandle } from '@/features/explore/types';
 import { formatDistance, NEARBY_CATEGORY_LIST, openDirections, PlacesError, useOpenNow, type NearbyCategory, type Place } from '@/features/places/api';
 import { openPlaceCard } from '@/features/places/place-card-api';
@@ -38,21 +39,6 @@ const CAROUSEL_H = 150;
 /** Merkez bu kadar kayınca "Bu bölgede ara" çıkar. */
 const MOVE_THRESHOLD_M = 450;
 
-function LiveDot() {
-  const { colors } = useTheme();
-  const p = useSharedValue(0);
-  useEffect(() => {
-    p.set(withRepeat(withTiming(1, { duration: 1200 }), -1, false));
-  }, [p]);
-  const ring = useAnimatedStyle(() => ({ opacity: 1 - p.get(), transform: [{ scale: 1 + p.get() * 1.6 }] }));
-  return (
-    <View style={styles.liveDotWrap}>
-      <Animated.View style={[styles.liveDot, styles.liveRing, { backgroundColor: colors.success }, ring]} />
-      <View style={[styles.liveDot, { backgroundColor: colors.success }]} />
-    </View>
-  );
-}
-
 export default function ExploreScreen() {
   const { t, i18n } = useTranslation();
   const { colors, isDark } = useTheme();
@@ -65,6 +51,7 @@ export default function ExploreScreen() {
   const [movedTo, setMovedTo] = useState<Coords | null>(null);
   const [category, setCategory] = useState<NearbyCategory>('restaurant');
   const [chosenId, setChosenId] = useState<string | null>(null);
+  const [searching, setSearching] = useState(false);
   // İlk konum gelince harita ve arama oraya oturur; sonra konum canlı izlenir.
   const user = liveUser ?? location.coords;
   // Canlı arama bulunduğun yerin çevresinde yapılır: konum ~400 m'den fazla değişince arama noktası da taşınır
@@ -162,22 +149,21 @@ export default function ExploreScreen() {
 
       {/* Üst katman: başlık, canlı durum ve kategoriler */}
       <View pointerEvents="box-none" style={[styles.top, { paddingTop: top }]}>
-        <View style={styles.headerRow}>
-          <View style={[styles.glass, styles.livePill, { backgroundColor: isDark ? 'rgba(7,11,22,0.78)' : 'rgba(255,255,255,0.9)', borderColor: colors.border }]}>
-            <LiveDot />
-            <Text variant="caption" numberOfLines={1}>
-              {t('explore.live')}
-              {query.data ? ` · ${t('explore.openCount', { count: places.length })}` : ''}
-            </Text>
-          </View>
-          {Features.social && (
-            <Tap accessibilityRole="button" accessibilityLabel={t('today.quick.travelers')} onPress={() => router.push('/social')} feedback="select">
-              <View style={[styles.glass, styles.roundBtn, { backgroundColor: isDark ? 'rgba(7,11,22,0.78)' : 'rgba(255,255,255,0.9)', borderColor: colors.border }]}>
-                <Ionicons name="people" size={20} color={colors.text} />
-              </View>
-            </Tap>
-          )}
-        </View>
+        <MapSearchBar
+          near={user}
+          nearby={places}
+          onFocusChange={setSearching}
+          trailing={
+            Features.social ? (
+              <Tap accessibilityRole="button" accessibilityLabel={t('today.quick.travelers')} onPress={() => router.push('/social')} feedback="select">
+                <View style={[styles.glass, styles.roundBtn, { backgroundColor: isDark ? 'rgba(7,11,22,0.78)' : 'rgba(255,255,255,0.9)', borderColor: colors.border }]}>
+                  <Ionicons name="people" size={20} color={colors.text} />
+                </View>
+              </Tap>
+            ) : null
+          }
+        />
+        {!searching && (
         <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.chips}>
           {NEARBY_CATEGORY_LIST.map((c) => (
             <View key={c.key} style={[styles.chipShadow, { backgroundColor: isDark ? 'rgba(7,11,22,0.72)' : 'rgba(255,255,255,0.92)' }]}>
@@ -185,7 +171,8 @@ export default function ExploreScreen() {
             </View>
           ))}
         </ScrollView>
-        {moved && (
+        )}
+        {moved && !searching && (
           <Animated.View entering={FadeInDown} exiting={FadeOut} style={styles.searchArea}>
             <Button
               title={t('explore.searchArea')}

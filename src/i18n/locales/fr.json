@@ -1025,7 +1025,10 @@
     "needLocation": "J’ai besoin de ta position pour centrer la carte et afficher les lieux ouverts en direct.",
     "radar": "Vue radar · la carte complète s’ouvre sur le téléphone",
     "openCount_one": "{{count}} lieu ouvert",
-    "openCount_other": "{{count}} lieux ouverts"
+    "openCount_other": "{{count}} lieux ouverts",
+    "searchPlaceholder": "Rechercher un lieu",
+    "nearbyNow": "À proximité",
+    "searchHint": "Tapez un lieu, café, musée…"
   },
   "ads": {
     "sponsored": "Sponsorisé",
@@ -1066,6 +1069,16 @@
       "overline": "Puissance du passeport",
       "title": "Découvre où tu peux aller",
       "body": "Ajoute ta nationalité et tes visas : on te montre tous les pays où tu peux entrer sans visa, avec un visa à l’arrivée ou un e-Visa."
+    },
+    "live": {
+      "overline": "Vue en direct",
+      "title": "Votre journée, étape par étape",
+      "body": "Yola décompte jusqu’à votre prochaine étape, vous dit quand partir et montre le chemin. Même sur l’écran verrouillé."
+    },
+    "explore": {
+      "overline": "Explorer",
+      "title": "Cherchez sur la carte, le plus proche d’abord",
+      "body": "Les lieux ouverts autour de vous et tout lieu recherché, les plus proches en premier."
     }
   },
   "identity": {
@@ -1521,6 +1534,10 @@
       "start_day": {
         "title": "Bon voyage ! {{city}} t’attend",
         "body": "Le plan du jour est prêt. Touche pour les lieux ouverts et la météo."
+      },
+      "journal": {
+        "title": "Comment était votre journée à {{city}} ?",
+        "body": "Ajoutez deux lignes et une photo à votre journal. Votre bilan de voyage se remplit tout seul."
       }
     }
   },
@@ -2038,6 +2055,9 @@
     "eveningTitle": "Programme de demain ({{count}})",
     "eveningBody": "D’abord : {{time}} · {{title}}",
     "remindersOn": "Rappels du programme activés (15 min avant chaque activité).",
-    "remindersOff": "Active les notifications pour recevoir les rappels du programme."
+    "remindersOff": "Active les notifications pour recevoir les rappels du programme.",
+    "backToHotel": "Retour à l’hôtel",
+    "programMap": "Programme sur la carte",
+    "meetingTitle": "Rendez-vous"
   }
 }

@@ -1025,7 +1025,10 @@
     "needLocation": "Ich brauche deinen Standort, um die Karte auf dich zu zentrieren und geöffnete Orte live zu zeigen.",
     "radar": "Radaransicht · die volle Karte gibt es auf dem Handy",
     "openCount_one": "{{count}} Ort jetzt geöffnet",
-    "openCount_other": "{{count}} Orte jetzt geöffnet"
+    "openCount_other": "{{count}} Orte jetzt geöffnet",
+    "searchPlaceholder": "Orte suchen",
+    "nearbyNow": "Jetzt in der Nähe",
+    "searchHint": "Ort, Café, Museum eingeben…"
   },
   "ads": {
     "sponsored": "Gesponsert",
@@ -1066,6 +1069,16 @@
       "overline": "Passstärke",
       "title": "Sieh, wohin du reisen kannst",
       "body": "Füg deine Staatsangehörigkeit und Visa hinzu: Wir zeigen dir jedes Land, in das du visumfrei, mit Visum bei Ankunft oder mit e-Visum einreisen kannst."
+    },
+    "live": {
+      "overline": "Live-Ansicht",
+      "title": "Dein Tag, Schritt für Schritt",
+      "body": "Yola zählt bis zum nächsten Stopp herunter, sagt dir, wann du losmusst, und zeigt den Weg. Sogar auf dem Sperrbildschirm."
+    },
+    "explore": {
+      "overline": "Entdecken",
+      "title": "Auf der Karte suchen, Nahes zuerst",
+      "body": "Orte, die jetzt in deiner Nähe geöffnet haben, und jeder gesuchte Ort, die nächsten zuerst."
     }
   },
   "identity": {
@@ -1521,6 +1534,10 @@
       "start_day": {
         "title": "Gute Reise! {{city}} wartet",
         "body": "Der heutige Plan ist fertig. Tippe für geöffnete Orte und das Wetter."
+      },
+      "journal": {
+        "title": "Wie war dein Tag in {{city}}?",
+        "body": "Füge deinem Tagebuch zwei Zeilen und ein Foto hinzu. Dein Reisebericht füllt sich von selbst."
       }
     }
   },
@@ -2038,6 +2055,9 @@
     "eveningTitle": "Programm für morgen ({{count}})",
     "eveningBody": "Zuerst: {{time}} · {{title}}",
     "remindersOn": "Programmerinnerungen sind an (15 Min. vor jeder Aktivität).",
-    "remindersOff": "Aktiviere Mitteilungen, um Programmerinnerungen zu erhalten."
+    "remindersOff": "Aktiviere Mitteilungen, um Programmerinnerungen zu erhalten.",
+    "backToHotel": "Zurück zum Hotel",
+    "programMap": "Programm auf der Karte",
+    "meetingTitle": "Treffpunkt"
   }
 }

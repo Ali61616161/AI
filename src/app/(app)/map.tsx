@@ -1,12 +1,13 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { router, useLocalSearchParams } from 'expo-router';
-import { useState } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { useMemo, useState } from 'react';
+import { ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
 
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
+import { Chip } from '@/components/ui/chip';
 import { Tap } from '@/components/ui/tap';
 import { Text } from '@/components/ui/text';
 import { LiveMap } from '@/features/live/live-map';
@@ -17,9 +18,10 @@ import { useTheme } from '@/theme/use-theme';
 
 const BOTTOM_AREA = 230;
 
-type StopParam = { name: string; lat: number; lng: number };
+/** day: durağın günü (gün gün filtre için); hotel: her günde görünen konaklama. */
+type StopParam = { name: string; lat: number; lng: number; day?: string; hotel?: boolean };
 
-/** points parametresini güvenle ayrıştırır (en fazla 12 durak; geçersiz girdi boş liste). */
+/** points parametresini güvenle ayrıştırır (en fazla 60 durak; geçersiz girdi boş liste). */
 function parseStops(raw: string | undefined): StopParam[] {
   if (!raw) return [];
   try {
@@ -27,7 +29,8 @@ function parseStops(raw: string | undefined): StopParam[] {
     if (!Array.isArray(list)) return [];
     return list
       .filter((x): x is StopParam => typeof x?.name === 'string' && Number.isFinite(x?.lat) && Number.isFinite(x?.lng))
-      .slice(0, 12);
+      .map((x) => ({ name: x.name.slice(0, 120), lat: x.lat, lng: x.lng, day: typeof x.day === 'string' ? x.day.slice(0, 40) : undefined, hotel: x.hotel === true }))
+      .slice(0, 60);
   } catch {
     return [];
   }
@@ -44,15 +47,22 @@ export default function PlaceMapScreen() {
   const name = p.name ?? '';
   const valid = Number.isFinite(lat) && Number.isFinite(lng) && Boolean(p.lat) && Boolean(p.lng);
   // Çoklu durak (ör. Bu akşam planı): JSON [{ name, lat, lng }] sırayla numaralanır.
-  const stops = parseStops(p.points);
+  const all = useMemo(() => parseStops(p.points), [p.points]);
+  // Gün gün gösterim: durakların günleri varsa üstte gün seçici çıkar; oteller her günde görünür.
+  const days = useMemo(() => [...new Set(all.filter((x) => x.day && !x.hotel).map((x) => x.day!))], [all]);
+  const [day, setDay] = useState<string | null>(null);
+  const activeDay = days.length > 1 ? (day && days.includes(day) ? day : days[0]) : null;
+  const stops = activeDay ? all.filter((x) => x.hotel || x.day === activeDay) : all;
   const [selected, setSelected] = useState(0);
   const current = stops.length > 0 ? stops[Math.min(selected, stops.length - 1)] : null;
+  const numbered = (i: number) => stops.slice(0, i + 1).filter((x) => !x.hotel).length;
 
   return (
     <View style={[styles.root, { backgroundColor: colors.background }]}>
       {stops.length > 0 ? (
         <LiveMap
-          points={stops.map((x, i) => ({ id: `s${i}`, lat: x.lat, lng: x.lng, title: x.name, label: String(i + 1) }))}
+          key={activeDay ?? 'all'}
+          points={stops.map((x, i) => ({ id: `s${i}`, lat: x.lat, lng: x.lng, title: x.name, label: x.hotel ? 'H' : String(numbered(i)) }))}
           selectedId={`s${Math.min(selected, stops.length - 1)}`}
           onSelect={(id) => setSelected(Number(id.slice(1)))}
           topInset={insets.top + 64}
@@ -68,13 +78,29 @@ export default function PlaceMapScreen() {
             <Ionicons name="close" size={20} color={colors.text} />
           </View>
         </Tap>
+        {days.length > 1 && (
+          <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.days}>
+            {days.map((d) => (
+              <View key={d} style={[styles.dayChip, { backgroundColor: colors.surface }]}>
+                <Chip
+                  label={d}
+                  selected={d === activeDay}
+                  onPress={() => {
+                    setDay(d);
+                    setSelected(0);
+                  }}
+                />
+              </View>
+            ))}
+          </ScrollView>
+        )}
       </View>
 
       <View style={[styles.bottom, { paddingBottom: insets.bottom + Spacing.md }]} pointerEvents="box-none">
         <Card variant="glow" padding={Spacing.lg}>
           <View style={styles.gap}>
             <Text variant="subtitle" numberOfLines={2}>
-              {current ? `${Math.min(selected, stops.length - 1) + 1}. ${current.name}` : name}
+              {current ? (current.hotel ? current.name : `${numbered(Math.min(selected, stops.length - 1))}. ${current.name}`) : name}
             </Text>
             {p.address && (
               <Text variant="caption" color="textSecondary" numberOfLines={2}>
@@ -101,7 +127,9 @@ export default function PlaceMapScreen() {
 
 const styles = StyleSheet.create({
   root: { flex: 1 },
-  top: { position: 'absolute', top: 0, left: 0, right: 0, paddingHorizontal: Spacing.lg },
+  top: { position: 'absolute', top: 0, left: 0, right: 0, paddingHorizontal: Spacing.lg, flexDirection: 'row', alignItems: 'center', gap: Spacing.sm },
+  days: { gap: Spacing.sm, paddingRight: Spacing.lg },
+  dayChip: { borderRadius: Radius.pill },
   close: { width: 40, height: 40, borderRadius: Radius.pill, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
   bottom: { position: 'absolute', left: 0, right: 0, bottom: 0, paddingHorizontal: Spacing.lg },
   gap: { gap: Spacing.sm },

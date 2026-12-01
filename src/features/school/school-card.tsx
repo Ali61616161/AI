@@ -10,38 +10,70 @@ import { Card } from '@/components/ui/card';
 import { Chip } from '@/components/ui/chip';
 import { Text } from '@/components/ui/text';
 import { getCurrentLocation } from '@/features/plan/replan';
-import type { PlanItemRow } from '@/features/trips/queries';
-import { formatTime } from '@/lib/format';
+import { hotelFor, hotelRouteParams } from '@/features/plan/hotel';
+import type { PlanDayRow, PlanItemRow } from '@/features/trips/queries';
+import { formatDayShort, formatTime, todayIsoDate } from '@/lib/format';
 import { Spacing } from '@/theme/tokens';
 import { useTheme } from '@/theme/use-theme';
 
 import { dialable, hasGroupInfo, useGroupInfoStore } from './group-info-store';
+import { meetingStops, parseMeetingTime } from './meeting';
 import { scheduleProgramReminders } from './schedule-reminders';
 
 /** Okulun programı: sabit (kilitli) etkinlikler; otel giriş/çıkışı ve ulaşım hariç. */
 export const programItems = (items: PlanItemRow[]) => items.filter((i) => i.is_locked && i.kind !== 'transport' && i.kind !== 'accommodation' && i.category !== 'check_in' && i.category !== 'check_out');
 
-type Props = { tripId: string; items: PlanItemRow[]; canEdit: boolean };
+type Props = {
+  tripId: string;
+  days: PlanDayRow[];
+  /** Seyahatin günleri (YYYY-MM-DD); plan olmasa da buluşma hatırlatmaları için. */
+  dates: string[];
+  canEdit: boolean;
+};
 
 /**
  * Okul / grup gezisi kartı: öğretmen ve buluşma bilgileri (telefonda, internetsiz), "boş zamanım var" önerisi,
  * öğretmene konum gönderme ve programdan önce hatırlatmalar.
  */
-export function SchoolCard({ tripId, items, canEdit }: Props) {
+export function SchoolCard({ tripId, days, dates, canEdit }: Props) {
   const { t } = useTranslation();
   const { colors } = useTheme();
   const info = useGroupInfoStore((s) => s.byTrip[tripId]);
+  const items = useMemo(() => days.flatMap((d) => d.plan_items), [days]);
   const program = useMemo(() => programItems(items), [items]);
   const [reminders, setReminders] = useState<boolean | null>(null);
+  const meetingText = info?.meetingTime;
+  const meetingPoint = info?.meetingPoint ?? null;
+  const datesKey = dates.join(',');
+  const meetings = useMemo(
+    () => meetingStops(datesKey ? datesKey.split(',') : [], parseMeetingTime(meetingText), t('school.meetingTitle'), meetingPoint),
+    [datesKey, meetingText, meetingPoint, t],
+  );
+  const hotel = hotelFor(days, todayIsoDate(), info?.hotel);
+  const mapPoints = useMemo(
+    () => [
+      ...days.flatMap((d) =>
+        programItems(d.plan_items)
+          .filter((i) => i.lat !== null && i.lng !== null)
+          .map((i) => ({ name: i.place_name || i.title, lat: i.lat!, lng: i.lng!, day: formatDayShort(d.date) })),
+      ),
+      ...(hotel && hotel.lat !== null && hotel.lng !== null ? [{ name: hotel.name, lat: hotel.lat, lng: hotel.lng, hotel: true }] : []),
+    ],
+    [days, hotel],
+  );
 
-  // Program değişince hatırlatmalar yeniden kurulur.
-  const signature = program.map((i) => `${i.id}@${i.starts_at}`).join('|');
+  // Program ya da buluşma saati değişince hatırlatmalar yeniden kurulur.
+  const reminderItems = useMemo(
+    () => [
+      ...program.map((i) => ({ id: i.id, title: i.title, starts_at: i.starts_at, place_name: i.place_name, timezone: i.timezone })),
+      ...meetings.map((m) => ({ id: m.id, title: m.title, starts_at: m.starts_at, place_name: m.place_name, timezone: null })),
+    ],
+    [program, meetings],
+  );
+  const signature = reminderItems.map((i) => `${i.id}@${i.starts_at}`).join('|');
   useEffect(() => {
-    if (!program.length) return;
-    scheduleProgramReminders(
-      tripId,
-      program.map((i) => ({ id: i.id, title: i.title, starts_at: i.starts_at, place_name: i.place_name, timezone: i.timezone })),
-    )
+    if (!reminderItems.length) return;
+    scheduleProgramReminders(tripId, reminderItems)
       .then(setReminders)
       .catch(() => setReminders(false));
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -122,11 +154,15 @@ export function SchoolCard({ tripId, items, canEdit }: Props) {
       )}
 
       <View style={styles.actions}>
+        {hotel && <Chip icon="bed-outline" label={t('school.backToHotel')} onPress={() => router.push({ pathname: '/route', params: hotelRouteParams(hotel) })} />}
+        {mapPoints.some((p) => !('hotel' in p)) && (
+          <Chip icon="map-outline" label={t('school.programMap')} onPress={() => router.push({ pathname: '/map', params: { points: JSON.stringify(mapPoints), name: t('school.programMap') } })} />
+        )}
         {canEdit && <Chip icon="sparkles-outline" label={t('school.freeTime')} onPress={freeTime} />}
         {info?.teacherPhone ? <Chip icon="paper-plane-outline" label={t('school.sendLocation')} onPress={sendLocation} /> : null}
       </View>
 
-      {program.length > 0 && reminders !== null && (
+      {reminderItems.length > 0 && reminders !== null && (
         <Text variant="caption" color={reminders ? 'success' : 'textMuted'}>
           {reminders ? t('school.remindersOn') : t('school.remindersOff')}
         </Text>

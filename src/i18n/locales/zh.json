@@ -1004,7 +1004,10 @@
     "locate": "回到我的位置",
     "needLocation": "需要位置权限，才能以你为中心显示地图并实时展示营业中的地方。",
     "radar": "雷达视图 · 完整地图在手机上打开",
-    "openCount_other": "{{count}} 个地方正在营业"
+    "openCount_other": "{{count}} 个地方正在营业",
+    "searchPlaceholder": "搜索地点",
+    "nearbyNow": "附近",
+    "searchHint": "输入地点、咖啡馆、博物馆…"
   },
   "ads": {
     "sponsored": "赞助",
@@ -1045,6 +1048,16 @@
       "overline": "护照实力",
       "title": "看看你能去哪儿",
       "body": "添加你的国籍和签证：我们会列出你可以免签、落地签或电子签证入境的所有国家。"
+    },
+    "live": {
+      "overline": "实时视图",
+      "title": "一步一步过好每一天",
+      "body": "Yola 为下一站倒计时，提醒你何时出发并指路，锁屏上也能看到。"
+    },
+    "explore": {
+      "overline": "探索",
+      "title": "在地图上搜索，近处优先",
+      "body": "你周围正在营业的地方，以及你搜索的任何地点，最近的排在最前。"
     }
   },
   "identity": {
@@ -1484,6 +1497,10 @@
       "start_day": {
         "title": "旅途愉快！{{city}} 在等你",
         "body": "今天的行程已就绪。点按查看正在营业的地点和天气。"
+      },
+      "journal": {
+        "title": "今天在{{city}}过得怎么样？",
+        "body": "在日记里写两句话、加一张照片，旅行报告会自动生成。"
       }
     }
   },
@@ -1999,6 +2016,9 @@
     "eveningTitle": "明天的行程（{{count}}）",
     "eveningBody": "第一项：{{time}} · {{title}}",
     "remindersOn": "行程提醒已开启（每项活动前 15 分钟）。",
-    "remindersOff": "开启通知以接收行程提醒。"
+    "remindersOff": "开启通知以接收行程提醒。",
+    "backToHotel": "回酒店",
+    "programMap": "地图上的行程",
+    "meetingTitle": "集合"
   }
 }

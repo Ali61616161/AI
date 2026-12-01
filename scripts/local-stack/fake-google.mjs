@@ -141,7 +141,19 @@ http
     if (req.method === 'POST' && url.pathname === '/v1/places:autocomplete') {
       const body = JSON.parse(Buffer.concat(chunks).toString() || '{}');
       calls.push({ api: 'places:autocomplete', body });
-      if (!body.input || !body.sessionToken || JSON.stringify(body.includedPrimaryTypes) !== '["(cities)"]') return send(res, 400, { error: { code: 400, status: 'INVALID_ARGUMENT' } });
+      // Şehir aramasında yalnızca şehirler; haritada yer aramasında (tür filtresi yok) konum önceliği ve mesafe.
+      if (!body.input || !body.sessionToken) return send(res, 400, { error: { code: 400, status: 'INVALID_ARGUMENT' } });
+      if (body.includedPrimaryTypes === undefined) {
+        const circle = body.locationBias?.circle;
+        if (circle && !(circle.radius > 0 && circle.radius <= 50000 && Number.isFinite(circle.center?.latitude))) return send(res, 400, { error: { code: 400, status: 'INVALID_ARGUMENT', message: 'bad locationBias' } });
+        const places = [['Café Uzak', 'Salzburg', 'cafe', 250000], ['Café Yakın', 'Wien', 'cafe', 420]];
+        return send(res, 200, {
+          suggestions: places.map(([n, d, type, dist], i) => ({
+            placePrediction: { placeId: `fake-place-${i}-abcdef`, text: { text: `${n}, ${d}` }, structuredFormat: { mainText: { text: n }, secondaryText: { text: d } }, types: [type], ...(body.origin ? { distanceMeters: dist } : {}) },
+          })),
+        });
+      }
+      if (JSON.stringify(body.includedPrimaryTypes) !== '["(cities)"]') return send(res, 400, { error: { code: 400, status: 'INVALID_ARGUMENT' } });
       const cities = [['Roma', 'Lazio, İtalya', 'IT'], ['Rome', 'Georgia, ABD', 'US']].filter(([n]) => n.toLowerCase().startsWith(String(body.input).toLowerCase().slice(0, 3)));
       return send(res, 200, { suggestions: cities.map(([n, d, c]) => ({ placePrediction: { placeId: `fake-city-${c}-${n}`, text: { text: `${n}, ${d}` }, structuredFormat: { mainText: { text: n }, secondaryText: { text: d } } } })) });
     }

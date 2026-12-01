@@ -175,6 +175,23 @@ await step('Şehir arama: öneri, seçim (ülke kodu), geçersiz girdi ve kota',
   assert.deepEqual(ac.body.includedPrimaryTypes, ['(cities)']);
 });
 
+await step('Haritada yer arama: konum önceliği, yakındakiler önce, mesafe', async () => {
+  const session = 'e2eMapSearch12345';
+  assert.equal((await places({ action: 'place_suggest', input: 'k', session_token: session })).status, 400);
+  const r = await places({ action: 'place_suggest', input: 'café', session_token: session, lat: 48.2, lng: 16.37 });
+  assert.equal(r.status, 200, JSON.stringify(r.data));
+  assert.deepEqual(r.data.places.map((p) => p.name), ['Café Yakın', 'Café Uzak']);
+  assert.equal(r.data.places[0].distance_m, 420);
+  const calls = await (await fetch(`${FAKE_GOOGLE}/calls`)).json();
+  const ac = calls.filter((c) => c.api === 'places:autocomplete').at(-1);
+  assert.deepEqual(ac.body.locationBias.circle.center, { latitude: 48.2, longitude: 16.37 });
+  assert.equal(ac.body.includedPrimaryTypes, undefined);
+  // Konum yoksa da çalışır (mesafe yok).
+  const noLoc = await places({ action: 'place_suggest', input: 'café', session_token: session });
+  assert.equal(noLoc.status, 200);
+  assert.equal(noLoc.data.places[0].distance_m, null);
+});
+
 await step('Başka kullanıcı bu seyahatin otel ve hava bilgisini göremez', async () => {
   const other = await call('/auth/v1/verify', { email: `places-other-${Date.now()}@yola.local`, token: '123456', type: 'email' });
   token = other.data.access_token;

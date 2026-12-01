@@ -17,6 +17,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
 
 import { OrbitHero } from '@/components/brand/orbit-hero';
+import { Features } from '@/config/features';
 import { Aurora } from '@/components/ui/aurora';
 import { Button } from '@/components/ui/button';
 import { Tap } from '@/components/ui/tap';
@@ -26,7 +27,7 @@ import { useSessionStore } from '@/stores/session-store';
 import { Gradients, Radius, Spacing } from '@/theme/tokens';
 import { useTheme } from '@/theme/use-theme';
 
-type Slide = { key: 'plan' | 'city' | 'spin' | 'passport'; visual: (size: number) => React.ReactNode };
+type Slide = { key: 'plan' | 'live' | 'explore' | 'city' | 'spin' | 'passport'; visual: (size: number) => React.ReactNode };
 
 function PulseRing({ size, progress, delay }: { size: number; progress: SharedValue<number>; delay: number }) {
   const style = useAnimatedStyle(() => {
@@ -106,10 +107,56 @@ function PassportVisual({ size }: { size: number }) {
   );
 }
 
+/** Canlı görünüm görseli: üç durak arasında ilerleyen konum noktası ve geri sayım rozeti. */
+function LiveVisual({ size }: { size: number }) {
+  const p = useSharedValue(0);
+  useEffect(() => {
+    p.set(withRepeat(withTiming(1, { duration: 3600, easing: Easing.inOut(Easing.quad) }), -1, false));
+  }, [p]);
+  const stops = [
+    { x: 0.16, y: 0.74, icon: 'bed' as const },
+    { x: 0.5, y: 0.34, icon: 'business' as const },
+    { x: 0.84, y: 0.62, icon: 'restaurant' as const },
+  ];
+  const dot = useAnimatedStyle(() => {
+    const v = p.get();
+    const [a, b] = v < 0.5 ? [stops[0], stops[1]] : [stops[1], stops[2]];
+    const k = v < 0.5 ? v * 2 : (v - 0.5) * 2;
+    return { left: (a.x + (b.x - a.x) * k) * size - 9, top: (a.y + (b.y - a.y) * k) * size - 9 };
+  });
+  return (
+    <View style={{ width: size, height: size }}>
+      {stops.slice(1).map((b, i) => {
+        const a = stops[i];
+        const dx = (b.x - a.x) * size;
+        const dy = (b.y - a.y) * size;
+        const len = Math.hypot(dx, dy);
+        return (
+          <View
+            key={i}
+            style={[styles.path, { width: len, left: a.x * size + dx / 2 - len / 2, top: a.y * size + dy / 2, transform: [{ rotate: `${Math.atan2(dy, dx)}rad` }] }]}
+          />
+        );
+      })}
+      {stops.map((st, i) => (
+        <LinearGradient key={st.icon} colors={i === 1 ? Gradients.primary : Gradients.accent} style={[styles.floating, { left: st.x * size - 24, top: st.y * size - 24 }]}>
+          <Ionicons name={st.icon} size={22} color="#FFFFFF" />
+        </LinearGradient>
+      ))}
+      <Animated.View style={[styles.liveDot, dot]} />
+      <View style={[styles.timer, { left: size * 0.5 - 52, top: size * 0.06 }]}>
+        <Ionicons name="time" size={14} color="#2EE6C9" />
+        <Text style={styles.timerText}>12:40</Text>
+      </View>
+    </View>
+  );
+}
+
 const SLIDES: Slide[] = [
   { key: 'plan', visual: (size) => <OrbitHero size={size} /> },
-  { key: 'city', visual: (size) => <CityPulse size={size} /> },
-  { key: 'spin', visual: (size) => <SpinVisual size={size} /> },
+  { key: 'live', visual: (size) => <LiveVisual size={size} /> },
+  { key: 'explore', visual: (size) => <CityPulse size={size} /> },
+  ...(Features.spin ? [{ key: 'spin' as const, visual: (size: number) => <SpinVisual size={size} /> }] : []),
   { key: 'passport', visual: (size) => <PassportVisual size={size} /> },
 ];
 
@@ -218,6 +265,10 @@ const styles = StyleSheet.create({
   ring: { position: 'absolute', borderWidth: 2, borderColor: 'rgba(255,122,69,0.45)' },
   pin: { position: 'absolute', width: 80, height: 80, borderRadius: 28, alignItems: 'center', justifyContent: 'center', shadowColor: '#FF3D7F', shadowOpacity: 0.6, shadowRadius: 24 },
   floating: { position: 'absolute', width: 48, height: 48, borderRadius: 16, alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderColor: 'rgba(255,255,255,0.3)' },
+  path: { position: 'absolute', height: 0, borderTopWidth: 3, borderStyle: 'dashed', borderColor: 'rgba(46,230,201,0.55)' },
+  liveDot: { position: 'absolute', width: 18, height: 18, borderRadius: 9, backgroundColor: '#2EE6C9', borderWidth: 3, borderColor: '#FFFFFF' },
+  timer: { position: 'absolute', width: 104, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6, paddingVertical: 6, borderRadius: 999, backgroundColor: 'rgba(7,11,22,0.85)', borderWidth: 1, borderColor: 'rgba(255,255,255,0.18)' },
+  timerText: { color: '#2EE6C9', fontWeight: '700', fontVariant: ['tabular-nums'] },
   passport: { borderRadius: Radius.xl, alignItems: 'center', justifyContent: 'center', gap: Spacing.md, borderWidth: 1, borderColor: 'rgba(255,255,255,0.25)', shadowColor: '#7C5CFF', shadowOpacity: 0.6, shadowRadius: 30 },
   passportText: { color: 'rgba(255,255,255,0.9)', letterSpacing: 3 },
   stamp: { position: 'absolute', flexDirection: 'row', alignItems: 'center', gap: 4, paddingHorizontal: 10, paddingVertical: 6, borderRadius: Radius.pill, backgroundColor: 'rgba(11,16,32,0.75)', borderWidth: 1, borderColor: 'rgba(46,230,201,0.5)' },

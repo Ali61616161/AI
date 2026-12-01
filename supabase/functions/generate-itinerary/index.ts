@@ -3,7 +3,7 @@
 // İstek:  POST { "trip_id": "<uuid>" }   (Authorization: Bearer <kullanıcı JWT>)
 // Yanıt:  { "plan_version_id", "days_planned", "days_total", "truncated" }
 //
-// Ücretsiz planda sadece ilk FREE_MAX_DAYS gün planlanır (truncated: true).
+// Ücretsiz planda en fazla FREE_MAX_DAYS gün planlanır (daha uzunsa truncated: true).
 // Gerekli sunucu sırları: GEMINI_API_KEY, isteğe bağlı GEMINI_MODEL.
 // İsteğe bağlı: GOOGLE_MAPS_API_KEY (mekan doğrulama), AFFILIATE_* (bilet bağlantıları).
 import { adminClient } from '../_shared/admin.ts';
@@ -28,7 +28,8 @@ import { preferenceRule } from '../_shared/report.ts';
 import { loadPastInsights, loadProfile, loadTrip } from '../_shared/trip-context.ts';
 
 const DEFAULT_MODEL = DEFAULT_GEMINI_MODEL;
-const FREE_MAX_DAYS = 3;
+// Ücretsiz planda da tüm seyahat planlanır; maliyet için yalnızca çok uzun seyahatler 10 günde kesilir.
+const FREE_MAX_DAYS = 10;
 const MAX_DAYS = 30;
 
 Deno.serve(async (req) => {

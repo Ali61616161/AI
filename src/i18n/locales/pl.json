@@ -1067,7 +1067,10 @@
     "openCount_one": "{{count}} miejsce otwarte teraz",
     "openCount_other": "{{count}} miejsc otwartych teraz",
     "openCount_few": "{{count}} miejsca otwarte teraz",
-    "openCount_many": "{{count}} miejsc otwartych teraz"
+    "openCount_many": "{{count}} miejsc otwartych teraz",
+    "searchPlaceholder": "Szukaj miejsc",
+    "nearbyNow": "Teraz w pobliżu",
+    "searchHint": "Wpisz miejsce, kawiarnię, muzeum…"
   },
   "ads": {
     "sponsored": "Sponsorowane",
@@ -1108,6 +1111,16 @@
       "overline": "Siła paszportu",
       "title": "Zobacz, dokąd możesz polecieć",
       "body": "Dodaj obywatelstwo i wizy: pokażemy każdy kraj, do którego wjedziesz bez wizy, z wizą po przylocie lub z e-wizą."
+    },
+    "live": {
+      "overline": "Widok na żywo",
+      "title": "Twój dzień krok po kroku",
+      "body": "Yola odlicza czas do następnego przystanku, mówi, kiedy wyjść, i pokazuje drogę. Nawet na ekranie blokady."
+    },
+    "explore": {
+      "overline": "Odkrywaj",
+      "title": "Szukaj na mapie, najbliższe najpierw",
+      "body": "Miejsca otwarte teraz wokół ciebie i każde wyszukane miejsce, najbliższe na górze."
     }
   },
   "identity": {
@@ -1595,6 +1608,10 @@
       "start_day": {
         "title": "Udanej podróży! {{city}} czeka",
         "body": "Dzisiejszy plan jest gotowy. Dotknij, by zobaczyć otwarte teraz miejsca i pogodę."
+      },
+      "journal": {
+        "title": "Jak minął dzień w {{city}}?",
+        "body": "Dodaj do dziennika dwie linijki i zdjęcie. Raport z podróży uzupełni się sam."
       }
     }
   },
@@ -2116,6 +2133,9 @@
     "eveningTitle": "Program na jutro ({{count}})",
     "eveningBody": "Najpierw: {{time}} · {{title}}",
     "remindersOn": "Przypomnienia o programie są włączone (15 min przed każdą aktywnością).",
-    "remindersOff": "Włącz powiadomienia, aby dostawać przypomnienia o programie."
+    "remindersOff": "Włącz powiadomienia, aby dostawać przypomnienia o programie.",
+    "backToHotel": "Powrót do hotelu",
+    "programMap": "Program na mapie",
+    "meetingTitle": "Zbiórka"
   }
 }

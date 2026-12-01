@@ -1004,7 +1004,10 @@
     "locate": "내 위치로 이동",
     "needLocation": "지도를 내 위치에 맞추고 영업 중인 곳을 실시간으로 보여 주려면 위치 접근이 필요해요.",
     "radar": "레이더 보기 · 전체 지도는 휴대폰에서 열려요",
-    "openCount_other": "지금 영업 중인 곳 {{count}}곳"
+    "openCount_other": "지금 영업 중인 곳 {{count}}곳",
+    "searchPlaceholder": "장소 검색",
+    "nearbyNow": "지금 근처",
+    "searchHint": "장소, 카페, 박물관을 입력하세요…"
   },
   "ads": {
     "sponsored": "스폰서",
@@ -1045,6 +1048,16 @@
       "overline": "여권의 힘",
       "title": "갈 수 있는 곳을 확인하세요",
       "body": "국적과 비자를 추가하면 무비자, 도착 비자, 전자 비자로 입국할 수 있는 모든 나라를 보여 줘요."
+    },
+    "live": {
+      "overline": "라이브 보기",
+      "title": "하루를 한 단계씩",
+      "body": "Yola가 다음 장소까지 카운트다운하고, 출발 시간과 길을 알려 줘요. 잠금 화면에서도요."
+    },
+    "explore": {
+      "overline": "탐색",
+      "title": "지도에서 검색, 가까운 곳부터",
+      "body": "지금 주변에서 영업 중인 곳과 검색한 모든 장소를 가까운 순으로 보여 줘요."
     }
   },
   "identity": {
@@ -1484,6 +1497,10 @@
       "start_day": {
         "title": "즐거운 여행 되세요! {{city}}이(가) 기다려요",
         "body": "오늘의 계획이 준비됐어요. 탭해서 지금 영업 중인 곳과 날씨를 확인하세요."
+      },
+      "journal": {
+        "title": "오늘 {{city}}에서 어땠나요?",
+        "body": "일기에 두 줄과 사진 한 장을 남겨 보세요. 여행 리포트가 저절로 채워져요."
       }
     }
   },
@@ -1999,6 +2016,9 @@
     "eveningTitle": "내일 일정 ({{count}})",
     "eveningBody": "첫 일정: {{time}} · {{title}}",
     "remindersOn": "일정 알림이 켜져 있어요 (각 활동 15분 전).",
-    "remindersOff": "일정 알림을 받으려면 알림을 켜 주세요."
+    "remindersOff": "일정 알림을 받으려면 알림을 켜 주세요.",
+    "backToHotel": "호텔로 돌아가기",
+    "programMap": "지도에서 일정 보기",
+    "meetingTitle": "집합"
   }
 }

@@ -28,7 +28,9 @@ import type { LiveMapHandle } from '@/features/live/types';
 import { useLiveGuidance } from '@/features/live/use-live-guidance';
 import { useTripWeather } from '@/features/places/api';
 import { openPlaceCard } from '@/features/places/place-card-api';
+import { hotelFor, hotelRouteParams } from '@/features/plan/hotel';
 import { useCrisisReplan } from '@/features/plan/replan';
+import { useGroupInfoStore } from '@/features/school/group-info-store';
 import { DaySelector, openRoute } from '@/features/plan/plan-timeline';
 import { decodePolyline, thin } from '@/features/transport/polyline';
 import { useActivePlan, useTrip } from '@/features/trips/queries';
@@ -56,7 +58,7 @@ export default function TripLiveScreen() {
   const userId = useSessionStore((s) => s.session?.user.id ?? s.userId);
   const weather = useTripWeather(tripId);
   const replan = useCrisisReplan();
-  const days = plan?.day_plans ?? [];
+  const days = useMemo(() => plan?.day_plans ?? [], [plan]);
   // "Şimdi / Sıradaki" ve geri sayımlar dakikada bir yenilenir.
   const [nowMs, setNowMs] = useState(() => Date.now());
   useEffect(() => {
@@ -73,6 +75,9 @@ export default function TripLiveScreen() {
   const isToday = activeDay?.date === today;
   const canEdit = !trip || trip.owner_id === userId;
   const timezone = activeDay?.plan_items.find((i) => i.timezone)?.timezone ?? null;
+  // "Otele dön": plandaki konaklama ya da (okul gezisinde) elle yazılan otel.
+  const groupHotel = useGroupInfoStore((s) => s.byTrip[tripId]?.hotel);
+  const hotel = useMemo(() => hotelFor(days, today, groupHotel), [days, today, groupHotel]);
 
   const stops = useMemo<LiveStopRow[]>(
     () => (activeDay?.plan_items ?? []).filter((i): i is LiveStopRow => i.lat !== null && i.lng !== null && i.kind !== 'transport'),
@@ -280,8 +285,15 @@ export default function TripLiveScreen() {
         )}
       </View>
 
-      {stops.length > 0 && !expanded && (
+      {(stops.length > 0 || hotel) && !expanded && (
         <View style={[styles.controls, { bottom: bottomHeight + Spacing.sm }]} pointerEvents="box-none">
+          {hotel && (
+            <Tap accessibilityRole="button" accessibilityLabel={t('school.backToHotel')} onPress={() => router.push({ pathname: '/route', params: hotelRouteParams(hotel) })} feedback="select">
+              <View style={[styles.round, { backgroundColor: colors.surface, borderColor: colors.border }]}>
+                <Ionicons name="bed" size={20} color={colors.primary} />
+              </View>
+            </Tap>
+          )}
           {guidance.here && (
             <Tap accessibilityRole="button" accessibilityLabel={t('live.locate')} onPress={() => map.current?.locate()} feedback="select">
               <View style={[styles.round, { backgroundColor: colors.surface, borderColor: colors.border }]}>
