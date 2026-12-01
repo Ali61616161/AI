@@ -11,6 +11,7 @@ import {
   normalizePlaceDetails,
   PLACE_DETAIL_FIELDS,
   PlacesError,
+  rankNearby,
   searchText,
   verifyPlanDays,
   VERIFY_FIELDS,
@@ -249,4 +250,24 @@ Deno.test('pickNearest: zincir şubelerden şehir merkezine en yakını seçilir
   assertEquals(pickNearest([mk('x', null, null), gebze], center)?.id, 'gebze');
   assertEquals(pickNearest([], center), undefined);
   assertEquals(MAX_DISTANCE_M, 30_000);
+});
+
+Deno.test('rankNearby: Google gibi popülerlik ve yakınlık birlikte tartılır', () => {
+  const p = (name: string, rating: number | null, ratingCount: number | null, distanceM: number | null) => ({ name, rating, ratingCount, distanceM });
+  const ranked = rankNearby(
+    [
+      p('Çok yakın, az bilinen', 4.0, 5, 100),
+      p('Sevilen, biraz uzak', 4.7, 3000, 600),
+      p('İyi ama uzak', 4.5, 800, 2500),
+      p('İyi ve yakın', 4.4, 600, 200),
+      p('Az yorumlu 5 yıldız', 5, 2, 150),
+      p('Çok uzak', 4.9, 9000, 6000),
+    ],
+    1500,
+  ).map((x) => x.name);
+  assertEquals(ranked.slice(0, 2), ['İyi ve yakın', 'Sevilen, biraz uzak']);
+  // Birkaç yorumla 5 yıldız, yüzlerce yorumlu yerin önüne geçmez; yarıçapın 3 katından uzak olan atılır.
+  assertEquals(ranked.indexOf('Az yorumlu 5 yıldız') > ranked.indexOf('Sevilen, biraz uzak'), true);
+  assertEquals(ranked.includes('Çok uzak'), false);
+  assertEquals(ranked.at(-1), 'İyi ama uzak');
 });

@@ -146,7 +146,7 @@ http
       if (body.includedPrimaryTypes === undefined) {
         const circle = body.locationBias?.circle;
         if (circle && !(circle.radius > 0 && circle.radius <= 50000 && Number.isFinite(circle.center?.latitude))) return send(res, 400, { error: { code: 400, status: 'INVALID_ARGUMENT', message: 'bad locationBias' } });
-        const places = [['Café Uzak', 'Salzburg', 'cafe', 250000], ['Café Yakın', 'Wien', 'cafe', 420]];
+        const places = [['Café Yakın', 'Wien', 'cafe', 420], ['Café Uzak', 'Salzburg', 'cafe', 250000]];
         return send(res, 200, {
           suggestions: places.map(([n, d, type, dist], i) => ({
             placePrediction: { placeId: `fake-place-${i}-abcdef`, text: { text: `${n}, ${d}` }, structuredFormat: { mainText: { text: n }, secondaryText: { text: d } }, types: [type], ...(body.origin ? { distanceMeters: dist } : {}) },

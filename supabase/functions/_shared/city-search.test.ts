@@ -72,13 +72,13 @@ Deno.test('placeAutocompleteBody: konum varsa çevre önceliği ve mesafe kayna�
   assertEquals('locationBias' in placeAutocompleteBody('x y', 'tr', 'abcdefgh12', null), false);
 });
 
-Deno.test('parsePlaceSuggestions: yakındakiler önce, geçersizler atılır', () => {
+Deno.test('parsePlaceSuggestions: Google sırası korunur, geçersizler atılır', () => {
   const pred = (id: string, name: string, d?: number) => ({ placePrediction: { placeId: id, structuredFormat: { mainText: { text: name }, secondaryText: { text: 'Wien' } }, distanceMeters: d, types: ['cafe'] } });
   const out = parsePlaceSuggestions({
     suggestions: [pred('FAR_PLACE_ID_1', 'Uzak', 900_000), pred('NEAR_PLACE_ID_1', 'Yakın', 350), { placePrediction: { placeId: 'bad id' } }, pred('NODIST_PLACE_1', 'Mesafesiz')],
   });
-  assertEquals(out.map((x) => x.name), ['Yakın', 'Uzak', 'Mesafesiz']);
-  assertEquals(out[0].distance_m, 350);
-  assertEquals(out[0].type, 'cafe');
+  assertEquals(out.map((x) => x.name), ['Uzak', 'Yakın', 'Mesafesiz']);
+  assertEquals(out[1].distance_m, 350);
+  assertEquals(out[1].type, 'cafe');
   assertEquals(out[2].distance_m, null);
 });

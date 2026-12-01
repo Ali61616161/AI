@@ -85,15 +85,13 @@ export async function pickCity(options: { apiKey: string; placeId: string; langu
 }
 
 // -----------------------------------------------------------------------------
-// Haritada serbest yer arama: yazdıkça mekân önerir; konumun çevresi önceliklidir.
+// Haritada serbest yer arama: yazdıkça mekân önerir; Google gibi yakınlık ve popülerlik birlikte tartılır.
 // -----------------------------------------------------------------------------
 
 export type PlaceSuggestion = { place_id: string; name: string; detail: string; distance_m: number | null; type: string | null };
 
 /** Konum çevresinde öncelik: yarıçap (m). Google en fazla 50 km kabul eder. */
 export const NEAR_RADIUS_M = 20_000;
-/** Bu mesafedeki öneriler, uzaktakilerin önüne alınır (Google sırası korunur). */
-export const NEAR_FIRST_M = 30_000;
 
 export function placeAutocompleteBody(input: string, language: string, sessionToken: string, near: { lat: number; lng: number } | null) {
   return {
@@ -127,9 +125,8 @@ export function parsePlaceSuggestions(body: unknown): PlaceSuggestion[] {
     out.push({ place_id: placeId, name: main, detail: str(p?.structuredFormat?.secondaryText?.text) ?? '', distance_m: typeof d === 'number' && Number.isFinite(d) && d >= 0 ? Math.round(d) : null, type });
     if (out.length >= 8) break;
   }
-  // Yakındakiler önce; kendi içlerinde Google'ın sırası korunur.
-  const near = out.filter((x) => x.distance_m !== null && x.distance_m <= NEAR_FIRST_M);
-  return [...near, ...out.filter((x) => !near.includes(x))];
+  // Sıra Google'ındır: konum önceliğiyle birlikte popülerlik ve alaka tartılır (Google Haritalar'daki gibi).
+  return out;
 }
 
 export async function suggestPlaces(options: {

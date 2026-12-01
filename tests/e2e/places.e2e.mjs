@@ -175,7 +175,7 @@ await step('Şehir arama: öneri, seçim (ülke kodu), geçersiz girdi ve kota',
   assert.deepEqual(ac.body.includedPrimaryTypes, ['(cities)']);
 });
 
-await step('Haritada yer arama: konum önceliği, yakındakiler önce, mesafe', async () => {
+await step('Haritada yer arama: konum önceliği, Google sırası, mesafe', async () => {
   const session = 'e2eMapSearch12345';
   assert.equal((await places({ action: 'place_suggest', input: 'k', session_token: session })).status, 400);
   const r = await places({ action: 'place_suggest', input: 'café', session_token: session, lat: 48.2, lng: 16.37 });

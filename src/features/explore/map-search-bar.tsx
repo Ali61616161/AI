@@ -28,8 +28,8 @@ type Props = {
 };
 
 /**
- * Haritanın üstünde şeffaf, yumuşak arama çubuğu. Boşken çevredeki yerleri önerir; yazınca Google gibi
- * önce yakındaki yerleri, sonra uzaktakileri listeler. Seçilen yerin kartı açılır.
+ * Haritanın üstünde şeffaf, yumuşak arama çubuğu. Boşken çevredeki popüler açık yerleri önerir; yazınca Google gibi
+ * yakınlık ve popülerliği birlikte tartarak listeler. Seçilen yerin kartı açılır.
  */
 export function MapSearchBar({ near, nearby, onFocusChange, trailing }: Props) {
   const { t, i18n } = useTranslation();
@@ -82,10 +82,8 @@ export function MapSearchBar({ near, nearby, onFocusChange, trailing }: Props) {
 
   const tint = isDark ? 'systemUltraThinMaterialDark' : 'systemUltraThinMaterialLight';
   const glassBg = isDark ? 'rgba(7,11,22,0.45)' : 'rgba(255,255,255,0.55)';
-  const nearbyList = [...nearby]
-    .map((p) => ({ p, d: near && p.lat !== null && p.lng !== null ? distanceM(near, { lat: p.lat, lng: p.lng }) : p.distanceM }))
-    .sort((a, b) => (a.d ?? Infinity) - (b.d ?? Infinity))
-    .slice(0, 6);
+  // Sunucunun sırası korunur (Google gibi popülerlik + yakınlık); mesafe yalnızca gösterilir.
+  const nearbyList = nearby.slice(0, 6).map((p) => ({ p, d: near && p.lat !== null && p.lng !== null ? distanceM(near, { lat: p.lat, lng: p.lng }) : p.distanceM }));
 
   return (
     <View style={styles.wrap}>

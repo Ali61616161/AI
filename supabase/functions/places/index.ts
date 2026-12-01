@@ -25,7 +25,7 @@ import { cleanNote } from '../_shared/itinerary.ts';
 import { destinationCoords, googleConfig, MAX_LOOKUP_DESTINATIONS } from '../_shared/enrich.ts';
 import { cleanQuery, pickCity, SESSION_TOKEN, suggestCities, suggestPlaces } from '../_shared/city-search.ts';
 import { corsHeaders, error, json } from '../_shared/http.ts';
-import { distanceMeters, fetchPhotoUri, fetchPlaceDetails, hotelRequest, isNearbyCategory, openNowRequest, PLACE_ID_PATTERN, PlacesError, searchText } from '../_shared/places.ts';
+import { distanceMeters, fetchPhotoUri, fetchPlaceDetails, hotelRequest, isNearbyCategory, openNowRequest, PLACE_ID_PATTERN, PlacesError, rankNearby, searchText } from '../_shared/places.ts';
 import { computeRoutes, type RouteMode, type RoutePoint, RoutesError, type VehicleKind } from '../_shared/routes.ts';
 import type { TripDestination } from '../_shared/trip-context.ts';
 import { navigationUrl, type TicketMode, type TicketOption, ticketOptions, transportTemplatesFromEnv } from '../_shared/transport.ts';
@@ -140,7 +140,10 @@ Deno.serve(async (req) => {
     const pageSize = body.limit === 20 ? 20 : 10;
     const places = await searchText({ apiKey, apiBase: google.placesBase, body: openNowRequest({ ...origin, category: body.category, language, radius, pageSize, keyword: cleanNote(body.keyword, 60) }), origin });
     // Google openNow filtresine rağmen kapalı veya kalıcı kapalı dönebilir; elenir.
-    const open = places.filter((p) => p.openNow !== false && p.status !== 'CLOSED_PERMANENTLY' && p.status !== 'CLOSED_TEMPORARILY');
+    const open = rankNearby(
+      places.filter((p) => p.openNow !== false && p.status !== 'CLOSED_PERMANENTLY' && p.status !== 'CLOSED_TEMPORARILY'),
+      radius ?? 1500,
+    );
     // Buluşma davetleri yalnızca burada Google'dan gelen gerçek işletmelere yapılabilir: ad ve konum
     // sunucuda saklanır, davet bu kaydı kullanır (istemci sahte ad/konum gönderemez).
     const verified = open

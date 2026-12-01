@@ -101,7 +101,8 @@ export function openNowRequest(input: { lat: number; lng: number; category: Near
     includedType: c.type,
     strictTypeFiltering: true,
     openNow: true,
-    rankPreference: 'DISTANCE',
+    // Google Haritalar gibi: alaka (popülerlik + yakınlık); sonuçlar rankNearby ile yeniden tartılır.
+    rankPreference: 'RELEVANCE',
     locationBias: circle(input.lat, input.lng, input.radius ?? 1500),
     pageSize: input.pageSize ?? 10,
     languageCode: input.language,
@@ -160,6 +161,30 @@ const PRICE_LEVELS: Record<string, number> = {
 };
 
 /** İki koordinat arası yaklaşık mesafe (metre, haversine). */
+/** Puanı az yorumlu yerlerin şişirmemesi için ortalamaya çekilen yorum sayısı ve ortalama. */
+const PRIOR_COUNT = 30;
+const PRIOR_RATING = 4.0;
+
+/**
+ * Yakındaki yerlerin sırası, Google Haritalar gibi: yorum sayısıyla düzeltilmiş puan × popülerlik × yakınlık.
+ * Çok yakın ama az bilinen yer, biraz uzaktaki çok sevilen yerin önüne kendiliğinden geçmez; arama
+ * yarıçapının 3 katından uzak sonuçlar atılır.
+ */
+export function rankNearby<T extends Pick<Place, 'rating' | 'ratingCount' | 'distanceM'>>(places: T[], radiusM: number): T[] {
+  const score = (p: T) => {
+    const count = Math.max(p.ratingCount ?? 0, 0);
+    const rating = (((p.rating ?? PRIOR_RATING) * count + PRIOR_RATING * PRIOR_COUNT) / (count + PRIOR_COUNT)) / 5;
+    const popularity = 0.6 + 0.4 * Math.min(1, Math.log10(1 + count) / 3.5);
+    const proximity = p.distanceM === null ? 0.5 : 1 / (1 + Math.pow(p.distanceM / radiusM, 1.5));
+    return rating * popularity * proximity;
+  };
+  return places
+    .filter((p) => p.distanceM === null || p.distanceM <= radiusM * 3)
+    .map((p, i) => ({ p, i, s: score(p) }))
+    .sort((a, b) => b.s - a.s || a.i - b.i)
+    .map((x) => x.p);
+}
+
 export function distanceMeters(a: { lat: number; lng: number }, b: { lat: number; lng: number }): number {
   const rad = (d: number) => (d * Math.PI) / 180;
   const dLat = rad(b.lat - a.lat);
