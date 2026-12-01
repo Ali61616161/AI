@@ -3,6 +3,7 @@
 // sonraki rotaya geri beslenmesi.
 // Kullanım: SUPABASE_URL=http://localhost:54321 ANON_KEY=... node tests/e2e/report.e2e.mjs
 import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
 
 const BASE = process.env.SUPABASE_URL ?? 'http://localhost:54321';
 const ANON = process.env.ANON_KEY;
@@ -84,6 +85,9 @@ await step('Rapor: istatistik, AI özeti (izinli etiketler), seyahat tamamlandı
 });
 
 await step('Sonraki seyahatin rotası geçmiş tercihleri kullanır', async () => {
+  // Geçen haftaki seyahatin rotası seyahatten önce oluşturulmuştu: kullanım kaydını geriye al
+  // (ücretsizde haftada 1 rota sınırı yeni seyahati engellemesin).
+  execFileSync('psql', ['-v', 'ON_ERROR_STOP=1', '-qX', '-d', process.env.DEV_DB ?? 'yola_dev', '-c', `update public.usage_events set created_at = now() - interval '8 days' where trip_id = '${tripId}'`]);
   const next = await createTrip('Next Rome', isoDate(10), isoDate(11));
   assert.equal((await call('/functions/v1/generate-itinerary', { trip_id: next })).status, 200);
   const prompts = await (await fetch(`${FAKE_GEMINI}/prompts`)).json();

@@ -86,11 +86,11 @@ await step('Webhook: yanlış sır reddedilir; Pro satın alma, iptal (süre son
   assert.equal(ignored.ignored, true);
 });
 
-await step('Senkronizasyon: RevenueCat\'teki aktif aylık abonelik Pro yapar; kotalar sınırsızlaşır', async () => {
+await step('Senkronizasyon: RevenueCat\'teki aktif aylık abonelik Pro yapar; kotalar adil kullanım sınırına yükselir', async () => {
   await setRc(user.id, { subscriptions: { yola_pro_monthly: { expires_date: new Date(Date.now() + 30 * 86_400_000).toISOString(), purchase_date: new Date().toISOString(), store: 'app_store' } } });
   assert.equal((await call('/functions/v1/subscription', { action: 'sync' })).data.plan, 'pro_monthly');
   const q = await call('/rest/v1/rpc/quota_status', { p_feature: 'text_translation' });
-  assert.equal(q.data[0].per_day, null);
+  assert.equal(q.data[0].per_day, 500, 'Pro: günde 500 çeviri (ücretsizde 20)');
 });
 
 await step('Trip Pass iadesi webhook ile seyahatten kaldırılır', async () => {
