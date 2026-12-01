@@ -16,7 +16,7 @@ L = {
  short="AI trip planner: day-by-day plans, live translation, offline mode and more.",
  bullets=["Upload tickets and hotel bookings — AI reads them and builds your trip", "Day-by-day plans for your budget and travel companions", "\"Change the plan\": rain, delays or tiredness? Replan the rest of the day in seconds", "Places verified on Google, open-now spots, weather and hotel ideas", "Live two-way conversation translation, text and menu photos", "Works offline: plan, tickets and emergency phrases on your phone", "Expenses and bill splitting, smart packing list, visa info, jet lag plan", "Trip report with ratings and a shareable card", "Optional social mode: meet travelers in public places, safely"],
  intro="Yola is your AI travel companion. It plans your trip around your real bookings, adapts in the moment and helps you understand and be understood anywhere.",
- plans="Free to start. Yola Pro (monthly or yearly) or a one-time Trip Pass unlocks unlimited planning, replanning and translation."),
+ plans="Yola is free. Some features (AI planning, translation, place search) have daily or weekly limits to keep the service fast."),
 "tr": dict(asc="tr", play="tr-TR",
  subtitle="AI seyahat planı ve çeviri",
  keywords="seyahat,gezi planı,rota,yapay zeka,çeviri,vize,pasaport,schengen,tatil,şehir rehberi",
@@ -24,7 +24,7 @@ L = {
  short="AI seyahat asistanı: gün gün plan, canlı çeviri, çevrimdışı mod ve daha fazlası.",
  bullets=["Bilet ve otel rezervasyonlarını yükle — AI okur ve seyahatini kurar", "Bütçene ve yol arkadaşlarına göre gün gün plan", "\"Planı Değiştir\": yağmur, rötar, yorgunluk mu? Günün kalanını saniyeler içinde yeniden planla", "Google'da doğrulanmış mekanlar, şu an açık yerler, hava durumu ve otel önerileri", "Canlı iki yönlü konuşma çevirisi, metin ve menü fotoğrafı çevirisi", "Çevrimdışı çalışır: plan, biletler ve acil durum cümleleri telefonunda", "Harcama ve hesap bölüşme, akıllı bavul listesi, vize bilgisi, jet lag planı", "Puanlı seyahat raporu ve paylaşılabilir kart", "İsteğe bağlı sosyal mod: gezginlerle güvenle, halka açık yerlerde buluş"],
  intro="Yola, yapay zeka destekli seyahat arkadaşın. Seyahatini gerçek rezervasyonlarının etrafında planlar, anında uyum sağlar ve her yerde anlaşmana yardım eder.",
- plans="Ücretsiz başla. Yola Pro (aylık veya yıllık) ya da tek seferlik Trip Pass ile sınırsız planlama, yeniden planlama ve çeviri."),
+ plans="Yola ücretsiz. Hizmetin hızlı kalması için bazı özelliklerin (yapay zekâ planı, çeviri, yer arama) günlük veya haftalık sınırı var."),
 "es": dict(asc="es-ES", play="es-ES",
  subtitle="Planificador de viajes con IA",
  keywords="viaje,planificador,itinerario,ia,traductor,visado,pasaporte,schengen,vacaciones,guía",
@@ -32,7 +32,7 @@ L = {
  short="Planificador de viajes con IA: plan diario, traducción en vivo y modo offline.",
  bullets=["Sube billetes y reservas de hotel: la IA los lee y crea tu viaje", "Planes día a día según tu presupuesto y acompañantes", "\"Cambiar el plan\": ¿lluvia, retrasos o cansancio? Replanifica el resto del día en segundos", "Lugares verificados en Google, abiertos ahora, tiempo e ideas de hotel", "Traducción de conversaciones en vivo, texto y fotos de menús", "Funciona sin conexión: plan, billetes y frases de emergencia en tu móvil", "Gastos y cuentas compartidas, lista de equipaje, visados y plan contra el jet lag", "Informe del viaje con valoraciones y tarjeta para compartir", "Modo social opcional: conoce viajeros en lugares públicos, con seguridad"],
  intro="Yola es tu compañero de viaje con IA. Planifica en torno a tus reservas reales, se adapta al momento y te ayuda a entender y hacerte entender en cualquier lugar.",
- plans="Empieza gratis. Yola Pro (mensual o anual) o un Trip Pass de pago único desbloquean planificación, replanificación y traducción ilimitadas."),
+ plans="Yola es gratis. Algunas funciones (planificación con IA, traducción, búsqueda de lugares) tienen límites diarios o semanales para que el servicio sea rápido."),
 "fr": dict(asc="fr-FR", play="fr-FR",
  subtitle="Planificateur de voyage IA",
  keywords="voyage,itinéraire,planificateur,ia,traducteur,visa,passeport,schengen,escapade,vacances,guide",
@@ -40,7 +40,7 @@ L = {
  short="Voyage avec l’IA : plan jour par jour, traduction en direct, mode hors ligne.",
  bullets=["Importez billets et réservations d’hôtel : l’IA les lit et crée votre voyage", "Plans jour par jour selon votre budget et vos compagnons", "« Changer le plan » : pluie, retard ou fatigue ? Replanifiez la fin de journée en quelques secondes", "Lieux vérifiés sur Google, ouverts maintenant, météo et idées d’hôtels", "Traduction de conversation en direct, texte et photos de menus", "Fonctionne hors ligne : plan, billets et phrases d’urgence sur votre téléphone", "Dépenses et partage des frais, liste de valise, visas, plan décalage horaire", "Bilan du voyage avec notes et carte à partager", "Mode social facultatif : rencontrez des voyageurs dans des lieux publics, en sécurité"],
  intro="Yola est votre compagnon de voyage IA. Il planifie autour de vos vraies réservations, s’adapte sur le moment et vous aide à comprendre et à vous faire comprendre partout.",
- plans="Gratuit pour commencer. Yola Pro (mensuel ou annuel) ou un Trip Pass unique débloque planification, replanification et traduction illimitées."),
+ plans="Yola est gratuit. Certaines fonctions (planification IA, traduction, recherche de lieux) ont des limites quotidiennes ou hebdomadaires pour garder le service rapide."),
 "de": dict(asc="de-DE", play="de-DE",
  subtitle="KI-Reiseplaner & Übersetzer",
  keywords="reise,reiseplaner,route,ki,übersetzer,visum,reisepass,schengen,kurztrip,urlaub,stadtführer",
@@ -48,7 +48,7 @@ L = {
  short="KI-Reiseplaner: Tagespläne, Live-Übersetzung, Offline-Modus und mehr.",
  bullets=["Tickets und Hotelbuchungen hochladen – die KI liest sie und baut deine Reise", "Tagespläne passend zu Budget und Mitreisenden", "„Plan ändern“: Regen, Verspätung oder müde? Den Rest des Tages in Sekunden neu planen", "Bei Google geprüfte Orte, jetzt geöffnet, Wetter und Hotelideen", "Live-Gesprächsübersetzung, Text und Fotos von Speisekarten", "Funktioniert offline: Plan, Tickets und Notfallsätze auf dem Handy", "Ausgaben und Kostenteilung, smarte Packliste, Visuminfo, Jetlag-Plan", "Reisebericht mit Bewertungen und teilbarer Karte", "Optionaler Social-Modus: Reisende sicher an öffentlichen Orten treffen"],
  intro="Yola ist dein KI-Reisebegleiter. Es plant rund um deine echten Buchungen, passt sich spontan an und hilft dir, überall zu verstehen und verstanden zu werden.",
- plans="Kostenlos starten. Yola Pro (monatlich oder jährlich) oder ein einmaliger Trip Pass schaltet unbegrenztes Planen, Umplanen und Übersetzen frei."),
+ plans="Yola ist kostenlos. Einige Funktionen (KI-Planung, Übersetzung, Ortssuche) haben Tages- oder Wochenlimits, damit der Dienst schnell bleibt."),
 "it": dict(asc="it", play="it-IT",
  subtitle="Pianificatore di viaggi con IA",
  keywords="viaggio,itinerario,pianificatore,ia,traduttore,visto,passaporto,schengen,gita,vacanze,guida",
@@ -56,7 +56,7 @@ L = {
  short="Pianificatore di viaggi con IA: piano giornaliero, traduzione live e offline.",
  bullets=["Carica biglietti e prenotazioni: l’IA li legge e crea il tuo viaggio", "Piani giorno per giorno in base a budget e compagni di viaggio", "\"Cambia piano\": pioggia, ritardi o stanchezza? Ripianifica il resto della giornata in pochi secondi", "Luoghi verificati su Google, aperti ora, meteo e idee per l’hotel", "Traduzione live delle conversazioni, testo e foto dei menu", "Funziona offline: piano, biglietti e frasi di emergenza sul telefono", "Spese e conti divisi, valigia intelligente, info visti, piano jet lag", "Resoconto del viaggio con valutazioni e scheda da condividere", "Modalità social facoltativa: incontra viaggiatori in luoghi pubblici, in sicurezza"],
  intro="Yola è il tuo compagno di viaggio con IA. Pianifica attorno alle tue prenotazioni reali, si adatta al momento e ti aiuta a capire e farti capire ovunque.",
- plans="Inizia gratis. Yola Pro (mensile o annuale) o un Trip Pass una tantum sbloccano pianificazione, ripianificazione e traduzione illimitate."),
+ plans="Yola è gratuita. Alcune funzioni (pianificazione con IA, traduzione, ricerca di luoghi) hanno limiti giornalieri o settimanali per mantenere il servizio veloce."),
 "ru": dict(asc="ru", play="ru-RU",
  subtitle="ИИ-планировщик поездок",
  keywords="путешествия,маршрут,планировщик,ии,переводчик,виза,паспорт,шенген,поездка,отпуск,гид",
@@ -64,7 +64,7 @@ L = {
  short="ИИ-планировщик поездок: план по дням, живой перевод и офлайн-режим.",
  bullets=["Загрузите билеты и брони отелей — ИИ прочитает их и соберёт поездку", "План по дням с учётом бюджета и попутчиков", "«Изменить план»: дождь, задержка или усталость? Новый план на остаток дня за секунды", "Проверенные в Google места, открытые сейчас заведения, погода и отели", "Живой перевод разговора в обе стороны, текста и фото меню", "Работает офлайн: план, билеты и экстренные фразы в телефоне", "Расходы и деление счёта, умный список вещей, визы, план против джетлага", "Итоги поездки с оценками и карточкой для публикации", "Необязательный социальный режим: безопасные встречи с путешественниками в людных местах"],
  intro="Yola — ваш ИИ-спутник в путешествиях. Он планирует поездку вокруг реальных броней, подстраивается на ходу и помогает понимать и быть понятым где угодно.",
- plans="Начните бесплатно. Yola Pro (месяц или год) или разовый Trip Pass открывают безлимитное планирование, перепланирование и перевод."),
+ plans="Yola бесплатна. У некоторых функций (ИИ-планирование, перевод, поиск мест) есть дневные или недельные лимиты, чтобы сервис работал быстро."),
 "ar": dict(asc="ar-SA", play="ar",
  subtitle="مخطط رحلات ومترجم بالذكاء",
  keywords="سفر,رحلة,مخطط رحلات,ذكاء اصطناعي,مترجم,تأشيرة,جواز سفر,شنغن,رحلات قريبة,عطلة",
@@ -72,7 +72,7 @@ L = {
  short="مخطط رحلات بالذكاء الاصطناعي: خطة يومية وترجمة فورية ووضع دون اتصال.",
  bullets=["ارفع التذاكر وحجوزات الفنادق، ويقرؤها الذكاء الاصطناعي ويبني رحلتك", "خطط يومية حسب ميزانيتك ورفاق سفرك", "«غيّر الخطة»: مطر أو تأخير أو تعب؟ أعد تخطيط بقية اليوم في ثوانٍ", "أماكن موثّقة على Google ومفتوحة الآن، والطقس واقتراحات الفنادق", "ترجمة محادثات فورية في الاتجاهين، وترجمة النصوص وصور قوائم الطعام", "يعمل دون اتصال: الخطة والتذاكر وعبارات الطوارئ على هاتفك", "المصاريف وتقسيم الحساب، وقائمة حقيبة ذكية، ومعلومات التأشيرة، وخطة فرق التوقيت", "تقرير رحلة بالتقييمات وبطاقة للمشاركة", "وضع اجتماعي اختياري: التقِ بالمسافرين بأمان في الأماكن العامة"],
  intro="Yola رفيقك في السفر بالذكاء الاصطناعي. يخطط رحلتك حول حجوزاتك الحقيقية، ويتكيّف في اللحظة، ويساعدك على الفهم والتفاهم في أي مكان.",
- plans="ابدأ مجانًا. يفتح Yola Pro (شهري أو سنوي) أو Trip Pass لمرة واحدة التخطيط وإعادة التخطيط والترجمة بلا حدود."),
+ plans="Yola مجاني. بعض الميزات (التخطيط بالذكاء الاصطناعي، الترجمة، البحث عن الأماكن) لها حدود يومية أو أسبوعية للحفاظ على سرعة الخدمة."),
 "zh": dict(asc="zh-Hans", play="zh-CN",
  subtitle="AI 旅行规划与翻译",
  keywords="旅行,行程规划,攻略,人工智能,翻译,签证,护照,申根,周边游,度假,城市指南,离线",
@@ -80,7 +80,7 @@ L = {
  short="AI 旅行规划：每日行程、实时翻译、离线模式等。",
  bullets=["上传机票和酒店预订，AI 自动识别并生成行程", "根据预算和同行人规划每日行程", "「调整计划」：下雨、延误或疲惫？几秒钟重新规划当天剩余行程", "经 Google 验证的地点、正在营业的店铺、天气和酒店推荐", "实时双向对话翻译、文本和菜单照片翻译", "离线可用：行程、票据和紧急用语都在手机上", "记账与分摊、智能行李清单、签证信息、倒时差计划", "带评分的旅行报告和可分享卡片", "可选社交模式：在公共场所安全结识旅伴"],
  intro="Yola 是你的 AI 旅行伙伴。它围绕你的真实预订规划行程，随时调整，并帮助你在任何地方沟通无碍。",
- plans="免费开始。Yola Pro（月付或年付）或一次性 Trip Pass 解锁无限规划、调整和翻译。"),
+ plans="Yola 免费。为保持服务流畅，部分功能（AI 规划、翻译、地点搜索）有每日或每周次数限制。"),
 "pt": dict(asc="pt-BR", play="pt-BR",
  subtitle="Planejador de viagens com IA",
  keywords="viagem,roteiro,planejador,ia,tradutor,visto,passaporte,schengen,férias,guia,offline",
@@ -88,7 +88,7 @@ L = {
  short="Planejador de viagens com IA: roteiro diário, tradução ao vivo e modo offline.",
  bullets=["Envie passagens e reservas de hotel — a IA lê tudo e monta sua viagem", "Roteiros dia a dia para o seu orçamento e seus acompanhantes", "\"Mudar o plano\": chuva, atrasos ou cansaço? Replaneje o resto do dia em segundos", "Lugares verificados no Google, abertos agora, clima e ideias de hotel", "Tradução de conversas ao vivo, de texto e de fotos de cardápios", "Funciona offline: roteiro, passagens e frases de emergência no celular", "Despesas e divisão de contas, mala inteligente, vistos e plano contra o jet lag", "Relatório da viagem com avaliações e cartão para compartilhar", "Modo social opcional: conheça viajantes em lugares públicos, com segurança"],
  intro="O Yola é seu companheiro de viagem com IA. Ele planeja em torno das suas reservas reais, se adapta na hora e ajuda você a entender e ser entendido em qualquer lugar.",
- plans="Comece de graça. O Yola Pro (mensal ou anual) ou um Trip Pass avulso libera planejamento, replanejamento e tradução ilimitados."),
+ plans="O Yola é gratuito. Alguns recursos (planejamento com IA, tradução, busca de lugares) têm limites diários ou semanais para manter o serviço rápido."),
 "ja": dict(asc="ja", play="ja-JP",
  subtitle="AI旅行プランナー＆翻訳",
  keywords="旅行,旅程,プランナー,AI,翻訳,ビザ,パスポート,シェンゲン,小旅行,休暇,ガイド,オフライン",
@@ -96,7 +96,7 @@ L = {
  short="AI旅行プランナー：日ごとのプラン、リアルタイム翻訳、オフライン対応。",
  bullets=["チケットやホテルの予約をアップロード — AIが読み取って旅を作成", "予算や同行者に合わせた日ごとのプラン", "「プランを変更」：雨、遅延、疲れ？ 一日の残りを数秒で再計画", "Googleで確認済みのスポット、営業中の場所、天気、ホテルの提案", "会話のリアルタイム翻訳、テキストやメニュー写真の翻訳", "オフラインでも使える：プラン、チケット、緊急フレーズ", "支出の記録と割り勘、スマートな持ち物リスト、ビザ情報、時差ぼけ対策", "評価付きの旅行レポートとシェアできるカード", "任意のソーシャルモード：公共の場所で安全に旅行者と出会う"],
  intro="YolaはAIの旅の相棒です。実際の予約に合わせて旅を計画し、その場で柔軟に対応し、世界中で言葉の壁を越えるお手伝いをします。",
- plans="無料で始められます。Yola Pro（月額または年額）または1回限りのトリップパスで、プランニング、再計画、翻訳が無制限に。"),
+ plans="Yola は無料です。サービスを快適に保つため、一部の機能（AI プラン作成、翻訳、スポット検索）には1日または1週間の上限があります。"),
 "ko": dict(asc="ko", play="ko-KR",
  subtitle="AI 여행 플래너 & 번역",
  keywords="여행,일정,플래너,AI,번역,비자,여권,솅겐,당일치기,휴가,가이드,오프라인",
@@ -104,7 +104,7 @@ L = {
  short="AI 여행 플래너: 일별 계획, 실시간 번역, 오프라인 모드까지.",
  bullets=["티켓과 호텔 예약을 올리면 AI가 읽고 여행을 만들어 줘요", "예산과 동행에 맞춘 일별 계획", "\"계획 바꾸기\": 비, 지연, 피로? 남은 하루를 몇 초 만에 다시 짜요", "구글에서 확인된 장소, 지금 영업 중인 곳, 날씨와 호텔 추천", "실시간 대화 번역, 텍스트와 메뉴판 사진 번역", "오프라인에서도 작동: 계획, 티켓, 긴급 표현", "지출 기록과 정산, 스마트 짐 목록, 비자 정보, 시차 적응 계획", "평가가 담긴 여행 리포트와 공유 카드", "선택형 소셜 모드: 공공장소에서 안전하게 여행자 만나기"],
  intro="Yola는 AI 여행 동반자예요. 실제 예약에 맞춰 여행을 계획하고, 그때그때 유연하게 바꾸고, 어디서든 소통할 수 있게 도와줘요.",
- plans="무료로 시작하세요. Yola Pro(월간 또는 연간)나 1회 구매 트립 패스로 무제한 계획, 재계획, 번역을 이용할 수 있어요."),
+ plans="Yola는 무료예요. 서비스를 빠르게 유지하기 위해 일부 기능(AI 계획, 번역, 장소 검색)에는 일일 또는 주간 한도가 있어요."),
 "nl": dict(asc="nl-NL", play="nl-NL",
  subtitle="AI-reisplanner & vertaler",
  keywords="reis,reisplanner,route,ai,vertaler,visum,paspoort,schengen,uitstapje,vakantie,stadsgids,offline",
@@ -112,7 +112,7 @@ L = {
  short="AI-reisplanner: dagplannen, live vertalen, offlinemodus en meer.",
  bullets=["Upload tickets en hotelboekingen — AI leest ze en bouwt je reis", "Dagplannen voor je budget en reisgezelschap", "\"Plan wijzigen\": regen, vertraging of moe? Plan de rest van de dag in seconden opnieuw", "Op Google geverifieerde plekken, nu geopend, weer en hotelideeën", "Live gespreksvertaling, tekst en foto's van menukaarten", "Werkt offline: plan, tickets en noodzinnen op je telefoon", "Uitgaven en kosten delen, slimme paklijst, visuminfo, jetlagplan", "Reisverslag met beoordelingen en een deelbare kaart", "Optionele sociale modus: ontmoet reizigers veilig op openbare plekken"],
  intro="Yola is je AI-reisgenoot. Het plant rond je echte boekingen, past zich ter plekke aan en helpt je overal te begrijpen en begrepen te worden.",
- plans="Gratis beginnen. Yola Pro (maandelijks of jaarlijks) of een eenmalige Reispas ontgrendelt onbeperkt plannen, herplannen en vertalen."),
+ plans="Yola is gratis. Sommige functies (AI-planning, vertaling, plekken zoeken) hebben dag- of weeklimieten zodat de dienst snel blijft."),
 "pl": dict(asc="pl", play="pl-PL",
  subtitle="Planer podróży z AI i tłumacz",
  keywords="podróż,planer,trasa,ai,tłumacz,wiza,paszport,schengen,wypad,wakacje,przewodnik,offline",
@@ -120,7 +120,7 @@ L = {
  short="Planer podróży z AI: plan dzień po dniu, tłumaczenie na żywo, tryb offline.",
  bullets=["Wgraj bilety i rezerwacje hoteli — AI je odczyta i zbuduje podróż", "Plany dzień po dniu dla twojego budżetu i towarzyszy", "„Zmień plan”: deszcz, opóźnienie lub zmęczenie? Przeplanuj resztę dnia w kilka sekund", "Miejsca zweryfikowane w Google, otwarte teraz, pogoda i pomysły na hotel", "Tłumaczenie rozmów na żywo, tekstu i zdjęć menu", "Działa offline: plan, bilety i zwroty alarmowe w telefonie", "Wydatki i dzielenie rachunków, inteligentna lista pakowania, informacje o wizach, plan na jet lag", "Raport z podróży z ocenami i kartą do udostępnienia", "Opcjonalny tryb społecznościowy: poznawaj podróżników w miejscach publicznych, bezpiecznie"],
  intro="Yola to twój towarzysz podróży z AI. Planuje wokół twoich prawdziwych rezerwacji, dostosowuje się na bieżąco i pomaga rozumieć i być rozumianym wszędzie.",
- plans="Zacznij za darmo. Yola Pro (miesięcznie lub rocznie) albo jednorazowa Przepustka na podróż odblokowuje nielimitowane planowanie, przeplanowywanie i tłumaczenie."),
+ plans="Yola jest darmowa. Niektóre funkcje (planowanie z AI, tłumaczenie, wyszukiwanie miejsc) mają limity dzienne lub tygodniowe, aby usługa działała szybko."),
 "hi": dict(asc="hi", play="hi-IN",
  subtitle="AI यात्रा योजनाकार और अनुवादक",
  keywords="यात्रा,योजना,रूट,एआई,अनुवाद,वीज़ा,पासपोर्ट,शेंगेन,छोटी यात्रा,छुट्टी,गाइड,ऑफ़लाइन",
@@ -128,7 +128,7 @@ L = {
  short="AI यात्रा योजनाकार: दिन-दर-दिन योजना, लाइव अनुवाद, ऑफ़लाइन मोड और बहुत कुछ।",
  bullets=["टिकट और होटल बुकिंग अपलोड करें — AI उन्हें पढ़कर आपकी यात्रा बनाता है", "आपके बजट और सहयात्रियों के अनुसार दिन-दर-दिन योजना", "\"योजना बदलें\": बारिश, देरी या थकान? दिन का बाकी हिस्सा सेकंड में दोबारा बनाएँ", "Google पर सत्यापित जगहें, अभी खुली जगहें, मौसम और होटल के सुझाव", "लाइव बातचीत का अनुवाद, टेक्स्ट और मेन्यू की फ़ोटो", "ऑफ़लाइन चलता है: योजना, टिकट और आपातकालीन वाक्यांश फ़ोन पर", "खर्च और बिल बाँटना, स्मार्ट पैकिंग सूची, वीज़ा जानकारी, जेट लैग योजना", "रेटिंग के साथ यात्रा रिपोर्ट और साझा करने योग्य कार्ड", "वैकल्पिक सोशल मोड: सार्वजनिक जगहों पर यात्रियों से सुरक्षित मिलें"],
  intro="Yola आपका AI यात्रा साथी है। यह आपकी असली बुकिंग के आसपास यात्रा की योजना बनाता है, मौके पर ढल जाता है और हर जगह समझने व समझे जाने में मदद करता है।",
- plans="मुफ़्त शुरू करें। Yola Pro (मासिक या वार्षिक) या एकमुश्त ट्रिप पास से असीमित योजना, दोबारा योजना और अनुवाद खुल जाते हैं।"),
+ plans="Yola मुफ़्त है। सेवा को तेज़ रखने के लिए कुछ सुविधाओं (AI योजना, अनुवाद, जगह खोज) की दैनिक या साप्ताहिक सीमा है।"),
 "id": dict(asc="id", play="id",
  subtitle="Perencana perjalanan AI",
  keywords="perjalanan,rencana,rute,ai,penerjemah,visa,paspor,schengen,wisata singkat,liburan,panduan,offline",
@@ -136,7 +136,7 @@ L = {
  short="Perencana perjalanan AI: rencana harian, terjemahan langsung, mode offline.",
  bullets=["Unggah tiket dan pemesanan hotel — AI membacanya dan menyusun perjalananmu", "Rencana harian sesuai anggaran dan teman perjalananmu", "\"Ubah rencana\": hujan, penundaan, atau lelah? Susun ulang sisa hari dalam hitungan detik", "Tempat terverifikasi di Google, buka sekarang, cuaca, dan ide hotel", "Terjemahan percakapan langsung, teks, dan foto menu", "Berfungsi offline: rencana, tiket, dan frasa darurat di ponsel", "Pengeluaran dan patungan, daftar bawaan pintar, info visa, rencana jet lag", "Laporan perjalanan dengan penilaian dan kartu yang bisa dibagikan", "Mode sosial opsional: temui pelancong di tempat umum dengan aman"],
  intro="Yola adalah teman perjalanan AI-mu. Ia merencanakan perjalanan di sekitar pemesanan nyatamu, menyesuaikan diri saat itu juga, dan membantumu memahami serta dipahami di mana saja.",
- plans="Mulai gratis. Yola Pro (bulanan atau tahunan) atau Trip Pass sekali bayar membuka perencanaan, perencanaan ulang, dan terjemahan tanpa batas."),
+ plans="Yola gratis. Beberapa fitur (perencanaan AI, terjemahan, pencarian tempat) punya batas harian atau mingguan agar layanan tetap cepat."),
 }
 # Seyahat dışı (Şehrim) ve pasaport/geçmiş bölümleri; uygulamadaki özellik adlarıyla aynı.
 EXTRA = {
@@ -239,6 +239,8 @@ EXTRA = {
 }
 
 NAME = "Yola: AI Travel Planner"
+# src/config/features.ts içindeki monetization ile aynı tutulmalı.
+MONETIZATION = False
 root = os.path.dirname(os.path.abspath(__file__))
 problems = []
 for lang, d in L.items():
@@ -248,7 +250,8 @@ for lang, d in L.items():
         d["intro"], bullets(d["bullets"]),
         x["city_head"] + "\n" + bullets(x["city"]),
         x["docs_head"] + "\n" + bullets(x["docs"]),
-        d["plans"] + " " + x["ads"],
+        # Ücretli plan ve reklamlar uygulamada kapalıyken (Features.monetization) reklam cümlesi eklenmez.
+        d["plans"] + (" " + x["ads"] if MONETIZATION else ""),
     ])
     files = {
         f"app-store/{d['asc']}/name.txt": NAME,

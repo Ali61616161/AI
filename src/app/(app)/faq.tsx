@@ -9,10 +9,12 @@ import { ModalHeader } from '@/components/ui/modal-header';
 import { Screen } from '@/components/ui/screen';
 import { Text } from '@/components/ui/text';
 import brand from '@/config/brand.json';
+import { Features } from '@/config/features';
 import { Radius, Spacing } from '@/theme/tokens';
 import { useTheme } from '@/theme/use-theme';
 
-const ITEMS = [1, 2, 3, 4, 5, 6, 7, 8] as const;
+// 6. soru abonelik iptali: ücretli plan arayüzü kapalıyken gösterilmez.
+const ITEMS = ([1, 2, 3, 4, 5, 6, 7, 8] as const).filter((n) => Features.monetization || n !== 6);
 
 /** Yardım ve destek: sık sorulan sorular (dokununca açılır) ve destek e-postası. */
 export default function FaqScreen() {
