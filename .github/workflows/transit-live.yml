@@ -1,0 +1,85 @@
+# Canlı toplu taşıma kontrolü (Avusturya): geçici bir test hesabıyla gerçek "places → route" fonksiyonunu
+# çağırır ve her rota için hatları, araç türlerini ve işletmeleri özetler (Salzburg troleybüsü, Festungsbahn,
+# ÖBB, Postbus, Hallstatt feribotu, Viyana metrosu...). Anahtar veya kişisel veri yazdırmaz; hesap sonunda silinir.
+# Elle çalışır (Actions → Canlı toplu taşıma → Run). Gerekli sırlar: SUPABASE_ACCESS_TOKEN, SUPABASE_PROJECT_REF.
+name: Canlı toplu taşıma
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  transit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Rotalar
+        env:
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+          SUPABASE_PROJECT_REF: ${{ secrets.SUPABASE_PROJECT_REF }}
+        run: |
+          set -u
+          ref=$(printf '%s' "$SUPABASE_PROJECT_REF" | tr -d '[:space:]')
+          token=$(printf '%s' "$SUPABASE_ACCESS_TOKEN" | tr -d '[:space:]')
+          echo "::add-mask::$token"
+          keys=$(curl -sSf -H "Authorization: Bearer $token" "https://api.supabase.com/v1/projects/$ref/api-keys?reveal=true")
+          service=$(echo "$keys" | jq -r '(map(select(.name == "service_role")) + map(select(.type == "secret")))[0].api_key')
+          anon=$(echo "$keys" | jq -r '(map(select(.name == "anon")) + map(select(.type == "publishable")))[0].api_key')
+          echo "::add-mask::$service"
+          base="https://$ref.supabase.co"
+          sum() { echo "$1" | tee -a "$GITHUB_STEP_SUMMARY"; }
+
+          email="transit-$(date +%s)-$RANDOM@yola-test.invalid"
+          pass=$(openssl rand -base64 24)
+          echo "::add-mask::$pass"
+          uid=$(curl -sSf -X POST "$base/auth/v1/admin/users" -H "apikey: $service" -H "Authorization: Bearer $service" -H 'Content-Type: application/json' \
+            -d "$(jq -n --arg e "$email" --arg p "$pass" '{email: $e, password: $p, email_confirm: true, user_metadata: {language: "tr"}}')" | jq -r '.id')
+          trap 'curl -s -X DELETE "$base/auth/v1/admin/users/$uid" -H "apikey: $service" -H "Authorization: Bearer $service" >/dev/null' EXIT
+          # Günlük rota sınırına takılmasın diye geçici hesaba Pro (hesapla birlikte silinir).
+          curl -sSf -X POST "$base/rest/v1/subscriptions" -H "apikey: $service" -H "Authorization: Bearer $service" -H 'Content-Type: application/json' \
+            -d "$(jq -n --arg u "$uid" '{user_id: $u, plan: "pro_yearly", status: "active", store: "promotional", product_id: "yola_complimentary", original_transaction_id: ("transit-check:" + $u), expires_at: (now + 86400 | todate)}')" >/dev/null
+          jwt=$(curl -sSf -X POST "$base/auth/v1/token?grant_type=password" -H "apikey: $anon" -H 'Content-Type: application/json' \
+            -d "$(jq -n --arg e "$email" --arg p "$pass" '{email: $e, password: $p}')" | jq -r '.access_token')
+          echo "::add-mask::$jwt"
+
+          # Yarın 09:30 Avusturya saatiyle kalkış (hafta içi/sonu tarifesi gerçek).
+          depart=$(TZ=Europe/Vienna date -d 'tomorrow 09:30' --iso-8601=seconds)
+          sum "### Avusturya toplu taşıma (kalkış: $depart)"
+          ok=0; fail=0
+          route() {
+            name=$1; from=$2; to=$3
+            body=$(jq -n --argjson o "$from" --argjson d "$to" --arg t "$depart" '{action: "route", origin: $o, destination: $d, mode: "transit", depart_at: $t, country_code: "AT"}')
+            code=$(curl -sS -o /tmp/r.json -w '%{http_code}' -X POST "$base/functions/v1/places" -H "apikey: $anon" -H "Authorization: Bearer $jwt" -H 'Content-Type: application/json' -d "$body")
+            n=$(jq '.routes | length' /tmp/r.json 2>/dev/null || echo 0)
+            if [ "$code" = 200 ] && [ "$n" -gt 0 ]; then
+              ok=$((ok + 1))
+              sum "- ✅ **$name** — $n seçenek"
+              jq -r '.routes[:3][] | "  - \(.durationMin) dk: " + ([.steps[] | select(.mode == "transit") | .transit | "\(.vehicle) \(.lineShort // .line // "?") (\(.agency // "?")) \(.from // "?")→\(.to // "?")"] | join("  ▸  ")) + (if .fareText then " · \(.fareText)" else "" end)' /tmp/r.json | tee -a "$GITHUB_STEP_SUMMARY"
+            else
+              fail=$((fail + 1))
+              sum "- ❌ **$name** — HTTP $code, $n seçenek $(jq -r '.error.code // ""' /tmp/r.json 2>/dev/null)"
+            fi
+          }
+          p() { jq -n --argjson a "$1" --argjson b "$2" '{lat: $a, lng: $b}'; }
+          route "Salzburg Hbf → Mirabellplatz (troleybüs)"          "$(p 47.8131 13.0457)" "$(p 47.8055 13.0418)"
+          route "Residenzplatz → Festung Hohensalzburg (füniküler)"  "$(p 47.7985 13.0469)" "$(p 47.7949 13.0476)"
+          route "Salzburg Hbf → Schloss Hellbrunn"                 "$(p 47.8131 13.0457)" "$(p 47.7633 13.0613)"
+          route "Salzburg Hbf → Havalimanı"                        "$(p 47.8131 13.0457)" "$(p 47.7933 13.0043)"
+          route "Salzburg Hbf → Untersbergbahn"                    "$(p 47.8131 13.0457)" "$(p 47.7228 13.0466)"
+          route "Salzburg Hbf → St. Gilgen (Wolfgangsee)"          "$(p 47.8131 13.0457)" "$(p 47.7667 13.3650)"
+          route "Salzburg Hbf → Hallstatt (tren + feribot)"        "$(p 47.8131 13.0457)" "$(p 47.5622 13.6493)"
+          route "Salzburg Hbf → Wien Hbf"                          "$(p 47.8131 13.0457)" "$(p 48.1852 16.3768)"
+          route "Salzburg Hbf → München Hbf (sınır ötesi)"         "$(p 47.8131 13.0457)" "$(p 48.1402 11.5600)"
+          route "Wien Stephansplatz → Schönbrunn (U-Bahn)"         "$(p 48.2085 16.3731)" "$(p 48.1858 16.3128)"
+          route "Innsbruck Hbf → Hungerburg (Hungerburgbahn)"      "$(p 47.2633 11.4008)" "$(p 47.2850 11.3990)"
+          route "Graz Hbf → Hauptplatz (tramvay)"                  "$(p 47.0722 15.4167)" "$(p 47.0707 15.4382)"
+
+          sum "### Haritada yer arama (Salzburg çevresi)"
+          code=$(curl -sS -o /tmp/s.json -w '%{http_code}' -X POST "$base/functions/v1/places" -H "apikey: $anon" -H "Authorization: Bearer $jwt" -H 'Content-Type: application/json' \
+            -d '{"action":"place_suggest","input":"Mozart","session_token":"transitcheck01","lat":47.8,"lng":13.045}')
+          if [ "$code" = 200 ]; then sum "- ✅ $(jq -r '[.places[:4][] | "\(.name) (\(.distance_m // "?") m)"] | join(", ")' /tmp/s.json)"; else sum "- ❌ HTTP $code $(jq -r '.error.code // ""' /tmp/s.json 2>/dev/null)"; fi
+
+          sum ""
+          sum "**Sonuç:** $ok rota bulundu, $fail başarısız."
+          [ "$fail" -eq 0 ]
