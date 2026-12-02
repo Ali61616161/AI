@@ -95,3 +95,11 @@ Deno.test('uçuş araması: eksik havalimanı ya da saat, boş ve beklenmedik ya
   const bad = [{ ...lookupSample[0], departure: { ...lookupSample[0].departure, airport: { iata: 'IST', timeZone: 'nope' } } }];
   assertEquals(parseFlightInfo(bad, 'TK1861')?.origin.timezone, null);
 });
+
+Deno.test('alertMessage: uygulamanın 16 dilinin hepsinde metin var (İngilizceye düşmez)', () => {
+  for (const lang of ['tr', 'en', 'es', 'fr', 'de', 'it', 'ru', 'ar', 'zh', 'pt', 'ja', 'ko', 'nl', 'pl', 'hi', 'id']) {
+    const m = alertMessage(lang, 'delay', { number: 'TK1', time: '10:00', min: 30 });
+    if (lang !== 'en' && m.title === alertMessage('en', 'delay', { number: 'TK1', time: '10:00', min: 30 }).title) throw new Error(`${lang} çevirisi yok`);
+    if (!m.body.includes('TK1') || !m.body.includes('30')) throw new Error(`${lang} yer tutucu eksik`);
+  }
+});

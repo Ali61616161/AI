@@ -83,6 +83,13 @@ const TITLES: Record<string, (route: string) => string> = {
   ru: (r) => `Цена на билет снизилась: ${r}`,
   zh: (r) => `机票降价：${r}`,
   ar: (r) => `انخفض سعر التذكرة: ${r}`,
+  pt: (r) => `O preço do voo caiu: ${r}`,
+  ja: (r) => `航空券が値下がり：${r}`,
+  ko: (r) => `항공권 가격 인하: ${r}`,
+  nl: (r) => `Vluchtprijs gedaald: ${r}`,
+  pl: (r) => `Cena lotu spadła: ${r}`,
+  hi: (r) => `उड़ान का किराया घटा: ${r}`,
+  id: (r) => `Harga tiket turun: ${r}`,
 };
 const BODIES: Record<string, (price: string, target: string | null) => string> = {
   tr: (p, t) => (t ? `En ucuz ${p} · hedefin ${t}` : `En ucuz ${p}`),
@@ -94,6 +101,13 @@ const BODIES: Record<string, (price: string, target: string | null) => string> =
   ru: (p, t) => (t ? `Сейчас от ${p} · ваша цель ${t}` : `Сейчас от ${p}`),
   zh: (p, t) => (t ? `当前最低 ${p} · 你的目标 ${t}` : `当前最低 ${p}`),
   ar: (p, t) => (t ? `الأقل الآن ${p} · هدفك ${t}` : `الأقل الآن ${p}`),
+  pt: (p, t) => (t ? `Agora a partir de ${p} · sua meta ${t}` : `Agora a partir de ${p}`),
+  ja: (p, t) => (t ? `現在の最安 ${p} · 目標 ${t}` : `現在の最安 ${p}`),
+  ko: (p, t) => (t ? `현재 최저 ${p} · 목표 ${t}` : `현재 최저 ${p}`),
+  nl: (p, t) => (t ? `Nu vanaf ${p} · je doel ${t}` : `Nu vanaf ${p}`),
+  pl: (p, t) => (t ? `Teraz od ${p} · Twój cel ${t}` : `Teraz od ${p}`),
+  hi: (p, t) => (t ? `अभी सबसे सस्ता ${p} · आपका लक्ष्य ${t}` : `अभी सबसे सस्ता ${p}`),
+  id: (p, t) => (t ? `Sekarang mulai ${p} · targetmu ${t}` : `Sekarang mulai ${p}`),
 };
 
 export function formatPrice(amount: number, currency: string, language: string): string {

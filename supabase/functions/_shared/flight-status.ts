@@ -143,7 +143,7 @@ export function alertLevel(s: FlightStatus): AlertLevel {
 // Anlık bildirim (push) metinleri: sunucu kullanıcının diline göre yazar (uygulama kapalıyken yerel çeviri yok).
 // ---------------------------------------------------------------------------
 
-type Lang = 'tr' | 'en' | 'es' | 'fr' | 'de' | 'it' | 'ru' | 'ar' | 'zh';
+type Lang = 'tr' | 'en' | 'es' | 'fr' | 'de' | 'it' | 'ru' | 'ar' | 'zh' | 'pt' | 'ja' | 'ko' | 'nl' | 'pl' | 'hi' | 'id';
 type Texts = { delayTitle: string; delayBody: string; cancelTitle: string; cancelBody: string };
 
 const TEXTS: Record<Lang, Texts> = {
@@ -156,6 +156,13 @@ const TEXTS: Record<Lang, Texts> = {
   ru: { delayTitle: 'Твой рейс задерживается', delayBody: '{number}: новое время вылета {time} (задержка {min} мин).', cancelTitle: 'Твой рейс отменён', cancelBody: '{number} отменён. Свяжись с авиакомпанией.' },
   ar: { delayTitle: 'رحلتك متأخرة', delayBody: '{number}: موعد الإقلاع الجديد {time} (تأخير {min} دقيقة).', cancelTitle: 'تم إلغاء رحلتك', cancelBody: 'تم إلغاء {number}. تواصل مع شركة الطيران.' },
   zh: { delayTitle: '你的航班延误了', delayBody: '{number}：新起飞时间 {time}（延误 {min} 分钟）。', cancelTitle: '你的航班已取消', cancelBody: '{number} 已取消。请联系航空公司。' },
+  pt: { delayTitle: 'Seu voo está atrasado', delayBody: '{number}: nova partida {time} ({min} min de atraso).', cancelTitle: 'Seu voo foi cancelado', cancelBody: '{number} foi cancelado. Fale com a companhia aérea.' },
+  ja: { delayTitle: 'フライトが遅延しています', delayBody: '{number}：新しい出発 {time}（{min}分遅れ）。', cancelTitle: 'フライトが欠航になりました', cancelBody: '{number}は欠航になりました。航空会社に連絡してください。' },
+  ko: { delayTitle: '항공편이 지연되었어요', delayBody: '{number}: 새 출발 {time} ({min}분 지연).', cancelTitle: '항공편이 취소되었어요', cancelBody: '{number}이(가) 취소되었어요. 항공사에 문의하세요.' },
+  nl: { delayTitle: 'Je vlucht is vertraagd', delayBody: '{number}: nieuw vertrek {time} ({min} min vertraging).', cancelTitle: 'Je vlucht is geannuleerd', cancelBody: '{number} is geannuleerd. Neem contact op met je luchtvaartmaatschappij.' },
+  pl: { delayTitle: 'Twój lot jest opóźniony', delayBody: '{number}: nowy wylot {time} (opóźnienie {min} min).', cancelTitle: 'Twój lot został odwołany', cancelBody: '{number} został odwołany. Skontaktuj się z liniami lotniczymi.' },
+  hi: { delayTitle: 'आपकी उड़ान में देरी है', delayBody: '{number}: नया प्रस्थान {time} ({min} मिनट देरी)।', cancelTitle: 'आपकी उड़ान रद्द हो गई', cancelBody: '{number} रद्द हो गई। एयरलाइन से संपर्क करें।' },
+  id: { delayTitle: 'Penerbanganmu tertunda', delayBody: '{number}: keberangkatan baru {time} (tertunda {min} mnt).', cancelTitle: 'Penerbanganmu dibatalkan', cancelBody: '{number} dibatalkan. Hubungi maskapai.' },
 };
 
 /** Bildirim başlığı ve metni (desteklenmeyen dil İngilizceye düşer). */
