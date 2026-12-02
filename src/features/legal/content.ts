@@ -10,7 +10,7 @@ export type LegalLanguage = 'en' | 'tr';
 export type LegalDocKey = 'privacy' | 'terms' | 'kvkk';
 
 /** Kayıtta onaylanan sözleşme sürümü. Metinler önemli ölçüde değişince güncellenir. */
-export const LEGAL_VERSION = '2026-10-12';
+export const LEGAL_VERSION = '2026-12-03';
 
 const privacyEn: LegalDoc = {
   title: 'Privacy Policy',
@@ -31,6 +31,11 @@ const privacyEn: LegalDoc = {
         '• Documents you upload: tickets and booking confirmations (images or PDFs) and the details read from them.',
         '• Location: only while you use features that need it (places open near you, changing your plan, emergency sharing, social mode). In social mode only an approximate location (about 1 km) is stored.',
         '• Translation: the text, the speech transcript and the photos you choose to translate. Speech is turned into text by your phone’s speech recognition service.',
+        '• “What is this?”: the photo you take of a building, statue or artwork and, if you allow location, your approximate position, sent to our AI provider to identify it. The photo is not stored on our servers unless you add it to your trip journal.',
+        '• Bookings you add by hand (hotel, flight, train, bus, ferry, event) and the place names you search for; the search text is sent to Google to suggest places.',
+        '• Flight tracking: for flights in your trips, the flight number and date are used to show delays, cancellations, check-in desk, gate and baggage belt.',
+        '• Notifications: your device’s notification token, your notification settings (which types you want, quiet hours and your time zone) and, for the flight card on your lock screen (Live Activity), a token Apple gives for that card. The notification token is removed when you sign out; all of them are deleted with your account, and card tokens stop working when the card ends.',
+        '• School or group trip details you enter (teacher, meeting point, hotel) are stored only on your phone.',
         '• Purchases: your subscription status and store transaction identifiers (we never see your card details).',
         '• Social mode: invites, messages, blocks and reports.',
         '• Technical data needed to run the service, such as error logs. On the free plan, Google AdMob may process advertising data as described under Advertising.',
@@ -51,6 +56,7 @@ const privacyEn: LegalDoc = {
         '• Supabase (database, authentication, file storage, server functions)',
         '• Google (Gemini AI for reading documents, planning and photo translation; Maps Platform for places and weather; Cloud Translation for your plan, trip report and journal notes when you change the app language, and for a traveler\'s message only when you tap “Translate” — chat translations are not stored)',
         '• Sentry (crash and error reports, without your email, name or content)',
+        '• Expo and Apple Push Notification service / Google Firebase Cloud Messaging (delivering notifications and updating the lock-screen flight card; only the notification text and device token are sent)',
         '• Travelpayouts / Aviasales (flight price data for price watches, and city search: the city name you type is sent to them)',
         '• RapidAPI / AeroDataBox (flight number and date you enter, to fill in airports and times and to track flight status)',
         '• Airalo, Holafly, Saily (eSIM providers; only if you open their websites from the app)',
@@ -144,6 +150,11 @@ const privacyTr: LegalDoc = {
         '• Yüklediğin belgeler: biletler ve rezervasyon onayları (görsel veya PDF) ve bunlardan okunan bilgiler.',
         '• Konum: sadece gerektiren özellikleri kullanırken (yakında açık yerler, planı değiştirme, acil durum paylaşımı, sosyal mod). Sosyal modda sadece yaklaşık konum (~1 km) saklanır.',
         '• Çeviri: çevirmek için seçtiğin metin, konuşma dökümü ve fotoğraflar. Konuşma, telefonunun ses tanıma hizmetiyle yazıya çevrilir.',
+        '• “Bu ne?”: bir bina, heykel ya da eser için çektiğin fotoğraf ve konuma izin verdiysen yaklaşık konumun; tanınması için yapay zekâ sağlayıcımıza gönderilir. Fotoğraf, seyahat günlüğüne eklemedikçe sunucularımızda saklanmaz.',
+        '• Elle eklediğin rezervasyonlar (otel, uçuş, tren, otobüs, feribot, etkinlik) ve aradığın yer adları; arama metni yer önerisi için Google’a gönderilir.',
+        '• Uçuş takibi: seyahatlerindeki uçuşların numarası ve tarihi; rötar, iptal, check-in bankosu, kapı ve bagaj bandını göstermek için kullanılır.',
+        '• Bildirimler: cihazının bildirim kodu, bildirim ayarların (hangi türleri istediğin, sessiz saatler ve saat dilimin) ve kilit ekranındaki uçuş kartı (Canlı Etkinlik) için Apple’ın verdiği kart kodu. Bildirim kodu çıkış yaptığında silinir; hepsi hesabını sildiğinde silinir, kart kodları da kart kapanınca geçersiz olur.',
+        '• Okul veya grup gezisi için girdiğin bilgiler (öğretmen, buluşma noktası, otel) yalnızca telefonunda saklanır.',
         '• Satın alımlar: abonelik durumun ve mağaza işlem numaraları (kart bilgilerini asla görmeyiz).',
         '• Sosyal mod: davetler, mesajlar, engellemeler ve şikayetler.',
         '• Hizmeti çalıştırmak için gereken hata kayıtları gibi teknik veriler. Ücretsiz planda Google AdMob, Reklamlar bölümünde anlatıldığı gibi reklam verilerini işleyebilir.',
@@ -164,6 +175,7 @@ const privacyTr: LegalDoc = {
         '• Supabase (veritabanı, kimlik doğrulama, dosya depolama, sunucu fonksiyonları)',
         '• Google (belge okuma, planlama ve fotoğraf çevirisi için Gemini; mekanlar ve hava durumu için Maps Platform; uygulama dilini değiştirdiğinde planın, seyahat raporun ve günlük notların için, ayrıca yalnızca “Çevir”e dokunduğunda bir gezginin mesajı için Cloud Translation — sohbet çevirileri saklanmaz)',
         '• Sentry (çökme ve hata raporları; e-postan, adın ve içeriklerin olmadan)',
+        '• Expo ve Apple Anlık Bildirim Hizmeti / Google Firebase Cloud Messaging (bildirimlerin iletilmesi ve kilit ekranındaki uçuş kartının güncellenmesi; yalnızca bildirim metni ve cihaz kodu gönderilir)',
         '• Travelpayouts / Aviasales (fiyat takibi için uçak bileti fiyat verisi ve şehir arama: yazdığın şehir adı onlara gönderilir)',
         '• RapidAPI / AeroDataBox (girdiğin uçuş numarası ve tarih; havalimanı, saat bilgisi ve uçuş durumu takibi için)',
         '• Airalo, Holafly, Saily (eSIM sağlayıcıları; yalnızca uygulamadan sitelerini açarsan)',
@@ -246,7 +258,9 @@ const kvkkTr: LegalDoc = {
         '• Seyahat profili: vatandaşlık, ek vize ve oturum izni türleri, yaşanan şehir (şehir düzeyinde).',
         '• Müşteri işlem: seyahatler, rezervasyon belgeleri ve bunlardan okunan bilgiler, planlar, harcamalar, kayıtlı ve ziyaret edilen yerler, abonelik durumu.',
         '• Konum: sadece gerektiren özellikleri kullanırken (yakındaki yerler, plan değiştirme, acil durum, sosyal mod).',
-        '• Görsel ve işitsel: yüklediğin belge görselleri, çeviri için çektiğin fotoğraflar ve konuşma dökümleri.',
+        '• Görsel ve işitsel: yüklediğin belge görselleri, çeviri ve “Bu ne?” için çektiğin fotoğraflar ve konuşma dökümleri.',
+        '• Seyahat ve uçuş: elle eklediğin rezervasyonlar, uçuş numarası ve tarihi (rötar, kapı, bagaj bandı takibi için).',
+        '• Bildirim: cihaz bildirim kodu, bildirim tercihleri, sessiz saatler, saat dilimi ve kilit ekranı kartı kodu.',
         '• İşlem güvenliği: oturum ve hata kayıtları.',
         '• Pazarlama: sadece açık rızan varsa e-posta ile ticari ileti tercihleri.',
       ].join('\n'),
@@ -261,7 +275,7 @@ const kvkkTr: LegalDoc = {
     },
     {
       heading: 'Aktarım',
-      body: 'Kişisel veriler; hizmeti çalıştırmak için barındırma ve veritabanı (Supabase), yapay zeka ve harita hizmetleri (Google), abonelik altyapısı (RevenueCat, Apple, Google Play) ve ücretsiz planda reklam hizmeti (Google AdMob) sağlayıcılarına ve yetkili kamu kurumlarına kanunen gerektiğinde aktarılabilir. Bu sağlayıcıların bir kısmı yurt dışındadır (ör. ABD); yurt dışına aktarım KVKK m.9 uyarınca uygun güvencelerle (Kurul’a bildirilen standart sözleşmeler) yapılır.',
+      body: 'Kişisel veriler; hizmeti çalıştırmak için barındırma ve veritabanı (Supabase), yapay zeka ve harita hizmetleri (Google), uçuş bilgisi (AeroDataBox), bildirim iletimi (Expo, Apple, Google), abonelik altyapısı (RevenueCat, Apple, Google Play) ve ücretsiz planda reklam hizmeti (Google AdMob) sağlayıcılarına ve yetkili kamu kurumlarına kanunen gerektiğinde aktarılabilir. Bu sağlayıcıların bir kısmı yurt dışındadır (ör. ABD); yurt dışına aktarım KVKK m.9 uyarınca uygun güvencelerle (Kurul’a bildirilen standart sözleşmeler) yapılır.',
     },
     {
       heading: 'Toplama yöntemi',
@@ -292,7 +306,9 @@ const kvkkEn: LegalDoc = {
         '• Travel profile: citizenship, types of extra visas and residence permits, home city (city level).',
         '• Customer transactions: trips, booking documents and the details read from them, plans, expenses, saved and visited places, subscription status.',
         '• Location: only while you use features that need it.',
-        '• Images and audio: document images, photos and speech transcripts you choose to translate.',
+        '• Images and audio: document images, photos you choose to translate or identify (“What is this?”) and speech transcripts.',
+        '• Travel and flights: bookings you add by hand, flight number and date (to track delays, gate and baggage belt).',
+        '• Notifications: device notification token, notification settings, quiet hours, time zone and the lock-screen card token.',
         '• Security: session and error logs.',
         '• Marketing: email preferences, only with your consent.',
       ].join('\n'),

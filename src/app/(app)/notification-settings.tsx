@@ -1,5 +1,5 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
-import { StyleSheet, Switch, View } from 'react-native';
+import { Platform, StyleSheet, Switch, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import { Card } from '@/components/ui/card';
@@ -33,7 +33,7 @@ export default function NotificationSettingsScreen() {
   return (
     <Screen>
       <ModalHeader title={t('notifySettings.title')} subtitle={t('notifySettings.subtitle')} />
-      {GROUPS.map((g) => (
+      {GROUPS.filter((g) => Platform.OS === 'ios' || g.key !== 'live').map((g) => (
         <View key={g.key} style={styles.group}>
           <Text variant="overline" color="textMuted">
             {t(`notifySettings.groups.${g.key}`)}

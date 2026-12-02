@@ -17,6 +17,11 @@
 <p>• Documents you upload: tickets and booking confirmations (images or PDFs) and the details read from them.</p>
 <p>• Location: only while you use features that need it (places open near you, changing your plan, emergency sharing, social mode). In social mode only an approximate location (about 1 km) is stored.</p>
 <p>• Translation: the text, the speech transcript and the photos you choose to translate. Speech is turned into text by your phone’s speech recognition service.</p>
+<p>• “What is this?”: the photo you take of a building, statue or artwork and, if you allow location, your approximate position, sent to our AI provider to identify it. The photo is not stored on our servers unless you add it to your trip journal.</p>
+<p>• Bookings you add by hand (hotel, flight, train, bus, ferry, event) and the place names you search for; the search text is sent to Google to suggest places.</p>
+<p>• Flight tracking: for flights in your trips, the flight number and date are used to show delays, cancellations, check-in desk, gate and baggage belt.</p>
+<p>• Notifications: your device’s notification token, your notification settings (which types you want, quiet hours and your time zone) and, for the flight card on your lock screen (Live Activity), a token Apple gives for that card. The notification token is removed when you sign out; all of them are deleted with your account, and card tokens stop working when the card ends.</p>
+<p>• School or group trip details you enter (teacher, meeting point, hotel) are stored only on your phone.</p>
 <p>• Purchases: your subscription status and store transaction identifiers (we never see your card details).</p>
 <p>• Social mode: invites, messages, blocks and reports.</p>
 <p>• Technical data needed to run the service, such as error logs. On the free plan, Google AdMob may process advertising data as described under Advertising.</p>
@@ -29,6 +34,7 @@
 <p>• Supabase (database, authentication, file storage, server functions)</p>
 <p>• Google (Gemini AI for reading documents, planning and photo translation; Maps Platform for places and weather; Cloud Translation for your plan, trip report and journal notes when you change the app language, and for a traveler's message only when you tap “Translate” — chat translations are not stored)</p>
 <p>• Sentry (crash and error reports, without your email, name or content)</p>
+<p>• Expo and Apple Push Notification service / Google Firebase Cloud Messaging (delivering notifications and updating the lock-screen flight card; only the notification text and device token are sent)</p>
 <p>• Travelpayouts / Aviasales (flight price data for price watches, and city search: the city name you type is sent to them)</p>
 <p>• RapidAPI / AeroDataBox (flight number and date you enter, to fill in airports and times and to track flight status)</p>
 <p>• Airalo, Holafly, Saily (eSIM providers; only if you open their websites from the app)</p>
