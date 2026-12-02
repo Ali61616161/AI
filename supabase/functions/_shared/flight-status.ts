@@ -31,10 +31,13 @@ export function localDate(iso: string, timeZone: string | null): string {
  */
 export function cacheTtlMin(minutesToDeparture: number, minutesSinceArrival = -Infinity): number | null {
   if (minutesSinceArrival > 60) return null;
+  // İnişe 30 dk kala ve inişten sonraki 1 saat: bagaj bandı genelde bu arada açıklanır.
+  if (minutesSinceArrival >= -30) return 5;
   if (minutesToDeparture > 24 * 60) return null;
   if (minutesToDeparture > 6 * 60) return 180;
-  if (minutesToDeparture > 2 * 60) return 45;
-  if (minutesToDeparture > 0) return 15;
+  // Son 6 saat: kapı, terminal ve banko değişebilir; havalimanına giden yanlış bilgiyle beklemesin.
+  if (minutesToDeparture > 2 * 60) return 15;
+  if (minutesToDeparture > 0) return 10;
   return 30;
 }
 

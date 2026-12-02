@@ -20,8 +20,10 @@ Deno.test('yerel tarih saat dilimine göre', () => {
 Deno.test('önbellek ömrü: uzak uçuş sorgulanmaz, yaklaştıkça sıklaşır', () => {
   assertEquals(cacheTtlMin(48 * 60), null);
   assertEquals(cacheTtlMin(12 * 60), 180);
-  assertEquals(cacheTtlMin(3 * 60), 45);
-  assertEquals(cacheTtlMin(30), 15);
+  assertEquals(cacheTtlMin(3 * 60), 15);
+  assertEquals(cacheTtlMin(30), 10);
+  assertEquals(cacheTtlMin(-120, -20), 5, 'inişe 20 dk kala');
+  assertEquals(cacheTtlMin(-200, 40), 5, 'inişten 40 dk sonra');
   assertEquals(cacheTtlMin(-30), 30);
   assertEquals(cacheTtlMin(-300, 90), null, 'indikten 1 saat sonra bırakılır');
 });
