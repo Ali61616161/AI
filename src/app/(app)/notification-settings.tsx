@@ -3,6 +3,7 @@ import { StyleSheet, Switch, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import { Card } from '@/components/ui/card';
+import { Features } from '@/config/features';
 import { TimeField } from '@/components/ui/date-field';
 import { ModalHeader } from '@/components/ui/modal-header';
 import { Screen } from '@/components/ui/screen';
@@ -38,7 +39,7 @@ export default function NotificationSettingsScreen() {
             {t(`notifySettings.groups.${g.key}`)}
           </Text>
           <Card variant="solid" padding={Spacing.md}>
-            {g.items.map((item, i) => {
+            {g.items.filter((item) => Features.social || item.key !== 'social').map((item, i) => {
               const on = !prefs.off.includes(item.key);
               return (
                 <View key={item.key} style={[styles.row, i > 0 && { borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: colors.border }]}>

@@ -13,7 +13,7 @@ export const Features = {
   /** Kaydedilen yerler (Listelerim) ve Şehir pasaportu. */
   savedPlaces: false,
   /** Gezginler (sosyal mod): tek başına gezenler için açık. */
-  social: true,
+  social: false,
   /** Arkadaşını davet et. */
   referral: false,
   /**
