@@ -1514,6 +1514,24 @@
         "title": "今天在{{city}}过得怎么样？",
         "body": "在日记里写两句话、加一张照片，旅行报告会自动生成。"
       }
+    },
+    "reservation": {
+      "checkin": {
+        "title": "在线值机已开放：{{title}}",
+        "body": "{{time}} 起飞。请在航空公司 App 中选座。"
+      },
+      "leaveAirport": {
+        "title": "该出发去机场了",
+        "body": "{{title}} 于 {{time}} 起飞。请在 {{by}} 前到达机场。"
+      },
+      "departure": {
+        "title": "30 分钟后：{{title}}",
+        "body": "{{time}} 出发{{from}}"
+      },
+      "checkout": {
+        "title": "今天退房",
+        "body": "{{title}} · 退房 {{time}}"
+      }
     }
   },
   "referral": {
@@ -2103,5 +2121,79 @@
     "askAssistant": "改为询问助手",
     "hm": "{{h}} 小时 {{m}} 分钟",
     "m": "{{m}} 分钟"
+  },
+  "flightActivity": {
+    "bagDrop": "行李托运截止",
+    "boarding": "登机倒计时",
+    "departure": "起飞倒计时",
+    "landing": "降落倒计时",
+    "departAt": "起飞",
+    "boardAt": "登机",
+    "landAt": "降落",
+    "gate": "登机口",
+    "terminal": "航站楼",
+    "belt": "行李转盘",
+    "estimated": "预计",
+    "delayed": "延误 {min} 分钟",
+    "canceled": "已取消",
+    "onTime": "准点",
+    "landed": "已降落"
+  },
+  "notifySettings": {
+    "title": "通知",
+    "subtitle": "选择要接收的通知。",
+    "groups": {
+      "urgent": "出行",
+      "daily": "每日",
+      "other": "其他",
+      "live": "锁屏",
+      "quiet": "免打扰时段"
+    },
+    "items": {
+      "flights": {
+        "title": "航班提醒",
+        "body": "延误、取消和登机口"
+      },
+      "travel": {
+        "title": "出行提醒",
+        "body": "值机、出发去机场、火车出发、退房"
+      },
+      "program": {
+        "title": "行程与集合",
+        "body": "活动前 15 分钟、集合点、该返回了"
+      },
+      "morning": {
+        "title": "早间简报",
+        "body": "天气和当天第一项安排，07:30"
+      },
+      "journal": {
+        "title": "日记提醒",
+        "body": "每晚 21:00"
+      },
+      "prices": {
+        "title": "降价提醒",
+        "body": "关注的航班降价时"
+      },
+      "social": {
+        "title": "消息和邀请",
+        "body": "来自其他旅行者"
+      },
+      "documents": {
+        "title": "证件到期",
+        "body": "护照或签证到期前"
+      },
+      "liveActivity": {
+        "title": "实时活动",
+        "body": "锁屏和灵动岛上的下一站与航班卡片"
+      }
+    },
+    "urgentNote": "出行通知很紧急，免打扰时段也会送达。",
+    "quiet": {
+      "title": "免打扰时段",
+      "body": "此时段暂停每日和其他通知。",
+      "from": "开始",
+      "to": "结束"
+    },
+    "systemNote": "也可以在 iPhone 设置 → Yola 中关闭所有通知。"
   }
 }

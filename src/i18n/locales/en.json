@@ -1551,6 +1551,24 @@
         "title": "How was today in {{city}}?",
         "body": "Add two lines and a photo to your journal. Your trip report fills itself."
       }
+    },
+    "reservation": {
+      "checkin": {
+        "title": "Online check-in is open: {{title}}",
+        "body": "Departs {{time}}. Pick your seat in the airline's app."
+      },
+      "leaveAirport": {
+        "title": "Time to leave for the airport",
+        "body": "{{title}} departs at {{time}}. Be at the airport by {{by}}."
+      },
+      "departure": {
+        "title": "In 30 min: {{title}}",
+        "body": "Departs {{time}}{{from}}"
+      },
+      "checkout": {
+        "title": "Hotel check-out today",
+        "body": "{{title}} · check-out {{time}}"
+      }
     }
   },
   "referral": {
@@ -2142,5 +2160,79 @@
     "askAssistant": "Ask the assistant instead",
     "hm": "{{h}} h {{m}} min",
     "m": "{{m}} min"
+  },
+  "flightActivity": {
+    "bagDrop": "Bag drop closes in",
+    "boarding": "Boarding in",
+    "departure": "Departs in",
+    "landing": "Lands in",
+    "departAt": "Departs",
+    "boardAt": "Boarding",
+    "landAt": "Lands",
+    "gate": "Gate",
+    "terminal": "Terminal",
+    "belt": "Baggage belt",
+    "estimated": "est.",
+    "delayed": "{min} min delay",
+    "canceled": "Canceled",
+    "onTime": "On time",
+    "landed": "Landed"
+  },
+  "notifySettings": {
+    "title": "Notifications",
+    "subtitle": "Choose which notifications you get.",
+    "groups": {
+      "urgent": "Travel",
+      "daily": "Daily",
+      "other": "Other",
+      "live": "Lock screen",
+      "quiet": "Quiet hours"
+    },
+    "items": {
+      "flights": {
+        "title": "Flight alerts",
+        "body": "Delays, cancellations and gate"
+      },
+      "travel": {
+        "title": "Travel reminders",
+        "body": "Check-in, leaving for the airport, train departures, hotel check-out"
+      },
+      "program": {
+        "title": "Program and meetups",
+        "body": "15 min before activities, meeting point, time to head back"
+      },
+      "morning": {
+        "title": "Morning brief",
+        "body": "Weather and your first plan, 07:30"
+      },
+      "journal": {
+        "title": "Journal reminder",
+        "body": "Every evening at 21:00"
+      },
+      "prices": {
+        "title": "Price drops",
+        "body": "When flights you track get cheaper"
+      },
+      "social": {
+        "title": "Messages and invites",
+        "body": "From other travelers"
+      },
+      "documents": {
+        "title": "Document expiry",
+        "body": "Before your passport or visa expires"
+      },
+      "liveActivity": {
+        "title": "Live Activities",
+        "body": "Next stop and flight card on the lock screen and Dynamic Island"
+      }
+    },
+    "urgentNote": "Travel notifications are time-critical, so they also arrive during quiet hours.",
+    "quiet": {
+      "title": "Quiet hours",
+      "body": "Daily and other notifications pause during these hours.",
+      "from": "From",
+      "to": "To"
+    },
+    "systemNote": "You can also turn off all notifications in iPhone Settings → Yola."
   }
 }

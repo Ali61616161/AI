@@ -5,6 +5,7 @@
 import { adminClient } from '../_shared/admin.ts';
 import { error, json } from '../_shared/http.ts';
 import { alertMessage, appendPoint, fetchCheapest, shouldAlert, type Cheapest } from '../_shared/price-watch.ts';
+import { allowsNotification, normalizePrefs } from '../_shared/notify-prefs.ts';
 import { safeEqual, sendPush, type PushMessage } from '../_shared/push.ts';
 
 const MAX_WATCHES = 300;
@@ -62,7 +63,12 @@ Deno.serve(async (req) => {
     const previous = w.last_price === null ? null : Number(w.last_price);
     const target = w.target_price === null ? null : Number(w.target_price);
     const lastAlert = w.last_alert_price === null ? null : Number(w.last_alert_price);
-    const alert = shouldAlert({ price: cheapest.price, target, previous, lastAlert });
+    const wanted = shouldAlert({ price: cheapest.price, target, previous, lastAlert });
+    // Tercihler: fiyat bildirimi kapalıysa gönderilmez; sessiz saatteyse ertelenir (işaretlenmez, sonraki kontrolde gider).
+    const { data: profile } = await admin.from('profiles').select('preferred_language, notification_prefs').eq('id', w.user_id).maybeSingle();
+    const prefs = normalizePrefs(profile?.notification_prefs);
+    const deferred = wanted && !prefs.off.includes('prices') && !allowsNotification(prefs, 'prices', new Date());
+    const alert = wanted && !deferred;
     await admin
       .from('price_watches')
       .update({
@@ -74,12 +80,9 @@ Deno.serve(async (req) => {
         ...(alert ? { last_alert_price: cheapest.price } : {}),
       })
       .eq('id', w.id);
-    if (!alert) continue;
+    if (!alert || prefs.off.includes('prices')) continue;
 
-    const [{ data: tokens }, { data: profile }] = await Promise.all([
-      admin.from('push_tokens').select('token').eq('user_id', w.user_id),
-      admin.from('profiles').select('preferred_language').eq('id', w.user_id).maybeSingle(),
-    ]);
+    const { data: tokens } = await admin.from('push_tokens').select('token').eq('user_id', w.user_id);
     const { title, body } = alertMessage((profile?.preferred_language as string | undefined) ?? 'en', {
       origin: w.origin_name,
       destination: w.destination_name,

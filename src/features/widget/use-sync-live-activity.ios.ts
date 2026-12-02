@@ -6,9 +6,11 @@ import brand from '@/config/brand.json';
 import { useLiveStore } from '@/features/live/live-store';
 import { useGroupInfoStore } from '@/features/school/group-info-store';
 import { meetingStops, parseMeetingTime } from '@/features/school/meeting';
-import { useActivePlan, useTrips } from '@/features/trips/queries';
+import { useNotifyPrefs } from '@/features/notifications/prefs-store';
+import { useActivePlan, useTrip, useTrips } from '@/features/trips/queries';
 import { formatTime, todayIsoDate } from '@/lib/format';
 
+import { pickActiveFlight } from './flight-pick';
 import { pickNextStop } from './next-stop';
 import type { NextStopActivityProps } from './types';
 import { pickWidgetTrip } from './build-widget-timeline';
@@ -60,6 +62,9 @@ export function useSyncLiveActivity() {
   const { data: plan } = useActivePlan(started ? trip?.id : undefined);
   // Okul / grup gezisinde günlük buluşma saati de bir durak gibi geri sayılır.
   const group = useGroupInfoStore((s) => (trip ? s.byTrip[trip.id] : undefined));
+  // Ayarlardan kapatılabilir; uçuş kartı açıkken (uçuş günü) bu kart gizlenir.
+  const enabled = useNotifyPrefs((s) => !s.prefs.off.includes('liveActivity'));
+  const { data: detail } = useTrip(trip?.id);
 
   useEffect(() => {
     const sub = AppState.addEventListener('change', (state) => {
@@ -83,7 +88,8 @@ export function useSyncLiveActivity() {
     const meeting = started && !ended ? meetingStops([todayDate], parseMeetingTime(group?.meetingTime), t('school.meetingTitle'), group?.meetingPoint ?? null) : [];
     const items = [...(today?.plan_items ?? []), ...meeting];
     const nowMs = Date.now();
-    const stop = started && items.length ? pickNextStop(items, nowMs, formatTime, { marks, steps }) : null;
+    const flightActive = Boolean(detail && pickActiveFlight(detail.reservations, nowMs));
+    const stop = enabled && !flightActive && started && items.length ? pickNextStop(items, nowMs, formatTime, { marks, steps }) : null;
     const isMeeting = Boolean(stop?.id?.startsWith('meeting:'));
     const city = today?.city ?? null;
     const tripId = trip?.id ?? null;
@@ -122,5 +128,5 @@ export function useSyncLiveActivity() {
         if (__DEV__) console.warn('[live activity] sync failed', e);
       }
     });
-  }, [t, i18n.language, trips, trip, started, plan, marks, steps, tick, group]);
+  }, [t, i18n.language, trips, trip, started, plan, marks, steps, tick, group, enabled, detail]);
 }

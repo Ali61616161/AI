@@ -1514,6 +1514,24 @@
         "title": "Bagaimana harimu di {{city}}?",
         "body": "Tambahkan dua baris dan satu foto ke jurnalmu. Laporan perjalananmu terisi sendiri."
       }
+    },
+    "reservation": {
+      "checkin": {
+        "title": "Check-in online dibuka: {{title}}",
+        "body": "Berangkat {{time}}. Pilih kursi di aplikasi maskapai."
+      },
+      "leaveAirport": {
+        "title": "Saatnya berangkat ke bandara",
+        "body": "{{title}} berangkat {{time}}. Tiba di bandara paling lambat {{by}}."
+      },
+      "departure": {
+        "title": "30 mnt lagi: {{title}}",
+        "body": "Berangkat {{time}}{{from}}"
+      },
+      "checkout": {
+        "title": "Check-out hotel hari ini",
+        "body": "{{title}} · check-out {{time}}"
+      }
     }
   },
   "referral": {
@@ -2103,5 +2121,79 @@
     "askAssistant": "Tanya asisten saja",
     "hm": "{{h}} j {{m}} mnt",
     "m": "{{m}} mnt"
+  },
+  "flightActivity": {
+    "bagDrop": "Penyerahan bagasi tutup dalam",
+    "boarding": "Boarding dalam",
+    "departure": "Berangkat dalam",
+    "landing": "Mendarat dalam",
+    "departAt": "Berangkat",
+    "boardAt": "Boarding",
+    "landAt": "Tiba",
+    "gate": "Gerbang",
+    "terminal": "Terminal",
+    "belt": "Ban bagasi",
+    "estimated": "perkiraan",
+    "delayed": "tertunda {min} mnt",
+    "canceled": "Dibatalkan",
+    "onTime": "Tepat waktu",
+    "landed": "Mendarat"
+  },
+  "notifySettings": {
+    "title": "Notifikasi",
+    "subtitle": "Pilih notifikasi yang ingin diterima.",
+    "groups": {
+      "urgent": "Perjalanan",
+      "daily": "Harian",
+      "other": "Lainnya",
+      "live": "Layar kunci",
+      "quiet": "Jam tenang"
+    },
+    "items": {
+      "flights": {
+        "title": "Peringatan penerbangan",
+        "body": "Penundaan, pembatalan, dan gerbang"
+      },
+      "travel": {
+        "title": "Pengingat perjalanan",
+        "body": "Check-in, berangkat ke bandara, kereta, check-out hotel"
+      },
+      "program": {
+        "title": "Program dan pertemuan",
+        "body": "15 mnt sebelum kegiatan, titik kumpul, saatnya kembali"
+      },
+      "morning": {
+        "title": "Ringkasan pagi",
+        "body": "Cuaca dan agenda pertama, 07:30"
+      },
+      "journal": {
+        "title": "Pengingat jurnal",
+        "body": "Setiap malam pukul 21:00"
+      },
+      "prices": {
+        "title": "Harga turun",
+        "body": "Saat penerbangan yang dipantau lebih murah"
+      },
+      "social": {
+        "title": "Pesan dan undangan",
+        "body": "Dari pelancong lain"
+      },
+      "documents": {
+        "title": "Masa berlaku dokumen",
+        "body": "Sebelum paspor atau visa habis"
+      },
+      "liveActivity": {
+        "title": "Aktivitas Langsung",
+        "body": "Perhentian berikutnya dan kartu penerbangan di layar kunci dan Dynamic Island"
+      }
+    },
+    "urgentNote": "Notifikasi perjalanan bersifat penting, jadi tetap datang saat jam tenang.",
+    "quiet": {
+      "title": "Jam tenang",
+      "body": "Notifikasi harian dan lainnya dijeda pada jam ini.",
+      "from": "Dari",
+      "to": "Sampai"
+    },
+    "systemNote": "Semua notifikasi juga bisa dimatikan di Pengaturan iPhone → Yola."
   }
 }

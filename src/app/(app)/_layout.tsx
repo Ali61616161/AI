@@ -8,6 +8,8 @@ import { useAdsBootstrap } from '@/features/ads/use-ads-bootstrap';
 import { useNotificationLinks } from '@/features/engagement/notification-links';
 import { useEndedTripPrompt } from '@/features/report/use-ended-trip-prompt';
 import { useMorningBriefs } from '@/features/engagement/morning-brief';
+import { useNotifyPrefsSync } from '@/features/notifications/use-prefs-sync';
+import { useSyncFlightActivity } from '@/features/widget/use-sync-flight-activity';
 import { useSyncLiveActivity } from '@/features/widget/use-sync-live-activity';
 import { useSyncWidget } from '@/features/widget/use-sync-widget';
 
@@ -21,7 +23,9 @@ export default function AppLayout() {
   useNotificationLinks();
   useSyncWidget();
   useSyncLiveActivity();
+  useSyncFlightActivity();
   useMorningBriefs();
+  useNotifyPrefsSync();
   useEndedTripPrompt();
   // Satın almalar Supabase kullanıcısına bağlanır (RevenueCat app_user_id).
   useEffect(() => {
@@ -52,6 +56,7 @@ export default function AppLayout() {
       <Stack.Screen name="identify" options={{ presentation: 'modal' }} />
       <Stack.Screen name="reservation-new" options={{ presentation: 'modal' }} />
       <Stack.Screen name="free-time" options={{ presentation: 'modal' }} />
+      <Stack.Screen name="notification-settings" options={{ presentation: 'modal' }} />
       <Stack.Screen name="packing" options={{ presentation: 'modal' }} />
       <Stack.Screen name="visa" options={{ presentation: 'modal' }} />
       <Stack.Screen name="jetlag" options={{ presentation: 'modal' }} />

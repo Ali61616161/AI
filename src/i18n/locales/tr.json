@@ -1551,6 +1551,24 @@
         "title": "{{city}}'da bugün nasıldı?",
         "body": "Günlüğüne iki satır ve bir fotoğraf ekle. Gezi raporun kendiliğinden dolsun."
       }
+    },
+    "reservation": {
+      "checkin": {
+        "title": "Online check-in açıldı: {{title}}",
+        "body": "Kalkış {{time}}. Koltuğunu seçmek için havayolunun uygulamasına bak."
+      },
+      "leaveAirport": {
+        "title": "Havalimanına çıkma vakti",
+        "body": "{{title}} {{time}}'da kalkıyor. En geç {{by}}'de havalimanında ol."
+      },
+      "departure": {
+        "title": "30 dk sonra: {{title}}",
+        "body": "Kalkış {{time}}{{from}}"
+      },
+      "checkout": {
+        "title": "Bugün otelden çıkış",
+        "body": "{{title}} · çıkış {{time}}"
+      }
     }
   },
   "referral": {
@@ -2142,5 +2160,79 @@
     "askAssistant": "Bunun yerine asistana sor",
     "hm": "{{h}} sa {{m}} dk",
     "m": "{{m}} dk"
+  },
+  "flightActivity": {
+    "bagDrop": "Bagaj teslimine",
+    "boarding": "Binişe",
+    "departure": "Kalkışa",
+    "landing": "İnişe",
+    "departAt": "Kalkış",
+    "boardAt": "Biniş",
+    "landAt": "İniş",
+    "gate": "Kapı",
+    "terminal": "Terminal",
+    "belt": "Bagaj bandı",
+    "estimated": "tahmini",
+    "delayed": "{min} dk rötar",
+    "canceled": "İptal",
+    "onTime": "Zamanında",
+    "landed": "İndi"
+  },
+  "notifySettings": {
+    "title": "Bildirimler",
+    "subtitle": "Hangi bildirimleri almak istediğini seç.",
+    "groups": {
+      "urgent": "Yolculuk",
+      "daily": "Günlük",
+      "other": "Diğer",
+      "live": "Kilit ekranı",
+      "quiet": "Sessiz saatler"
+    },
+    "items": {
+      "flights": {
+        "title": "Uçuş uyarıları",
+        "body": "Rötar, iptal ve kapı bilgisi"
+      },
+      "travel": {
+        "title": "Yolculuk hatırlatmaları",
+        "body": "Check-in, havalimanına çıkış, tren kalkışı, otel çıkışı"
+      },
+      "program": {
+        "title": "Program ve buluşmalar",
+        "body": "Etkinlikten 15 dk önce, buluşma, dönme vakti"
+      },
+      "morning": {
+        "title": "Sabah özeti",
+        "body": "Hava ve günün ilk programı, 07:30"
+      },
+      "journal": {
+        "title": "Günlük hatırlatması",
+        "body": "Her akşam 21:00'de"
+      },
+      "prices": {
+        "title": "Fiyat düşüşleri",
+        "body": "Takip ettiğin uçuşlar ucuzlayınca"
+      },
+      "social": {
+        "title": "Mesajlar ve davetler",
+        "body": "Gezginlerden gelenler"
+      },
+      "documents": {
+        "title": "Belge süreleri",
+        "body": "Pasaport ve vize bitmeden önce"
+      },
+      "liveActivity": {
+        "title": "Canlı Etkinlikler",
+        "body": "Kilit ekranında ve Dynamic Island'da sıradaki durak ve uçuş kartı"
+      }
+    },
+    "urgentNote": "Yolculuk bildirimleri zamana bağlı olduğundan sessiz saatlerde de gelir.",
+    "quiet": {
+      "title": "Sessiz saatler",
+      "body": "Bu saatlerde günlük ve diğer bildirimler gelmez.",
+      "from": "Başlangıç",
+      "to": "Bitiş"
+    },
+    "systemNote": "Tüm bildirimleri iPhone Ayarlar → Yola'dan da kapatabilirsin."
   }
 }

@@ -6,6 +6,7 @@ import i18n from '@/i18n';
 import { formatTime } from '@/lib/format';
 
 import { programReminders, type ProgramItem } from './program-reminders';
+import { scheduleLocal } from '@/features/notifications/schedule';
 
 const keyFor = (tripId: string) => `yola.programReminders.${tripId}`;
 let queue: Promise<unknown> = Promise.resolve();
@@ -36,7 +37,8 @@ async function scheduleNow(tripId: string, items: (ProgramItem & { timezone: str
       r.kind === 'before'
         ? { title: i18n.t('school.reminderTitle', { title: r.item.title }), body: r.item.place_name ?? i18n.t('school.reminderBody', { time }) }
         : { title: i18n.t('school.eveningTitle', { count: r.count ?? 1 }), body: i18n.t('school.eveningBody', { time, title: r.item.title }) };
-    ids.push(await Notifications.scheduleNotificationAsync({ content: { ...content, data: { url } }, trigger: { type: Notifications.SchedulableTriggerInputTypes.DATE, date: r.at } }));
+    const id = await scheduleLocal('program', { ...content, data: { url } }, r.at);
+    if (id) ids.push(id);
   }
   await AsyncStorage.setItem(keyFor(tripId), JSON.stringify(ids));
   return true;

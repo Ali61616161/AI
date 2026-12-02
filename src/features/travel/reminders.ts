@@ -3,6 +3,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as Notifications from 'expo-notifications';
 
 import i18n from '@/i18n';
+import { scheduleLocal } from '@/features/notifications/schedule';
 
 type Doc = { id: string; kind: string; label: string | null; country_code: string | null; expires_on: string };
 
@@ -29,12 +30,8 @@ export async function scheduleDocumentReminders(docs: Doc[]): Promise<void> {
   for (const doc of docs) {
     for (const r of reminderDates(doc)) {
       const name = doc.label || i18n.t(`docs.kind.${doc.kind}` as 'docs.kind.passport');
-      ids.push(
-        await Notifications.scheduleNotificationAsync({
-          content: { title: i18n.t('docs.reminderTitle', { name }), body: i18n.t('docs.reminderBody', { count: r.daysBefore, date: doc.expires_on }) },
-          trigger: { type: Notifications.SchedulableTriggerInputTypes.DATE, date: r.date },
-        }),
-      );
+      const id = await scheduleLocal('documents', { title: i18n.t('docs.reminderTitle', { name }), body: i18n.t('docs.reminderBody', { count: r.daysBefore, date: doc.expires_on }) }, r.date);
+      if (id) ids.push(id);
     }
   }
   await AsyncStorage.setItem(KEY, JSON.stringify(ids));

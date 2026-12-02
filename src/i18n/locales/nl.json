@@ -1551,6 +1551,24 @@
         "title": "Hoe was je dag in {{city}}?",
         "body": "Voeg twee regels en een foto toe aan je dagboek. Je reisverslag vult zich vanzelf."
       }
+    },
+    "reservation": {
+      "checkin": {
+        "title": "Online inchecken geopend: {{title}}",
+        "body": "Vertrek {{time}}. Kies je stoel in de app van de airline."
+      },
+      "leaveAirport": {
+        "title": "Tijd om naar het vliegveld te gaan",
+        "body": "{{title}} vertrekt om {{time}}. Wees uiterlijk {{by}} op het vliegveld."
+      },
+      "departure": {
+        "title": "Over 30 min: {{title}}",
+        "body": "Vertrek {{time}}{{from}}"
+      },
+      "checkout": {
+        "title": "Vandaag uitchecken",
+        "body": "{{title}} · uitchecken {{time}}"
+      }
     }
   },
   "referral": {
@@ -2142,5 +2160,79 @@
     "askAssistant": "Vraag het de assistent",
     "hm": "{{h}} u {{m}} min",
     "m": "{{m}} min"
+  },
+  "flightActivity": {
+    "bagDrop": "Bagage afgeven sluit over",
+    "boarding": "Boarding over",
+    "departure": "Vertrek over",
+    "landing": "Landing over",
+    "departAt": "Vertrek",
+    "boardAt": "Boarding",
+    "landAt": "Aankomst",
+    "gate": "Gate",
+    "terminal": "Terminal",
+    "belt": "Bagageband",
+    "estimated": "ca.",
+    "delayed": "{min} min vertraging",
+    "canceled": "Geannuleerd",
+    "onTime": "Op tijd",
+    "landed": "Geland"
+  },
+  "notifySettings": {
+    "title": "Meldingen",
+    "subtitle": "Kies welke meldingen je krijgt.",
+    "groups": {
+      "urgent": "Reis",
+      "daily": "Dagelijks",
+      "other": "Overig",
+      "live": "Toegangsscherm",
+      "quiet": "Stille uren"
+    },
+    "items": {
+      "flights": {
+        "title": "Vluchtmeldingen",
+        "body": "Vertraging, annulering en gate"
+      },
+      "travel": {
+        "title": "Reisherinneringen",
+        "body": "Inchecken, naar het vliegveld, treinen, uitchecken"
+      },
+      "program": {
+        "title": "Programma en afspraken",
+        "body": "15 min voor activiteiten, verzamelpunt, tijd om terug te gaan"
+      },
+      "morning": {
+        "title": "Ochtendoverzicht",
+        "body": "Weer en eerste plan, 07:30"
+      },
+      "journal": {
+        "title": "Dagboekherinnering",
+        "body": "Elke avond om 21:00"
+      },
+      "prices": {
+        "title": "Prijsdalingen",
+        "body": "Als gevolgde vluchten goedkoper worden"
+      },
+      "social": {
+        "title": "Berichten en uitnodigingen",
+        "body": "Van andere reizigers"
+      },
+      "documents": {
+        "title": "Verlopen documenten",
+        "body": "Voordat paspoort of visum verloopt"
+      },
+      "liveActivity": {
+        "title": "Live-activiteiten",
+        "body": "Volgende stop en vluchtkaart op toegangsscherm en Dynamic Island"
+      }
+    },
+    "urgentNote": "Reismeldingen zijn tijdkritisch en komen ook tijdens stille uren.",
+    "quiet": {
+      "title": "Stille uren",
+      "body": "Dagelijkse en overige meldingen pauzeren dan.",
+      "from": "Van",
+      "to": "Tot"
+    },
+    "systemNote": "Je kunt alle meldingen ook uitzetten via iPhone-instellingen → Yola."
   }
 }

@@ -1588,6 +1588,24 @@
         "title": "Como foi hoje em {{city}}?",
         "body": "Adicione duas linhas e uma foto ao seu diário. O relatório da viagem se preenche sozinho."
       }
+    },
+    "reservation": {
+      "checkin": {
+        "title": "Check-in online aberto: {{title}}",
+        "body": "Parte às {{time}}. Escolha seu assento no app da companhia."
+      },
+      "leaveAirport": {
+        "title": "Hora de ir para o aeroporto",
+        "body": "{{title}} parte às {{time}}. Esteja no aeroporto até {{by}}."
+      },
+      "departure": {
+        "title": "Em 30 min: {{title}}",
+        "body": "Parte às {{time}}{{from}}"
+      },
+      "checkout": {
+        "title": "Check-out do hotel hoje",
+        "body": "{{title}} · check-out {{time}}"
+      }
     }
   },
   "referral": {
@@ -2181,5 +2199,79 @@
     "askAssistant": "Perguntar ao assistente",
     "hm": "{{h}} h {{m}} min",
     "m": "{{m}} min"
+  },
+  "flightActivity": {
+    "bagDrop": "Despacho fecha em",
+    "boarding": "Embarque em",
+    "departure": "Decola em",
+    "landing": "Pousa em",
+    "departAt": "Partida",
+    "boardAt": "Embarque",
+    "landAt": "Chegada",
+    "gate": "Portão",
+    "terminal": "Terminal",
+    "belt": "Esteira de bagagem",
+    "estimated": "estim.",
+    "delayed": "{min} min de atraso",
+    "canceled": "Cancelado",
+    "onTime": "No horário",
+    "landed": "Pousou"
+  },
+  "notifySettings": {
+    "title": "Notificações",
+    "subtitle": "Escolha quais notificações receber.",
+    "groups": {
+      "urgent": "Viagem",
+      "daily": "Diárias",
+      "other": "Outras",
+      "live": "Tela bloqueada",
+      "quiet": "Horário de silêncio"
+    },
+    "items": {
+      "flights": {
+        "title": "Alertas de voo",
+        "body": "Atrasos, cancelamentos e portão"
+      },
+      "travel": {
+        "title": "Lembretes de viagem",
+        "body": "Check-in, ida ao aeroporto, trens, check-out do hotel"
+      },
+      "program": {
+        "title": "Programa e encontros",
+        "body": "15 min antes das atividades, ponto de encontro, hora de voltar"
+      },
+      "morning": {
+        "title": "Resumo da manhã",
+        "body": "Clima e primeira atividade, 07:30"
+      },
+      "journal": {
+        "title": "Lembrete do diário",
+        "body": "Toda noite às 21:00"
+      },
+      "prices": {
+        "title": "Quedas de preço",
+        "body": "Quando voos que você acompanha baratearem"
+      },
+      "social": {
+        "title": "Mensagens e convites",
+        "body": "De outros viajantes"
+      },
+      "documents": {
+        "title": "Validade de documentos",
+        "body": "Antes do passaporte ou visto vencer"
+      },
+      "liveActivity": {
+        "title": "Atividades ao Vivo",
+        "body": "Próxima parada e cartão do voo na tela bloqueada e Dynamic Island"
+      }
+    },
+    "urgentNote": "Notificações de viagem são urgentes e chegam também no horário de silêncio.",
+    "quiet": {
+      "title": "Horário de silêncio",
+      "body": "Diárias e outras ficam pausadas nesse horário.",
+      "from": "De",
+      "to": "Até"
+    },
+    "systemNote": "Você também pode desativar tudo em Ajustes do iPhone → Yola."
   }
 }

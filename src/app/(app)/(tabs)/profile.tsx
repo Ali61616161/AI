@@ -210,6 +210,7 @@ export default function ProfileScreen() {
           {Features.social && <ListRow icon="people-outline" label={t('today.quick.travelers')} onPress={() => router.push('/social')} />}
           {isModerator && <ListRow icon="shield-half-outline" label={t('moderation.title')} onPress={() => router.push('/moderation')} />}
           {Features.referral && <ListRow icon="gift-outline" label={t('referral.title')} onPress={() => router.push('/refer')} />}
+          <ListRow icon="notifications-outline" label={t('notifySettings.title')} onPress={() => router.push('/notification-settings')} />
           <ListRow icon="home-outline" label={identity.homeCity ? `${t('identity.homeCity')} · ${identity.homeCity}` : t('identity.homeCity')} onPress={() => router.push('/home-city')} />
           <ListRow icon="pricetag-outline" label={t('priceWatch.title')} onPress={() => router.push('/price-watch')} />
           <ListRow icon="earth-outline" label={t('visited.title')} onPress={() => router.push('/visited')} />

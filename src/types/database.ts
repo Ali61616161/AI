@@ -847,6 +847,12 @@ export type Database = {
           },
         ];
       };
+      live_activity_tokens: {
+        Row: { token: string; user_id: string; reservation_id: string; labels: Json; last_sent: string | null; updated_at: string };
+        Insert: { token: string; user_id?: string; reservation_id: string; labels?: Json; last_sent?: string | null; updated_at?: string };
+        Update: { token?: string; user_id?: string; reservation_id?: string; labels?: Json; last_sent?: string | null; updated_at?: string };
+        Relationships: [];
+      };
       profiles: {
         Row: {
           avatar_url: string | null;
@@ -869,6 +875,7 @@ export type Database = {
           id: string;
           identity_verified_at: string | null;
           interests: string[];
+          notification_prefs: Json;
           onboarding_completed_at: string | null;
           other_passports: string[];
           passport_country: string | null;
@@ -896,6 +903,7 @@ export type Database = {
           id: string;
           identity_verified_at?: string | null;
           interests?: string[];
+          notification_prefs?: Json;
           onboarding_completed_at?: string | null;
           other_passports?: string[];
           passport_country?: string | null;
@@ -922,6 +930,7 @@ export type Database = {
           id?: string;
           identity_verified_at?: string | null;
           interests?: string[];
+          notification_prefs?: Json;
           onboarding_completed_at?: string | null;
           other_passports?: string[];
           passport_country?: string | null;

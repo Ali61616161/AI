@@ -185,3 +185,42 @@ export function localTime(iso: string, timeZone: string | null, locale = 'en'): 
     return iso.slice(11, 16);
   }
 }
+
+// ---------------------------------------------------------------------------
+// Kapı bildirimi: kapı ilk açıklanınca ve değişince (sunucu, kullanıcının dilinde).
+// ---------------------------------------------------------------------------
+
+type GateTexts = { first: string; firstBody: string; changed: string; changedBody: string };
+const GATE: Record<Lang, GateTexts> = {
+  tr: { first: 'Biniş kapın: {gate}', firstBody: '{number}{terminal} için biniş kapısı açıklandı.', changed: 'Kapı değişti: {gate}', changedBody: '{number}: yeni biniş kapısı {gate}{terminal}.' },
+  en: { first: 'Your gate: {gate}', firstBody: 'Boarding gate announced for {number}{terminal}.', changed: 'Gate changed: {gate}', changedBody: '{number}: new boarding gate {gate}{terminal}.' },
+  es: { first: 'Tu puerta: {gate}', firstBody: 'Puerta de embarque anunciada para {number}{terminal}.', changed: 'Cambio de puerta: {gate}', changedBody: '{number}: nueva puerta de embarque {gate}{terminal}.' },
+  fr: { first: 'Ta porte : {gate}', firstBody: 'Porte d’embarquement annoncée pour {number}{terminal}.', changed: 'Changement de porte : {gate}', changedBody: '{number} : nouvelle porte d’embarquement {gate}{terminal}.' },
+  de: { first: 'Dein Gate: {gate}', firstBody: 'Gate für {number}{terminal} bekanntgegeben.', changed: 'Gatewechsel: {gate}', changedBody: '{number}: neues Gate {gate}{terminal}.' },
+  it: { first: 'Il tuo gate: {gate}', firstBody: 'Gate d’imbarco annunciato per {number}{terminal}.', changed: 'Cambio gate: {gate}', changedBody: '{number}: nuovo gate d’imbarco {gate}{terminal}.' },
+  ru: { first: 'Твой выход: {gate}', firstBody: 'Объявлен выход на посадку для {number}{terminal}.', changed: 'Выход изменён: {gate}', changedBody: '{number}: новый выход на посадку {gate}{terminal}.' },
+  ar: { first: 'بوابتك: {gate}', firstBody: 'تم الإعلان عن بوابة الصعود للرحلة {number}{terminal}.', changed: 'تغيّرت البوابة: {gate}', changedBody: '{number}: بوابة الصعود الجديدة {gate}{terminal}.' },
+  zh: { first: '你的登机口：{gate}', firstBody: '{number}{terminal} 的登机口已公布。', changed: '登机口变更：{gate}', changedBody: '{number}：新登机口 {gate}{terminal}。' },
+  pt: { first: 'Seu portão: {gate}', firstBody: 'Portão de embarque anunciado para {number}{terminal}.', changed: 'Portão alterado: {gate}', changedBody: '{number}: novo portão de embarque {gate}{terminal}.' },
+  ja: { first: '搭乗口：{gate}', firstBody: '{number}{terminal}の搭乗口が発表されました。', changed: '搭乗口変更：{gate}', changedBody: '{number}：新しい搭乗口 {gate}{terminal}。' },
+  ko: { first: '탑승구: {gate}', firstBody: '{number}{terminal} 탑승구가 발표됐어요.', changed: '탑승구 변경: {gate}', changedBody: '{number}: 새 탑승구 {gate}{terminal}.' },
+  nl: { first: 'Je gate: {gate}', firstBody: 'Gate bekendgemaakt voor {number}{terminal}.', changed: 'Gatewijziging: {gate}', changedBody: '{number}: nieuwe gate {gate}{terminal}.' },
+  pl: { first: 'Twoje wyjście: {gate}', firstBody: 'Ogłoszono wyjście do samolotu {number}{terminal}.', changed: 'Zmiana wyjścia: {gate}', changedBody: '{number}: nowe wyjście {gate}{terminal}.' },
+  hi: { first: 'आपका गेट: {gate}', firstBody: '{number}{terminal} का बोर्डिंग गेट घोषित हुआ।', changed: 'गेट बदला: {gate}', changedBody: '{number}: नया बोर्डिंग गेट {gate}{terminal}।' },
+  id: { first: 'Gerbangmu: {gate}', firstBody: 'Gerbang naik untuk {number}{terminal} sudah diumumkan.', changed: 'Gerbang berubah: {gate}', changedBody: '{number}: gerbang naik baru {gate}{terminal}.' },
+};
+
+/** Kapı bildirimi: ilk açıklama ya da değişiklik; terminal varsa " (T2)" olarak eklenir. */
+export function gateMessage(language: string, vars: { number: string; gate: string; terminal: string | null; changed: boolean }): { title: string; body: string } {
+  const t = GATE[language as Lang] ?? GATE.en;
+  const terminal = vars.terminal ? ` (T${vars.terminal.replace(/^T(erminal)?\s*/i, '')})` : '';
+  const fill = (x: string) => x.replace('{gate}', vars.gate).replace('{number}', vars.number).replace('{terminal}', terminal);
+  return vars.changed ? { title: fill(t.changed), body: fill(t.changedBody) } : { title: fill(t.first), body: fill(t.firstBody) };
+}
+
+/** Kapı bildirimi gönderilmeli mi? Uçuş henüz kalkmadıysa ve kapı biliniyorsa. */
+export function gateToAnnounce(s: FlightStatus): string | null {
+  const gate = s.departure.gate?.trim();
+  if (!gate || s.state === 'departed' || s.state === 'arrived' || s.state === 'canceled' || s.state === 'diverted') return null;
+  return gate.slice(0, 12);
+}

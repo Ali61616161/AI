@@ -103,3 +103,13 @@ Deno.test('alertMessage: uygulamanın 16 dilinin hepsinde metin var (İngilizcey
     if (!m.body.includes('TK1') || !m.body.includes('30')) throw new Error(`${lang} yer tutucu eksik`);
   }
 });
+
+Deno.test('gateMessage / gateToAnnounce: ilk kapı, değişiklik, terminal; kalkmış uçuşta yok', async () => {
+  const { gateMessage, gateToAnnounce } = await import('./flight-status.ts');
+  assertEquals(gateMessage('tr', { number: 'TK1861', gate: 'B12', terminal: '2', changed: false }), { title: 'Biniş kapın: B12', body: 'TK1861 (T2) için biniş kapısı açıklandı.' });
+  assertEquals(gateMessage('en', { number: 'TK1861', gate: 'C4', terminal: 'Terminal 1', changed: true }).body, 'TK1861: new boarding gate C4 (T1).');
+  assertEquals(gateMessage('xx', { number: 'A1', gate: 'G1', terminal: null, changed: false }).title, 'Your gate: G1');
+  const s = { state: 'scheduled', departure: { scheduled_utc: null, revised_utc: null, delay_min: 0, terminal: null, gate: ' B12 ' }, arrival: { scheduled_utc: null, revised_utc: null, delay_min: 0, terminal: null, gate: null, baggage_belt: null } } as const;
+  assertEquals(gateToAnnounce(s as never), 'B12');
+  assertEquals(gateToAnnounce({ ...s, state: 'departed' } as never), null);
+});

@@ -21,6 +21,7 @@ import { useActivePlan, useTrip } from '@/features/trips/queries';
 import { formatTime } from '@/lib/format';
 import { Spacing } from '@/theme/tokens';
 import { useTheme } from '@/theme/use-theme';
+import { scheduleLocal } from '@/features/notifications/schedule';
 
 /** Şu anki zaman (bileşen dışında: olay işleyicisinde çağrılır). */
 const currentTimeMs = () => Date.now();
@@ -72,11 +73,8 @@ export default function FreeTimeScreen() {
       let permission = await Notifications.getPermissionsAsync();
       if (!permission.granted && permission.canAskAgain) permission = await Notifications.requestPermissionsAsync();
       if (!permission.granted) throw new Error('no permission');
-      await Notifications.scheduleNotificationAsync({
-        content: { title: t('freeTime.reminderTitle'), body: t('freeTime.reminderBody', { time: formatTime(next.startsAt, timezone), title: next.title }), data: tripId ? { url: `/trip/${tripId}` } : {} },
-        trigger: { type: Notifications.SchedulableTriggerInputTypes.DATE, date: at },
-      });
-      setReminder('set');
+      const id = await scheduleLocal('program', { title: t('freeTime.reminderTitle'), body: t('freeTime.reminderBody', { time: formatTime(next.startsAt, timezone), title: next.title }), data: tripId ? { url: `/trip/${tripId}` } : {} }, at);
+      setReminder(id ? 'set' : 'failed');
     } catch {
       setReminder('failed');
     }

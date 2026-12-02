@@ -106,6 +106,18 @@ await step('Kabul ve mesajlaşma; üçüncü kişi mesajları göremez', async (
   assert.equal(last.last_message, 'Süper!');
 });
 
+await step('Mesaj bildirimi: yalnızca sohbetin tarafı tetikler, 3 dakikada bir', async () => {
+  const notify = (who, body) => who.call('/functions/v1/notify-message', body);
+  const stranger = await signIn('stranger-notify');
+  assert.equal((await notify(stranger, { invite_id: inviteId, kind: 'message' })).status, 404, 'üçüncü kişi tetikleyemez');
+  assert.equal((await notify(ece, { invite_id: 'x', kind: 'message' })).status, 400);
+  const first = await notify(ece, { invite_id: inviteId, kind: 'message' });
+  assert.equal(first.status, 200, JSON.stringify(first.data));
+  assert.equal(typeof first.data.sent, 'number');
+  // Davet bildirimini yalnızca daveti gönderen tetikleyebilir.
+  assert.equal((await notify(mert, { invite_id: inviteId, kind: 'invite' })).data.sent, 0);
+});
+
 await step('Şikayet ve engelleme: davet iptal, sohbet ve liste kapanır', async () => {
   assert.equal((await ece.call('/rest/v1/user_reports', { reported_id: mert.id, invite_id: inviteId, reason: 'harassment' })).status, 201);
   assert.equal((await ece.call('/rest/v1/user_blocks', { blocked_id: mert.id })).status, 201);

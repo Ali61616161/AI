@@ -1625,6 +1625,24 @@
         "title": "Jak minął dzień w {{city}}?",
         "body": "Dodaj do dziennika dwie linijki i zdjęcie. Raport z podróży uzupełni się sam."
       }
+    },
+    "reservation": {
+      "checkin": {
+        "title": "Odprawa online otwarta: {{title}}",
+        "body": "Wylot {{time}}. Wybierz miejsce w aplikacji linii."
+      },
+      "leaveAirport": {
+        "title": "Czas jechać na lotnisko",
+        "body": "{{title}} wylatuje o {{time}}. Bądź na lotnisku do {{by}}."
+      },
+      "departure": {
+        "title": "Za 30 min: {{title}}",
+        "body": "Odjazd {{time}}{{from}}"
+      },
+      "checkout": {
+        "title": "Dziś wymeldowanie z hotelu",
+        "body": "{{title}} · wymeldowanie {{time}}"
+      }
     }
   },
   "referral": {
@@ -2220,5 +2238,79 @@
     "askAssistant": "Zapytaj asystenta",
     "hm": "{{h}} godz. {{m}} min",
     "m": "{{m}} min"
+  },
+  "flightActivity": {
+    "bagDrop": "Nadanie bagażu zamyka się za",
+    "boarding": "Boarding za",
+    "departure": "Wylot za",
+    "landing": "Lądowanie za",
+    "departAt": "Wylot",
+    "boardAt": "Boarding",
+    "landAt": "Przylot",
+    "gate": "Wyjście",
+    "terminal": "Terminal",
+    "belt": "Taśma bagażowa",
+    "estimated": "szac.",
+    "delayed": "opóźnienie {min} min",
+    "canceled": "Odwołany",
+    "onTime": "Punktualnie",
+    "landed": "Wylądował"
+  },
+  "notifySettings": {
+    "title": "Powiadomienia",
+    "subtitle": "Wybierz, które powiadomienia dostajesz.",
+    "groups": {
+      "urgent": "Podróż",
+      "daily": "Codzienne",
+      "other": "Inne",
+      "live": "Ekran blokady",
+      "quiet": "Godziny ciszy"
+    },
+    "items": {
+      "flights": {
+        "title": "Alerty lotów",
+        "body": "Opóźnienia, odwołania i wyjście"
+      },
+      "travel": {
+        "title": "Przypomnienia podróży",
+        "body": "Odprawa, wyjazd na lotnisko, pociągi, wymeldowanie"
+      },
+      "program": {
+        "title": "Program i spotkania",
+        "body": "15 min przed aktywnością, miejsce zbiórki, czas wracać"
+      },
+      "morning": {
+        "title": "Poranne podsumowanie",
+        "body": "Pogoda i pierwszy punkt, 07:30"
+      },
+      "journal": {
+        "title": "Przypomnienie dziennika",
+        "body": "Codziennie o 21:00"
+      },
+      "prices": {
+        "title": "Spadki cen",
+        "body": "Gdy obserwowane loty tanieją"
+      },
+      "social": {
+        "title": "Wiadomości i zaproszenia",
+        "body": "Od innych podróżnych"
+      },
+      "documents": {
+        "title": "Ważność dokumentów",
+        "body": "Przed wygaśnięciem paszportu lub wizy"
+      },
+      "liveActivity": {
+        "title": "Aktywności na żywo",
+        "body": "Następny przystanek i lot na ekranie blokady i w Dynamic Island"
+      }
+    },
+    "urgentNote": "Powiadomienia podróżne są pilne i przychodzą też w godzinach ciszy.",
+    "quiet": {
+      "title": "Godziny ciszy",
+      "body": "Codzienne i inne są wtedy wstrzymane.",
+      "from": "Od",
+      "to": "Do"
+    },
+    "systemNote": "Wszystkie powiadomienia wyłączysz też w Ustawieniach iPhone → Yola."
   }
 }

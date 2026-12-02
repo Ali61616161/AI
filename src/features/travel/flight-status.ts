@@ -7,6 +7,7 @@ import i18n from '@/i18n';
 import { formatTime } from '@/lib/format';
 import { getSupabase, isSupabaseConfigured } from '@/lib/supabase';
 import { useSessionStore } from '@/stores/session-store';
+import { presentLocal } from '@/features/notifications/schedule';
 
 export type FlightState = 'scheduled' | 'delayed' | 'boarding' | 'departed' | 'arrived' | 'canceled' | 'diverted' | 'unknown';
 
@@ -64,13 +65,12 @@ export function useFlightAlerts(flights: FlightInfo[] | undefined, timezones: Re
         if (seen.includes(sig)) continue;
         const revised = f.status.departure.revised_utc;
         const time = revised ? formatTime(revised, timezones[f.reservation_id] ?? null) : '';
-        await Notifications.scheduleNotificationAsync({
-          content:
-            f.alert === 'canceled'
-              ? { title: i18n.t('flightStatus.alertCanceledTitle'), body: i18n.t('flightStatus.alertCanceledBody', { number: f.flight_number }) }
-              : { title: i18n.t('flightStatus.alertDelayTitle'), body: i18n.t('flightStatus.alertDelayBody', { number: f.flight_number, time, min: f.status.departure.delay_min }) },
-          trigger: null,
-        });
+        await presentLocal(
+          'flights',
+          f.alert === 'canceled'
+            ? { title: i18n.t('flightStatus.alertCanceledTitle'), body: i18n.t('flightStatus.alertCanceledBody', { number: f.flight_number }) }
+            : { title: i18n.t('flightStatus.alertDelayTitle'), body: i18n.t('flightStatus.alertDelayBody', { number: f.flight_number, time, min: f.status.departure.delay_min }) },
+        );
         next.push(sig);
       }
       await AsyncStorage.setItem(SEEN_KEY, JSON.stringify(next.slice(-50)));

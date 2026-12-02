@@ -89,6 +89,7 @@ export const EXTRACTION_RESPONSE_SCHEMA = {
               baggage: { type: 'STRING', nullable: true },
               terminal: { type: 'STRING', nullable: true },
               gate: { type: 'STRING', nullable: true },
+              boarding_time: { type: 'STRING', nullable: true, description: 'Boarding pass only: boarding time as printed, local HH:MM' },
               train_number: { type: 'STRING', nullable: true },
               coach: { type: 'STRING', nullable: true },
               platform: { type: 'STRING', nullable: true },
@@ -130,6 +131,7 @@ Extract every reservation in it as structured data:
 - For hotels, start is check-in at the hotel and end is check-out at the same hotel.
 - Write city names in English and country codes as ISO 3166-1 alpha-2.
 - Copy booking references, PNRs, flight numbers and codes character by character exactly as printed. Never add, complete or guess characters. A PNR is usually 6 characters; if what is printed is shorter or longer, copy what is printed and lower the confidence.
+- Boarding passes: also copy the boarding time (local HH:MM, details.boarding_time), gate, terminal and seat exactly as printed.
 - Never invent data that is not on the document. Use null when something is missing and give low confidence when you are unsure (blurry, cut off, ambiguous).
 - The document can also be the official program or schedule of a school, class, workshop, exchange or group trip (often a table or list of days and times). Then extract every scheduled activity that has a date and a start time as its own "event" item: title = the activity as written, start/end = its times, place = the venue name, address and city when given. Meals, free time and travel to the hotel without a place are not items. Use the trip's city when the venue's city is not written.
 - If the document is neither a travel reservation nor a trip program, return document_type "other" and an empty items array.`;

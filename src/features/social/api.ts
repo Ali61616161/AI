@@ -216,8 +216,19 @@ export function useSendInvite() {
       }
       return data as string;
     },
-    onSuccess: () => queryClient.invalidateQueries({ queryKey: ['invites'] }),
+    onSuccess: (id) => {
+      queryClient.invalidateQueries({ queryKey: ['invites'] });
+      notifySocial(id, 'invite');
+    },
   });
+}
+
+/** Karşı tarafa bildirim (sunucu doğrular, kısıtlar ve tercihlere bakar); başarısızlık mesajlaşmayı etkilemez. */
+function notifySocial(inviteId: string | null | undefined, kind: 'invite' | 'message') {
+  if (!inviteId) return;
+  getSupabase()
+    .functions.invoke('notify-message', { body: { invite_id: inviteId, kind } })
+    .catch(() => undefined);
 }
 
 export function useRespondInvite() {
@@ -272,6 +283,7 @@ export function useSendMessage(inviteId: string) {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['messages', inviteId] });
       queryClient.invalidateQueries({ queryKey: ['invites'] });
+      notifySocial(inviteId, 'message');
     },
   });
 }

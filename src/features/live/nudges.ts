@@ -4,6 +4,7 @@ import * as Notifications from 'expo-notifications';
 import i18n from '@/i18n';
 
 import { nudgeAt, type DriftStop, type StopMark } from './drift-logic';
+import { scheduleLocal } from '@/features/notifications/schedule';
 
 const keyFor = (tripId: string) => `yola.liveNudges.${tripId}`;
 
@@ -33,21 +34,13 @@ async function scheduleStopNudgesNow(tripId: string, stops: DriftStop[], marks: 
       if (marks[stop.id]) continue;
       const at = nudgeAt(stop.starts_at, now);
       if (!at) continue;
-      ids.push(
-        await Notifications.scheduleNotificationAsync({
-          content: { title: i18n.t('live.nudge.title', { title: stop.title }), body: i18n.t('live.nudge.body'), data: { url } },
-          trigger: { type: Notifications.SchedulableTriggerInputTypes.DATE, date: at },
-        }),
-      );
+      const id = await scheduleLocal('program', { title: i18n.t('live.nudge.title', { title: stop.title }), body: i18n.t('live.nudge.body'), data: { url } }, at);
+      if (id) ids.push(id);
     }
   }
   if (extra && extra.at.getTime() > now) {
-    ids.push(
-      await Notifications.scheduleNotificationAsync({
-        content: { title: extra.title, body: extra.body, data: { url } },
-        trigger: { type: Notifications.SchedulableTriggerInputTypes.DATE, date: extra.at },
-      }),
-    );
+    const id = await scheduleLocal('program', { title: extra.title, body: extra.body, data: { url } }, extra.at);
+    if (id) ids.push(id);
   }
   await AsyncStorage.setItem(keyFor(tripId), JSON.stringify(ids));
 }

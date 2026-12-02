@@ -11,6 +11,7 @@ import { pickWidgetTrip } from '@/features/widget/build-widget-timeline';
 import { daysUntil, formatTime } from '@/lib/format';
 
 import { morningBriefs } from './morning-brief-logic';
+import { scheduleLocal } from '@/features/notifications/schedule';
 
 const KEY = 'yola.morningBriefs';
 /** Seyahatten en çok bu kadar gün önce kurulmaya başlar (hava tahmini zaten ~5 gün ileri). */
@@ -48,12 +49,8 @@ export function useMorningBriefs() {
           b.weather?.rain ? t('morningBrief.umbrella') : null,
           b.first ? t('morningBrief.first', { time: formatTime(b.first.startsAt, zone), title: b.first.title }) : null,
         ].filter(Boolean);
-        ids.push(
-          await Notifications.scheduleNotificationAsync({
-            content: { title: t('morningBrief.title', { city: b.city ?? city ?? '' }), body: parts.join(' '), data: { url: `/trip/${trip!.id}` } },
-            trigger: { type: Notifications.SchedulableTriggerInputTypes.DATE, date: b.at },
-          }),
-        );
+        const id = await scheduleLocal('morning', { title: t('morningBrief.title', { city: b.city ?? city ?? '' }), body: parts.join(' '), data: { url: `/trip/${trip!.id}` } }, b.at);
+        if (id) ids.push(id);
       }
       await AsyncStorage.setItem(KEY, JSON.stringify(ids));
     };

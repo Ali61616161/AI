@@ -138,6 +138,8 @@ const config: ExpoConfig = {
           [
             'expo-widgets',
             {
+              // Canlı Etkinlik push'ı: sunucu (APNs) uçuş kartını uygulama kapalıyken günceller.
+              enablePushNotifications: process.env.ENABLE_PUSH === '1',
               widgets: [
                 {
                   name: 'TodaysPlan',
