@@ -2123,6 +2123,24 @@
     "reference": "Boekingscode (optioneel)",
     "required": "Verplicht",
     "endBeforeStart": "Kan niet vóór het begin liggen",
-    "planNote": "Opgeslagen boekingen zijn vaste punten in je reis. Vraag de assistent de route eromheen aan te passen."
+    "planNote": "Opgeslagen boekingen zijn vaste punten in je reis. Vraag de assistent de route eromheen aan te passen.",
+    "picked": "Plek gevonden. Naam en adres ingevuld."
+  },
+  "freeTime": {
+    "title": "Vrije tijd",
+    "youHave": "Je hebt {{time}} vrij",
+    "noProgram": "Vandaag geen programma meer – ontdek vrij",
+    "next": "Volgende: {{time}} {{title}}",
+    "walk": "{{m}} min lopen",
+    "spare": "~{{time}} om daar te besteden",
+    "go": "Ga",
+    "tooShort": "Weinig tijd – blijf dichtbij",
+    "reminderTitle": "Tijd om terug te gaan",
+    "reminderBody": "{{time}} {{title}}. Vertrek nu.",
+    "reminderHint": "Als je op Ga tikt, herinner ik je eraan wanneer je terug moet.",
+    "reminderSet": "Terugkeerherinnering ingesteld",
+    "askAssistant": "Vraag het de assistent",
+    "hm": "{{h}} u {{m}} min",
+    "m": "{{m}} min"
   }
 }

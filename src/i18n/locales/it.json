@@ -2123,6 +2123,24 @@
     "reference": "Codice prenotazione (facoltativo)",
     "required": "Obbligatorio",
     "endBeforeStart": "Non può essere prima dell’inizio",
-    "planNote": "Le prenotazioni salvate sono punti fissi del viaggio. Chiedi all’assistente di aggiornare il percorso."
+    "planNote": "Le prenotazioni salvate sono punti fissi del viaggio. Chiedi all’assistente di aggiornare il percorso.",
+    "picked": "Luogo trovato. Nome e indirizzo compilati."
+  },
+  "freeTime": {
+    "title": "Tempo libero",
+    "youHave": "Hai {{time}} liberi",
+    "noProgram": "Niente più programma oggi: esplora liberamente",
+    "next": "Prossimo: {{time}} {{title}}",
+    "walk": "{{m}} min a piedi",
+    "spare": "~{{time}} da passare lì",
+    "go": "Vai",
+    "tooShort": "Poco tempo: resta vicino",
+    "reminderTitle": "È ora di tornare",
+    "reminderBody": "{{time}} {{title}}. Parti adesso.",
+    "reminderHint": "Quando tocchi Vai, ti ricordo quando tornare.",
+    "reminderSet": "Promemoria di rientro impostato",
+    "askAssistant": "Chiedi all’assistente",
+    "hm": "{{h}} h {{m}} min",
+    "m": "{{m}} min"
   }
 }

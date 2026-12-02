@@ -2084,6 +2084,24 @@
     "reference": "Kode pemesanan (opsional)",
     "required": "Wajib",
     "endBeforeStart": "Tidak boleh sebelum mulai",
-    "planNote": "Pemesanan yang disimpan adalah titik tetap perjalanan. Minta asisten memperbarui rute di sekitarnya."
+    "planNote": "Pemesanan yang disimpan adalah titik tetap perjalanan. Minta asisten memperbarui rute di sekitarnya.",
+    "picked": "Tempat ditemukan. Nama dan alamat terisi."
+  },
+  "freeTime": {
+    "title": "Waktu luang",
+    "youHave": "Kamu punya {{time}} luang",
+    "noProgram": "Tidak ada program lagi hari ini, jelajahi bebas",
+    "next": "Berikutnya: {{time}} {{title}}",
+    "walk": "{{m}} mnt jalan kaki",
+    "spare": "~{{time}} di sana",
+    "go": "Pergi",
+    "tooShort": "Waktunya sedikit, tetap di dekat sini",
+    "reminderTitle": "Saatnya kembali",
+    "reminderBody": "{{time}} {{title}}. Berangkat sekarang.",
+    "reminderHint": "Saat kamu ketuk Pergi, aku ingatkan kapan harus kembali.",
+    "reminderSet": "Pengingat kembali diatur",
+    "askAssistant": "Tanya asisten saja",
+    "hm": "{{h}} j {{m}} mnt",
+    "m": "{{m}} mnt"
   }
 }

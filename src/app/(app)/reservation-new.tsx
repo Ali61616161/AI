@@ -1,7 +1,8 @@
 import { useQueryClient } from '@tanstack/react-query';
 import { router, useLocalSearchParams } from 'expo-router';
-import { useState } from 'react';
-import { StyleSheet, View } from 'react-native';
+import * as Crypto from 'expo-crypto';
+import { useEffect, useRef, useState } from 'react';
+import { Pressable, StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import { Button } from '@/components/ui/button';
@@ -11,10 +12,12 @@ import { ModalHeader } from '@/components/ui/modal-header';
 import { Screen } from '@/components/ui/screen';
 import { Text } from '@/components/ui/text';
 import { TextField } from '@/components/ui/text-field';
+import { suggestPlaces, type PlaceSuggestion } from '@/features/places/api';
 import { MANUAL_TYPES, manualError, manualReservationRow, type ManualInput, type ManualType } from '@/features/trips/manual-reservation';
 import { useTrip } from '@/features/trips/queries';
 import { getSupabase } from '@/lib/supabase';
-import { Spacing } from '@/theme/tokens';
+import { Radius, Spacing } from '@/theme/tokens';
+import { useTheme } from '@/theme/use-theme';
 
 const ICONS: Record<ManualType, 'bed-outline' | 'airplane-outline' | 'train-outline' | 'bus-outline' | 'boat-outline' | 'ticket-outline' | 'ellipsis-horizontal'> = {
   hotel: 'bed-outline',
@@ -37,6 +40,26 @@ export default function ReservationNewScreen() {
   const [failed, setFailed] = useState(false);
   const [tried, setTried] = useState(false);
   const set = (patch: Partial<ManualInput>) => setV((x) => ({ ...x, ...patch }));
+  const { colors } = useTheme();
+  // Otel / etkinlik adı yazılırken Google önerileri: seçilince ad, adres ve yer kimliği dolar (haritada doğru yer).
+  const [placeId, setPlaceId] = useState<string | null>(null);
+  const [hits, setHits] = useState<PlaceSuggestion[]>([]);
+  const session = useRef(Crypto.randomUUID().replace(/-/g, ''));
+  const searchable = (v.type === 'hotel' || v.type === 'event' || v.type === 'other') && !placeId;
+  const term = v.title.trim();
+  useEffect(() => {
+    if (!searchable || term.length < 3) return;
+    let cancelled = false;
+    const timer = setTimeout(() => {
+      suggestPlaces(term, session.current, null)
+        .then((r) => !cancelled && setHits(r.slice(0, 5)))
+        .catch(() => !cancelled && setHits([]));
+    }, 350);
+    return () => {
+      cancelled = true;
+      clearTimeout(timer);
+    };
+  }, [term, searchable]);
   const problem = manualError(v);
   const travel = v.type === 'flight' || v.type === 'train' || v.type === 'bus' || v.type === 'ferry';
   // Saat dilimi: seyahatin bilinen rezervasyonlarından (yoksa telefonun).
@@ -48,7 +71,7 @@ export default function ReservationNewScreen() {
     setSaving(true);
     setFailed(false);
     try {
-      const { error } = await getSupabase().from('reservations').insert(manualReservationRow(v, tripId, zone));
+      const { error } = await getSupabase().from('reservations').insert({ ...manualReservationRow(v, tripId, zone), google_place_id: placeId });
       if (error) throw error;
       await Promise.all([queryClient.invalidateQueries({ queryKey: ['trip', tripId] }), queryClient.invalidateQueries({ queryKey: ['trips'] })]);
       router.back();
@@ -70,10 +93,43 @@ export default function ReservationNewScreen() {
       <TextField
         label={t(v.type === 'hotel' ? 'reservationNew.hotelName' : travel ? 'reservationNew.travelTitle' : 'reservationNew.name')}
         value={v.title}
-        onChangeText={(title) => set({ title })}
+        onChangeText={(title) => {
+          set({ title });
+          setPlaceId(null);
+        }}
         error={tried && problem === 'title' ? t('reservationNew.required') : undefined}
         maxLength={200}
       />
+      {searchable && term.length >= 3 && hits.length > 0 && (
+        <View style={styles.hits}>
+          {hits.map((h) => (
+            <Pressable
+              key={h.place_id}
+              accessibilityRole="button"
+              onPress={() => {
+                set({ title: h.name, address: h.detail });
+                setPlaceId(h.place_id);
+                setHits([]);
+                session.current = Crypto.randomUUID().replace(/-/g, '');
+              }}
+              style={[styles.hit, { backgroundColor: colors.surface, borderColor: colors.border }]}>
+              <Text variant="bodyStrong" numberOfLines={1}>
+                {h.name}
+              </Text>
+              {!!h.detail && (
+                <Text variant="caption" color="textMuted" numberOfLines={1}>
+                  {h.detail}
+                </Text>
+              )}
+            </Pressable>
+          ))}
+        </View>
+      )}
+      {placeId && (
+        <Text variant="caption" color="success">
+          {t('reservationNew.picked')}
+        </Text>
+      )}
       {travel ? (
         <View style={styles.row}>
           <View style={styles.flex}>
@@ -119,4 +175,6 @@ const styles = StyleSheet.create({
   types: { flexDirection: 'row', flexWrap: 'wrap', gap: Spacing.sm },
   row: { flexDirection: 'row', gap: Spacing.md },
   flex: { flex: 1 },
+  hits: { gap: Spacing.xs },
+  hit: { padding: Spacing.md, borderRadius: Radius.md, borderWidth: 1, gap: 2 },
 });

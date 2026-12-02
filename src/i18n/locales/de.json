@@ -2123,6 +2123,24 @@
     "reference": "Buchungscode (optional)",
     "required": "Pflichtfeld",
     "endBeforeStart": "Darf nicht vor dem Beginn liegen",
-    "planNote": "Gespeicherte Buchungen sind feste Punkte deiner Reise. Bitte den Assistenten, die Route darum herum anzupassen."
+    "planNote": "Gespeicherte Buchungen sind feste Punkte deiner Reise. Bitte den Assistenten, die Route darum herum anzupassen.",
+    "picked": "Ort gefunden. Name und Adresse ausgefüllt."
+  },
+  "freeTime": {
+    "title": "Freie Zeit",
+    "youHave": "Du hast {{time}} frei",
+    "noProgram": "Heute kein Programm mehr – erkunde frei",
+    "next": "Als Nächstes: {{time}} {{title}}",
+    "walk": "{{m}} Min. zu Fuß",
+    "spare": "~{{time}} vor Ort",
+    "go": "Los",
+    "tooShort": "Wenig Zeit – bleib in der Nähe",
+    "reminderTitle": "Zeit zurückzugehen",
+    "reminderBody": "{{time}} {{title}}. Geh jetzt los.",
+    "reminderHint": "Wenn du auf Los tippst, erinnere ich dich ans Zurückgehen.",
+    "reminderSet": "Rückkehr-Erinnerung gesetzt",
+    "askAssistant": "Lieber den Assistenten fragen",
+    "hm": "{{h}} Std. {{m}} Min.",
+    "m": "{{m}} Min."
   }
 }

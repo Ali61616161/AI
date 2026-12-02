@@ -288,34 +288,39 @@ Deno.serve(async (req) => {
     const plain = { intent: parsed.intent, reply: parsed.reply, suggestions: [], weather: null, plan_version_id: null, previous_version_id: null, date: today, quota: { plan: quota.plan, remaining: quota.remaining } };
 
     if (parsed.intent === 'replan_day' && parsed.dates.length && parsed.instruction) {
-      // Birden çok gün: her gün sırayla yeniden planlanır; her adımdan sonra seyahat yeniden okunur (önceki günün
-      // değişikliği ezilmesin). "Geri al" ilk değişiklikten önceki sürüme döner. Kota biterse o ana kadar yapılanlar kalır.
+      // Tek gün: o günün kalanı / tamamı ayrıntılı yeniden planlanır (eski davranış).
+      if (parsed.dates.length === 1) {
+        const res = await crisis({ message: parsed.instruction, date: parsed.dates[0], timezone: clientTz, location: input.location }, trip, profile);
+        if (!res.ok) return res;
+        return json({ ...(await res.json()), intent: 'replan_day' });
+      }
+      // Birden çok gün (tüm seyahat dahil, sınır yok): bugün listedeyse önce bugünün kalanı, sonra diğer günler tek
+      // seferde 3'er günlük parçalar halinde paralel planlanır. "Geri al" ilk değişiklikten önceki sürüme döner.
       const firstPrevious = trip.activePlan?.id ?? null;
       let current: LoadedTrip | null = trip;
-      // deno-lint-ignore no-explicit-any
-      let last: any = null;
       let changed = 0;
-      for (const date of parsed.dates) {
-        if (!current) break;
-        const res = await crisis({ message: parsed.instruction, date, timezone: clientTz, location: date === today ? input.location : null }, current, profile);
-        if (!res.ok) {
-          if (changed === 0) return res;
-          break;
+      let versionId: string | null = null;
+      if (parsed.dates.includes(today)) {
+        const res = await crisis({ message: parsed.instruction, date: today, timezone: clientTz, location: input.location }, trip, profile);
+        if (!res.ok) return res;
+        const body = await res.json();
+        if (body.plan_version_id) {
+          changed++;
+          versionId = body.plan_version_id;
         }
-        last = await res.json();
-        if (last.plan_version_id) changed++;
         current = await loadTrip(supabase, trip.id, profile);
       }
-      if (parsed.dates.length === 1) return json({ ...last, intent: 'replan_day' });
-      return json({
-        ...last,
-        intent: 'replan_day',
-        reply: changed < parsed.dates.length ? `${parsed.reply}\n(${changed}/${parsed.dates.length})` : parsed.reply,
-        remaining_days: (parsed.remaining ?? 0) + (parsed.dates.length - changed),
-        previous_version_id: changed ? firstPrevious : null,
-        days_changed: changed,
-        date: parsed.dates[0],
-      });
+      const rest = parsed.dates.filter((d) => d !== today);
+      if (rest.length && current) {
+        const res = await replanDays(current, rest, parsed.instruction, message);
+        if (!res.ok) {
+          if (changed === 0) return res;
+        } else {
+          changed += rest.length;
+          versionId = (await res.json()).plan_version_id ?? versionId;
+        }
+      }
+      return json({ ...plain, intent: 'replan_day', reply: parsed.reply, plan_version_id: versionId, previous_version_id: versionId ? firstPrevious : null, days_changed: changed, date: parsed.dates[0] });
     }
 
     if (parsed.intent === 'clear_days' && parsed.dates.length && trip.activePlan) {
@@ -348,6 +353,70 @@ Deno.serve(async (req) => {
     }
 
     return json(plain);
+  }
+
+  /**
+   * Seçili günleri (tüm seyahat olabilir) yolcunun isteğine göre tek seferde yeniden planlar: günler 3'erli parçalar
+   * halinde paralel üretilir (30 günde de süre sınırına takılmaz), sabit kalemler (rezervasyon, okul programı)
+   * korunur, diğer günler aynen kalır. Tek bir "replan" hakkı harcanır.
+   */
+  async function replanDays(trip: LoadedTrip, toPlan: string[], instruction: string, userPrompt: string): Promise<Response> {
+    if (!trip.activePlan) return error('bad_request', 400, 'trip has no plan');
+    const quota = await consumeQuota(supabase, 'replan', trip.id);
+    if (!quota.allowed) return error('quota_exceeded', 402);
+    const oldDays = trip.activePlan.days;
+    const timezones = timezonesByDate(toPlan, trip.reservations);
+    const fixed = fixedItemsByDate(toPlan, trip.reservations);
+    const current = oldDays
+      .filter((d) => toPlan.includes(d.date))
+      .map((d) => `${d.date}: ${d.plan_items.map((i) => safeText(i.title, 60)).filter(Boolean).join('; ') || '(empty)'}`)
+      .join('\n')
+      .slice(0, 4000);
+    const others = oldDays
+      .filter((d) => !toPlan.includes(d.date))
+      .flatMap((d) => d.plan_items.map((i) => safeText(i.title, 80)))
+      .filter(Boolean)
+      .slice(0, 150)
+      .join(', ');
+    const extra = [
+      `The traveler asked: "${safeText(instruction, 300)}". Re-plan these days to follow that request; keep places from the current plan only if they still fit it.`,
+      `Current plan of these days:\n${current || '(none)'}`,
+      ...(others ? [`Other days are already planned; do not repeat these places: ${others}`] : []),
+    ];
+    const parts = chunkDates(toPlan, DATES_CHUNK_DAYS);
+    let normalizedParts: ReturnType<typeof normalizeItinerary>[];
+    try {
+      normalizedParts = await Promise.all(
+        parts.map(async (part) => {
+          const note = parts.length > 1 ? [...extra, `You are planning only these days: ${part.join(', ')}. The other days are planned separately, so do not repeat the same famous sights across days.`] : extra;
+          const raw = await generateJson({
+            apiBase: Deno.env.get('GEMINI_API_BASE'),
+            apiKey: apiKey!,
+            model,
+            prompt: buildItineraryPrompt(trip.ctx, part, fixed, timezones, note),
+            responseSchema: ITINERARY_RESPONSE_SCHEMA,
+            timeoutMs: 120_000,
+          });
+          return normalizeItinerary(raw, { dates: part, fixed, timezones, currency: trip.ctx.currency });
+        }),
+      );
+    } catch (e) {
+      console.error('replan days: AI failed', e instanceof GeminiError ? e.message : String(e));
+      return error('ai_failed', 502);
+    }
+    const nearByCity = await destinationCoords(supabase, trip.destinations, trip.ctx.language);
+    const planned = (await enrichDays(toPlanPayload(normalizedParts.flatMap((n) => n.days)), { language: trip.ctx.language, nearByCity })) as PayloadDay[];
+    const plannedDates = new Set(planned.map((d) => d.date));
+    const days = [...oldDays.filter((d) => !plannedDates.has(d.date)).map(storedDayToPayload), ...planned].sort((a, b) => a.date.localeCompare(b.date));
+    const { data, error: saveError } = await supabase.rpc('save_plan_version', {
+      p_trip_id: trip.id,
+      p_reason: 'replan',
+      p_days: days,
+      p_summary: normalizedParts.find((n) => n.summary)?.summary ?? null,
+      p_user_prompt: userPrompt,
+    });
+    if (saveError) return dbError('replan days', saveError, 400);
+    return json({ plan_version_id: data });
   }
 
   // -------------------------------------------------------------------------

@@ -2123,6 +2123,24 @@
     "reference": "Rezervasyon kodu (isteğe bağlı)",
     "required": "Gerekli",
     "endBeforeStart": "Başlangıçtan önce olamaz",
-    "planNote": "Kaydedilen rezervasyonlar seyahatinde sabit noktalardır. Rotayı onlara göre güncellemesini asistana söyleyebilirsin."
+    "planNote": "Kaydedilen rezervasyonlar seyahatinde sabit noktalardır. Rotayı onlara göre güncellemesini asistana söyleyebilirsin.",
+    "picked": "Yer bulundu. Ad ve adres dolduruldu."
+  },
+  "freeTime": {
+    "title": "Boş zaman",
+    "youHave": "{{time}} boş zamanın var",
+    "noProgram": "Bugün başka program yok, gönlünce gez",
+    "next": "Sıradaki: {{time}} {{title}}",
+    "walk": "{{m}} dk yürüme",
+    "spare": "Orada ~{{time}} geçirebilirsin",
+    "go": "Git",
+    "tooShort": "Süre az, yakında kal",
+    "reminderTitle": "Dönme vakti",
+    "reminderBody": "{{time}} {{title}}. Şimdi yola çıkarsan yetişirsin.",
+    "reminderHint": "Git'e basınca, programa dönme vakti gelince hatırlatırım.",
+    "reminderSet": "Dönüş hatırlatması kuruldu",
+    "askAssistant": "Bunun yerine asistana sor",
+    "hm": "{{h}} sa {{m}} dk",
+    "m": "{{m}} dk"
   }
 }

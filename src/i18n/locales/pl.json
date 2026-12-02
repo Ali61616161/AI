@@ -2201,6 +2201,24 @@
     "reference": "Kod rezerwacji (opcjonalnie)",
     "required": "Wymagane",
     "endBeforeStart": "Nie może być przed początkiem",
-    "planNote": "Zapisane rezerwacje to stałe punkty podróży. Poproś asystenta o dopasowanie trasy."
+    "planNote": "Zapisane rezerwacje to stałe punkty podróży. Poproś asystenta o dopasowanie trasy.",
+    "picked": "Znaleziono miejsce. Nazwa i adres uzupełnione."
+  },
+  "freeTime": {
+    "title": "Czas wolny",
+    "youHave": "Masz {{time}} wolnego",
+    "noProgram": "Dziś nie ma już programu – zwiedzaj swobodnie",
+    "next": "Następnie: {{time}} {{title}}",
+    "walk": "{{m}} min pieszo",
+    "spare": "~{{time}} na miejscu",
+    "go": "Idź",
+    "tooShort": "Mało czasu – zostań w pobliżu",
+    "reminderTitle": "Czas wracać",
+    "reminderBody": "{{time}} {{title}}. Wyjdź teraz.",
+    "reminderHint": "Po dotknięciu Idź przypomnę, kiedy wracać.",
+    "reminderSet": "Ustawiono przypomnienie o powrocie",
+    "askAssistant": "Zapytaj asystenta",
+    "hm": "{{h}} godz. {{m}} min",
+    "m": "{{m}} min"
   }
 }

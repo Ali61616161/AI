@@ -11,7 +11,7 @@ import { Chip } from '@/components/ui/chip';
 import { Text } from '@/components/ui/text';
 import { hotelFor, hotelRouteParams } from '@/features/plan/hotel';
 import type { PlanDayRow, PlanItemRow } from '@/features/trips/queries';
-import { formatDayShort, formatTime, todayIsoDate } from '@/lib/format';
+import { formatDayShort, todayIsoDate } from '@/lib/format';
 import { Spacing } from '@/theme/tokens';
 import { useTheme } from '@/theme/use-theme';
 
@@ -78,13 +78,9 @@ export function SchoolCard({ tripId, days, dates, canEdit }: Props) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [tripId, signature]);
 
-  function freeTime() {
-    const now = Date.now();
-    const next = program.filter((i) => i.starts_at && Date.parse(i.starts_at) > now).sort((a, b) => a.starts_at!.localeCompare(b.starts_at!))[0];
-    const sameDay = next && new Date(next.starts_at!).toDateString() === new Date(now).toDateString();
-    const prefill = sameDay ? t('school.freeTimePrompt', { time: formatTime(next.starts_at!, next.timezone), title: next.title }) : t('school.freeTimePromptOpen');
-    router.push({ pathname: '/assistant', params: { tripId, prefill } });
-  }
+  // Boş zaman: sıradaki programa kalan süre ve o süreye sığan yakın yerler (yapay zekâ beklemeden).
+  const freeTime = () => router.push({ pathname: '/free-time', params: { tripId } });
+
 
   const filled = hasGroupInfo(info);
 

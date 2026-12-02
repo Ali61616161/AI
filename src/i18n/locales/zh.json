@@ -2084,6 +2084,24 @@
     "reference": "预订码（可选）",
     "required": "必填",
     "endBeforeStart": "不能早于开始时间",
-    "planNote": "已保存的预订是行程中的固定点。可以让助手围绕它们更新路线。"
+    "planNote": "已保存的预订是行程中的固定点。可以让助手围绕它们更新路线。",
+    "picked": "已找到地点，名称和地址已填写。"
+  },
+  "freeTime": {
+    "title": "空闲时间",
+    "youHave": "你有 {{time}} 空闲",
+    "noProgram": "今天没有其他安排，随意逛逛吧",
+    "next": "下一项：{{time}} {{title}}",
+    "walk": "步行 {{m}} 分钟",
+    "spare": "可在那里待约 {{time}}",
+    "go": "出发",
+    "tooShort": "时间不多，就在附近吧",
+    "reminderTitle": "该回去了",
+    "reminderBody": "{{time}} {{title}}。现在出发。",
+    "reminderHint": "点击“出发”后，到该回去时我会提醒你。",
+    "reminderSet": "已设置返回提醒",
+    "askAssistant": "改为询问助手",
+    "hm": "{{h}} 小时 {{m}} 分钟",
+    "m": "{{m}} 分钟"
   }
 }

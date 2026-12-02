@@ -5,8 +5,8 @@ import type { StoredDay } from './replan.ts';
 
 export type Intent = 'question' | 'replan_day' | 'clear_days' | 'update_settings' | 'other';
 
-/** Tek mesajda yeniden planlanabilecek en fazla gün (her gün ayrı yapay zekâ çağrısı). */
-export const MAX_REPLAN_DAYS = 4;
+/** Tek mesajda yeniden planlanabilecek en fazla gün (seyahatin en uzun hali; günler paralel planlanır). */
+export const MAX_REPLAN_DAYS = 30;
 
 export const BUDGETS = ['low', 'mid', 'lux'] as const;
 export const COMPANIONS = ['solo', 'couple', 'family', 'friends'] as const;

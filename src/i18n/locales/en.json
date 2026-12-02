@@ -2123,6 +2123,24 @@
     "reference": "Booking code (optional)",
     "required": "Required",
     "endBeforeStart": "Can't be before the start",
-    "planNote": "Saved bookings are fixed points in your trip. Ask the assistant to update the route around them."
+    "planNote": "Saved bookings are fixed points in your trip. Ask the assistant to update the route around them.",
+    "picked": "Place found. Name and address filled in."
+  },
+  "freeTime": {
+    "title": "Free time",
+    "youHave": "You have {{time}} free",
+    "noProgram": "No more program today — explore freely",
+    "next": "Next: {{time}} {{title}}",
+    "walk": "{{m}} min walk",
+    "spare": "~{{time}} to spend there",
+    "go": "Go",
+    "tooShort": "Not much time — stay close by",
+    "reminderTitle": "Time to head back",
+    "reminderBody": "{{time}} {{title}}. Start walking now.",
+    "reminderHint": "When you tap Go, I'll remind you when it's time to head back.",
+    "reminderSet": "Return reminder set",
+    "askAssistant": "Ask the assistant instead",
+    "hm": "{{h}} h {{m}} min",
+    "m": "{{m}} min"
   }
 }

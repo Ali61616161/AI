@@ -2123,6 +2123,24 @@
     "reference": "Code de réservation (facultatif)",
     "required": "Obligatoire",
     "endBeforeStart": "Ne peut pas précéder le début",
-    "planNote": "Les réservations enregistrées sont des points fixes du voyage. Demandez à l’assistant d’adapter l’itinéraire."
+    "planNote": "Les réservations enregistrées sont des points fixes du voyage. Demandez à l’assistant d’adapter l’itinéraire.",
+    "picked": "Lieu trouvé. Nom et adresse remplis."
+  },
+  "freeTime": {
+    "title": "Temps libre",
+    "youHave": "Vous avez {{time}} de libre",
+    "noProgram": "Plus de programme aujourd’hui : explorez librement",
+    "next": "Ensuite : {{time}} {{title}}",
+    "walk": "{{m}} min à pied",
+    "spare": "~{{time}} sur place",
+    "go": "Y aller",
+    "tooShort": "Peu de temps : restez à proximité",
+    "reminderTitle": "C’est l’heure de rentrer",
+    "reminderBody": "{{time}} {{title}}. Partez maintenant.",
+    "reminderHint": "En appuyant sur Y aller, je vous rappellerai quand rentrer.",
+    "reminderSet": "Rappel de retour activé",
+    "askAssistant": "Demander à l’assistant",
+    "hm": "{{h}} h {{m}} min",
+    "m": "{{m}} min"
   }
 }

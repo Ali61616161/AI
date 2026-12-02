@@ -2162,6 +2162,24 @@
     "reference": "Código da reserva (opcional)",
     "required": "Obrigatório",
     "endBeforeStart": "Não pode ser antes do início",
-    "planNote": "Reservas salvas são pontos fixos da viagem. Peça ao assistente para atualizar o roteiro em volta delas."
+    "planNote": "Reservas salvas são pontos fixos da viagem. Peça ao assistente para atualizar o roteiro em volta delas.",
+    "picked": "Lugar encontrado. Nome e endereço preenchidos."
+  },
+  "freeTime": {
+    "title": "Tempo livre",
+    "youHave": "Você tem {{time}} livre",
+    "noProgram": "Sem mais programa hoje: explore à vontade",
+    "next": "Próximo: {{time}} {{title}}",
+    "walk": "{{m}} min a pé",
+    "spare": "~{{time}} para ficar lá",
+    "go": "Ir",
+    "tooShort": "Pouco tempo: fique por perto",
+    "reminderTitle": "Hora de voltar",
+    "reminderBody": "{{time}} {{title}}. Saia agora.",
+    "reminderHint": "Ao tocar em Ir, aviso quando for hora de voltar.",
+    "reminderSet": "Lembrete de volta ativado",
+    "askAssistant": "Perguntar ao assistente",
+    "hm": "{{h}} h {{m}} min",
+    "m": "{{m}} min"
   }
 }
