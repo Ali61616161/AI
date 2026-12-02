@@ -1965,7 +1965,18 @@
     "alertDelayTitle": "Твой рейс задерживается",
     "alertDelayBody": "{{number}}: новое время вылета {{time}} (задержка {{min}} мин).",
     "alertCanceledTitle": "Твой рейс отменён",
-    "alertCanceledBody": "{{number}} отменён. Свяжись с авиакомпанией."
+    "alertCanceledBody": "{{number}} отменён. Свяжись с авиакомпанией.",
+    "steps": {
+      "checkIn": "Стойка регистрации",
+      "bagDrop": "Сдача багажа до",
+      "gate": "Выход",
+      "boarding": "Посадка",
+      "belt": "Лента багажа",
+      "deskUnknown": "Смотрите табло",
+      "gatePending": "Ещё не объявлен",
+      "beltPending": "На табло",
+      "estimated": "прибл."
+    }
   },
   "journal": {
     "title": "Дневник путешествия",
@@ -2254,7 +2265,11 @@
     "delayed": "задержка {min} мин",
     "canceled": "Отменён",
     "onTime": "По расписанию",
-    "landed": "Приземлился"
+    "landed": "Приземлился",
+    "checkIn": "Регистрация",
+    "deskUnknown": "Стойку смотрите на табло",
+    "gatePending": "Выход ещё не объявлен",
+    "beltPending": "Ленту покажут на табло"
   },
   "notifySettings": {
     "title": "Уведомления",

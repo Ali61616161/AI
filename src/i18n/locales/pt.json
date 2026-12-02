@@ -1927,7 +1927,18 @@
     "alertDelayTitle": "Seu voo está atrasado",
     "alertDelayBody": "{{number}}: nova partida {{time}} (atraso de {{min}} min).",
     "alertCanceledTitle": "Seu voo foi cancelado",
-    "alertCanceledBody": "{{number}} foi cancelado. Entre em contato com a companhia aérea."
+    "alertCanceledBody": "{{number}} foi cancelado. Entre em contato com a companhia aérea.",
+    "steps": {
+      "checkIn": "Balcão de check-in",
+      "bagDrop": "Despacho fecha",
+      "gate": "Portão",
+      "boarding": "Embarque",
+      "belt": "Esteira de bagagem",
+      "deskUnknown": "Confira as telas",
+      "gatePending": "Ainda não anunciado",
+      "beltPending": "Nas telas",
+      "estimated": "estim."
+    }
   },
   "journal": {
     "title": "Diário de viagem",
@@ -2215,7 +2226,11 @@
     "delayed": "{min} min de atraso",
     "canceled": "Cancelado",
     "onTime": "No horário",
-    "landed": "Pousou"
+    "landed": "Pousou",
+    "checkIn": "Check-in",
+    "deskUnknown": "Confira o balcão nas telas",
+    "gatePending": "Portão ainda não anunciado",
+    "beltPending": "A esteira aparece nas telas"
   },
   "notifySettings": {
     "title": "Notificações",

@@ -1851,7 +1851,18 @@
     "alertDelayTitle": "항공편이 지연되고 있어요",
     "alertDelayBody": "{{number}}: 새 출발 시간 {{time}} ({{min}}분 지연).",
     "alertCanceledTitle": "항공편이 취소되었어요",
-    "alertCanceledBody": "{{number}} 항공편이 취소되었어요. 항공사에 문의하세요."
+    "alertCanceledBody": "{{number}} 항공편이 취소되었어요. 항공사에 문의하세요.",
+    "steps": {
+      "checkIn": "체크인 카운터",
+      "bagDrop": "수하물 위탁 마감",
+      "gate": "탑승구",
+      "boarding": "탑승",
+      "belt": "수하물 벨트",
+      "deskUnknown": "공항 화면 확인",
+      "gatePending": "아직 미정",
+      "beltPending": "화면에 표시",
+      "estimated": "예상"
+    }
   },
   "journal": {
     "title": "여행 일기",
@@ -2137,7 +2148,11 @@
     "delayed": "{min}분 지연",
     "canceled": "취소됨",
     "onTime": "정시",
-    "landed": "착륙함"
+    "landed": "착륙함",
+    "checkIn": "체크인",
+    "deskUnknown": "카운터는 화면에서 확인",
+    "gatePending": "탑승구 아직 미정",
+    "beltPending": "벨트 번호는 화면에 표시"
   },
   "notifySettings": {
     "title": "알림",

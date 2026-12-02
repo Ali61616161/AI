@@ -2041,7 +2041,18 @@
     "alertDelayTitle": "رحلتك متأخرة",
     "alertDelayBody": "{{number}}: موعد الإقلاع الجديد {{time}} (تأخير {{min}} دقيقة).",
     "alertCanceledTitle": "تم إلغاء رحلتك",
-    "alertCanceledBody": "تم إلغاء {{number}}. تواصل مع شركة الطيران."
+    "alertCanceledBody": "تم إلغاء {{number}}. تواصل مع شركة الطيران.",
+    "steps": {
+      "checkIn": "كاونتر التسجيل",
+      "bagDrop": "إغلاق تسليم الأمتعة",
+      "gate": "البوابة",
+      "boarding": "الصعود",
+      "belt": "حزام الأمتعة",
+      "deskUnknown": "تحقق من الشاشات",
+      "gatePending": "لم يُعلن بعد",
+      "beltPending": "يظهر على الشاشات",
+      "estimated": "تقديري"
+    }
   },
   "journal": {
     "title": "يوميات الرحلة",
@@ -2332,7 +2343,11 @@
     "delayed": "تأخير {min} د",
     "canceled": "ملغاة",
     "onTime": "في الموعد",
-    "landed": "هبطت"
+    "landed": "هبطت",
+    "checkIn": "تسجيل الوصول",
+    "deskUnknown": "تحقق من الكاونتر على الشاشات",
+    "gatePending": "لم تُعلن البوابة بعد",
+    "beltPending": "رقم الحزام يظهر على الشاشات"
   },
   "notifySettings": {
     "title": "الإشعارات",

@@ -94,6 +94,10 @@ export function useSyncFlightActivity() {
       canceled: t('flightActivity.canceled'),
       onTime: t('flightActivity.onTime'),
       landed: t('flightActivity.landed'),
+      checkIn: t('flightActivity.checkIn'),
+      deskUnknown: t('flightActivity.deskUnknown'),
+      gatePending: t('flightActivity.gatePending'),
+      beltPending: t('flightActivity.beltPending'),
     };
     queue = queue
       .then(async () => {
@@ -115,6 +119,7 @@ export function useSyncFlightActivity() {
           delayMin: status?.departure.delay_min ?? 0,
           terminal: status?.departure.terminal ?? flight.terminal,
           gate: status?.departure.gate ?? flight.gate,
+          checkInDesk: status?.departure.check_in_desk ?? null,
           belt: status?.arrival.baggage_belt ?? null,
           boarding: flight.boarding,
           nowMs: Date.now(),

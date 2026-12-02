@@ -1889,7 +1889,18 @@
     "alertDelayTitle": "Ton vol est retardé",
     "alertDelayBody": "{{number}} : nouveau départ {{time}} ({{min}} min de retard).",
     "alertCanceledTitle": "Ton vol est annulé",
-    "alertCanceledBody": "{{number}} est annulé. Contacte ta compagnie aérienne."
+    "alertCanceledBody": "{{number}} est annulé. Contacte ta compagnie aérienne.",
+    "steps": {
+      "checkIn": "Comptoir",
+      "bagDrop": "Fin du dépôt bagages",
+      "gate": "Porte",
+      "boarding": "Embarquement",
+      "belt": "Tapis bagages",
+      "deskUnknown": "Vérifie les écrans",
+      "gatePending": "Pas encore annoncée",
+      "beltPending": "Sur les écrans",
+      "estimated": "estim."
+    }
   },
   "journal": {
     "title": "Journal de voyage",
@@ -2176,7 +2187,11 @@
     "delayed": "{min} min de retard",
     "canceled": "Annulé",
     "onTime": "À l’heure",
-    "landed": "Atterri"
+    "landed": "Atterri",
+    "checkIn": "Enregistrement",
+    "deskUnknown": "Vérifie le comptoir sur les écrans",
+    "gatePending": "Porte pas encore annoncée",
+    "beltPending": "Le tapis s’affiche sur les écrans"
   },
   "notifySettings": {
     "title": "Notifications",

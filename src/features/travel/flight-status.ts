@@ -11,7 +11,7 @@ import { presentLocal } from '@/features/notifications/schedule';
 
 export type FlightState = 'scheduled' | 'delayed' | 'boarding' | 'departed' | 'arrived' | 'canceled' | 'diverted' | 'unknown';
 
-export type FlightLeg = { scheduled_utc: string | null; revised_utc: string | null; delay_min: number; terminal: string | null; gate: string | null };
+export type FlightLeg = { scheduled_utc: string | null; revised_utc: string | null; delay_min: number; terminal: string | null; gate: string | null; check_in_desk?: string | null };
 
 export type FlightInfo = {
   reservation_id: string;

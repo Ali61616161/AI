@@ -1889,7 +1889,18 @@
     "alertDelayTitle": "Tu vuelo se ha retrasado",
     "alertDelayBody": "{{number}}: nueva salida {{time}} ({{min}} min de retraso).",
     "alertCanceledTitle": "Tu vuelo ha sido cancelado",
-    "alertCanceledBody": "{{number}} ha sido cancelado. Contacta con tu aerolínea."
+    "alertCanceledBody": "{{number}} ha sido cancelado. Contacta con tu aerolínea.",
+    "steps": {
+      "checkIn": "Mostrador",
+      "bagDrop": "Cierre de facturación",
+      "gate": "Puerta",
+      "boarding": "Embarque",
+      "belt": "Cinta de equipaje",
+      "deskUnknown": "Mira las pantallas",
+      "gatePending": "Aún sin anunciar",
+      "beltPending": "En las pantallas",
+      "estimated": "aprox."
+    }
   },
   "journal": {
     "title": "Diario de viaje",
@@ -2176,7 +2187,11 @@
     "delayed": "{min} min de retraso",
     "canceled": "Cancelado",
     "onTime": "A tiempo",
-    "landed": "Aterrizó"
+    "landed": "Aterrizó",
+    "checkIn": "Facturación",
+    "deskUnknown": "Mira el mostrador en las pantallas",
+    "gatePending": "Puerta aún sin anunciar",
+    "beltPending": "La cinta aparece en las pantallas"
   },
   "notifySettings": {
     "title": "Notificaciones",

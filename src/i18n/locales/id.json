@@ -1851,7 +1851,18 @@
     "alertDelayTitle": "Penerbanganmu terlambat",
     "alertDelayBody": "{{number}}: keberangkatan baru {{time}} (terlambat {{min}} menit).",
     "alertCanceledTitle": "Penerbanganmu dibatalkan",
-    "alertCanceledBody": "{{number}} dibatalkan. Hubungi maskapaimu."
+    "alertCanceledBody": "{{number}} dibatalkan. Hubungi maskapaimu.",
+    "steps": {
+      "checkIn": "Konter check-in",
+      "bagDrop": "Penyerahan bagasi tutup",
+      "gate": "Gerbang",
+      "boarding": "Boarding",
+      "belt": "Ban bagasi",
+      "deskUnknown": "Cek layar bandara",
+      "gatePending": "Belum diumumkan",
+      "beltPending": "Di layar",
+      "estimated": "perkiraan"
+    }
   },
   "journal": {
     "title": "Jurnal perjalanan",
@@ -2137,7 +2148,11 @@
     "delayed": "tertunda {min} mnt",
     "canceled": "Dibatalkan",
     "onTime": "Tepat waktu",
-    "landed": "Mendarat"
+    "landed": "Mendarat",
+    "checkIn": "Check-in",
+    "deskUnknown": "Cek konter di layar",
+    "gatePending": "Gerbang belum diumumkan",
+    "beltPending": "Nomor ban ada di layar"
   },
   "notifySettings": {
     "title": "Notifikasi",

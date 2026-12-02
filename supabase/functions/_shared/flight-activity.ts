@@ -21,6 +21,12 @@ export type FlightActivityLabels = {
   canceled: string;
   onTime: string;
   landed: string;
+  /** "Check-in" (banko satırı) */
+  checkIn: string;
+  /** Veri yoksa: "Bankoyu ekranlardan kontrol et", "Kapı henüz açıklanmadı", "Bant ekranlarda yazar". */
+  deskUnknown: string;
+  gatePending: string;
+  beltPending: string;
 };
 
 export type FlightActivityInput = {
@@ -34,6 +40,8 @@ export type FlightActivityInput = {
   delayMin: number;
   terminal: string | null;
   gate: string | null;
+  /** Check-in bankosu (yalnızca bazı havalimanlarında gelir). */
+  checkInDesk?: string | null;
   belt: string | null;
   /** Biniş kartından okunan biniş saati (kesin); yoksa kalkıştan BOARDING_BEFORE_MIN önce tahmin edilir. */
   boarding: string | null;
@@ -85,7 +93,10 @@ export function flightActivityProps(i: FlightActivityInput): FlightActivityProps
   const bagDrop = depart - BAG_DROP_BEFORE_MIN * 60_000;
   const departIso = new Date(depart).toISOString();
   const base = { title: `${i.number} · ${i.route}`, fromMs: i.nowMs };
-  const gateLine = [i.gate ? `${L.gate} ${i.gate}` : null, i.terminal ? `${L.terminal} ${i.terminal}` : null].filter(Boolean).join(' · ');
+  // Bilinmeyen bilgi uydurulmaz: yerine "ekranlardan kontrol et / henüz açıklanmadı" yazılır.
+  const terminal = i.terminal ? `${L.terminal} ${i.terminal}` : null;
+  const gateLine = [i.gate ? `${L.gate} ${i.gate}` : L.gatePending, terminal].filter(Boolean).join(' · ');
+  const deskLine = [i.checkInDesk ? `${L.checkIn} ${i.checkInDesk}` : L.deskUnknown, terminal].filter(Boolean).join(' · ');
   const delayed = i.delayMin >= 15;
   const status = delayed ? L.delayed.replace('{min}', String(i.delayMin)) : L.onTime;
   const tone = delayed ? ('warn' as const) : ('ok' as const);
@@ -94,14 +105,14 @@ export function flightActivityProps(i: FlightActivityInput): FlightActivityProps
     return { ...base, status: L.canceled, tone: 'bad', countLabel: '', targetMs: depart, line: '', detail: `${L.departAt} ${i.clock(departIso)}`, icon: 'xmark.octagon.fill' };
   }
   if (i.state === 'arrived' || i.nowMs >= arrive) {
-    return { ...base, status: L.landed, tone: 'ok', countLabel: '', targetMs: arrive, line: i.belt ? `${L.belt} ${i.belt}` : '', detail: `${L.landAt} ${i.clock(new Date(arrive).toISOString())}`, icon: 'airplane.arrival' };
+    return { ...base, status: L.landed, tone: 'ok', countLabel: '', targetMs: arrive, line: i.belt ? `${L.belt} ${i.belt}` : L.beltPending, detail: `${L.landAt} ${i.clock(new Date(arrive).toISOString())}`, icon: 'airplane.arrival' };
   }
   if (i.state === 'departed' || i.nowMs >= depart) {
     return { ...base, status, tone, countLabel: L.landing, targetMs: arrive, line: '', detail: `${L.landAt} ${i.clock(new Date(arrive).toISOString())}`, icon: 'airplane.departure' };
   }
   const detail = [`${L.departAt} ${i.clock(departIso)}`, `${L.boardAt} ${i.clock(new Date(boarding).toISOString())}${exactBoarding ? '' : '*'}`].join(' · ');
   if (i.nowMs < bagDrop) {
-    return { ...base, status, tone, countLabel: `${L.bagDrop} (${L.estimated})`, targetMs: bagDrop, line: gateLine, detail, icon: 'suitcase.fill' };
+    return { ...base, status, tone, countLabel: `${L.bagDrop} (${L.estimated})`, targetMs: bagDrop, line: deskLine, detail, icon: 'suitcase.fill' };
   }
   if (i.nowMs < boarding) {
     return { ...base, status, tone, countLabel: exactBoarding ? L.boarding : `${L.boarding} (${L.estimated})`, targetMs: boarding, line: gateLine, detail, icon: 'figure.walk' };
@@ -123,4 +134,23 @@ export function boardingIso(hhmm: string | null, departIso: string, tz: string |
   }
   const iso = localToUtcIso(`${day}T${hhmm.trim().padStart(5, '0')}`, tz);
   return Date.parse(iso) > Date.parse(departIso) ? new Date(Date.parse(iso) - 86_400_000).toISOString() : iso;
+}
+
+/** Uygulama içi uçuş adımları: her adımda gerçek veri, tahmin ya da "bilinmiyor" (null) ayrı gösterilir. */
+export type FlightStep = { key: 'checkIn' | 'bagDrop' | 'gate' | 'boarding' | 'belt'; value: string | null; estimated: boolean; done: boolean };
+
+export function flightSteps(i: Omit<FlightActivityInput, 'labels' | 'number' | 'route'>): FlightStep[] {
+  const depart = Number.isFinite(ms(i.revisedDepart)) ? ms(i.revisedDepart) : ms(i.scheduledDepart);
+  const exactBoarding = Number.isFinite(ms(i.boarding));
+  const boarding = exactBoarding ? ms(i.boarding) : depart - BOARDING_BEFORE_MIN * 60_000;
+  const bagDrop = depart - BAG_DROP_BEFORE_MIN * 60_000;
+  const departed = i.state === 'departed' || i.state === 'arrived' || i.nowMs >= depart;
+  const clock = (t: number) => i.clock(new Date(t).toISOString());
+  return [
+    { key: 'checkIn', value: i.checkInDesk ?? null, estimated: false, done: i.nowMs >= bagDrop },
+    { key: 'bagDrop', value: clock(bagDrop), estimated: true, done: i.nowMs >= bagDrop },
+    { key: 'gate', value: i.gate, estimated: false, done: departed },
+    { key: 'boarding', value: clock(boarding), estimated: !exactBoarding, done: i.nowMs >= boarding },
+    { key: 'belt', value: i.belt, estimated: false, done: false },
+  ];
 }

@@ -1851,7 +1851,18 @@
     "alertDelayTitle": "你的航班延误了",
     "alertDelayBody": "{{number}}：新起飞时间 {{time}}（延误 {{min}} 分钟）。",
     "alertCanceledTitle": "你的航班已取消",
-    "alertCanceledBody": "{{number}} 已取消。请联系航空公司。"
+    "alertCanceledBody": "{{number}} 已取消。请联系航空公司。",
+    "steps": {
+      "checkIn": "值机柜台",
+      "bagDrop": "行李托运截止",
+      "gate": "登机口",
+      "boarding": "登机",
+      "belt": "行李转盘",
+      "deskUnknown": "请看机场屏幕",
+      "gatePending": "尚未公布",
+      "beltPending": "以屏幕为准",
+      "estimated": "预计"
+    }
   },
   "journal": {
     "title": "旅行日记",
@@ -2137,7 +2148,11 @@
     "delayed": "延误 {min} 分钟",
     "canceled": "已取消",
     "onTime": "准点",
-    "landed": "已降落"
+    "landed": "已降落",
+    "checkIn": "值机",
+    "deskUnknown": "请查看屏幕上的柜台",
+    "gatePending": "登机口尚未公布",
+    "beltPending": "转盘号码以屏幕为准"
   },
   "notifySettings": {
     "title": "通知",

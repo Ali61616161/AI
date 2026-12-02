@@ -4,7 +4,7 @@ export type FlightState = 'scheduled' | 'delayed' | 'boarding' | 'departed' | 'a
 
 export type FlightStatus = {
   state: FlightState;
-  departure: { scheduled_utc: string | null; revised_utc: string | null; delay_min: number; terminal: string | null; gate: string | null };
+  departure: { scheduled_utc: string | null; revised_utc: string | null; delay_min: number; terminal: string | null; gate: string | null; check_in_desk?: string | null };
   arrival: { scheduled_utc: string | null; revised_utc: string | null; delay_min: number; terminal: string | null; gate: string | null; baggage_belt: string | null };
 };
 
@@ -85,7 +85,9 @@ export function parseFlights(data: unknown, originCode: string | null): FlightSt
   const arrival = match.arrival as Record<string, unknown> | undefined;
   let state = STATE[String(match.status)] ?? 'unknown';
   if (state === 'scheduled' && dep.delay_min >= 15) state = 'delayed';
-  return { state, departure: dep, arrival: { ...arr, baggage_belt: text(arrival?.baggageBelt) } };
+  const departure = match.departure as Record<string, unknown> | undefined;
+  // Check-in bankosu yalnızca bazı havalimanlarında gelir (ör. "112-118"); yoksa null kalır, uydurulmaz.
+  return { state, departure: { ...dep, check_in_desk: text(departure?.checkInDesk) }, arrival: { ...arr, baggage_belt: text(arrival?.baggageBelt) } };
 }
 
 export type FlightInfo = {

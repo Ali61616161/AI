@@ -1889,7 +1889,18 @@
     "alertDelayTitle": "Je vlucht heeft vertraging",
     "alertDelayBody": "{{number}}: nieuw vertrek {{time}} ({{min}} min vertraging).",
     "alertCanceledTitle": "Je vlucht is geannuleerd",
-    "alertCanceledBody": "{{number}} is geannuleerd. Neem contact op met je luchtvaartmaatschappij."
+    "alertCanceledBody": "{{number}} is geannuleerd. Neem contact op met je luchtvaartmaatschappij.",
+    "steps": {
+      "checkIn": "Incheckbalie",
+      "bagDrop": "Bagage afgeven tot",
+      "gate": "Gate",
+      "boarding": "Boarding",
+      "belt": "Bagageband",
+      "deskUnknown": "Kijk op de schermen",
+      "gatePending": "Nog niet bekend",
+      "beltPending": "Op de schermen",
+      "estimated": "ca."
+    }
   },
   "journal": {
     "title": "Reisdagboek",
@@ -2176,7 +2187,11 @@
     "delayed": "{min} min vertraging",
     "canceled": "Geannuleerd",
     "onTime": "Op tijd",
-    "landed": "Geland"
+    "landed": "Geland",
+    "checkIn": "Inchecken",
+    "deskUnknown": "Bekijk de balie op de schermen",
+    "gatePending": "Gate nog niet bekend",
+    "beltPending": "Bagageband staat op de schermen"
   },
   "notifySettings": {
     "title": "Meldingen",

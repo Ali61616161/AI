@@ -1889,7 +1889,18 @@
     "alertDelayTitle": "Dein Flug hat Verspätung",
     "alertDelayBody": "{{number}}: neuer Abflug {{time}} ({{min}} Min. Verspätung).",
     "alertCanceledTitle": "Dein Flug wurde annulliert",
-    "alertCanceledBody": "{{number}} wurde annulliert. Wende dich an die Fluggesellschaft."
+    "alertCanceledBody": "{{number}} wurde annulliert. Wende dich an die Fluggesellschaft.",
+    "steps": {
+      "checkIn": "Check-in-Schalter",
+      "bagDrop": "Gepäckabgabe schließt",
+      "gate": "Gate",
+      "boarding": "Boarding",
+      "belt": "Gepäckband",
+      "deskUnknown": "Anzeigen prüfen",
+      "gatePending": "Noch nicht bekannt",
+      "beltPending": "Auf den Anzeigen",
+      "estimated": "ca."
+    }
   },
   "journal": {
     "title": "Reisetagebuch",
@@ -2176,7 +2187,11 @@
     "delayed": "{min} Min. Verspätung",
     "canceled": "Annulliert",
     "onTime": "Pünktlich",
-    "landed": "Gelandet"
+    "landed": "Gelandet",
+    "checkIn": "Check-in",
+    "deskUnknown": "Schalter auf den Anzeigen prüfen",
+    "gatePending": "Gate noch nicht bekannt",
+    "beltPending": "Gepäckband steht auf den Anzeigen"
   },
   "notifySettings": {
     "title": "Mitteilungen",

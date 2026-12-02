@@ -1889,7 +1889,18 @@
     "alertDelayTitle": "Your flight is delayed",
     "alertDelayBody": "{{number}}: new departure {{time}} ({{min}} min delay).",
     "alertCanceledTitle": "Your flight was canceled",
-    "alertCanceledBody": "{{number}} was canceled. Contact your airline."
+    "alertCanceledBody": "{{number}} was canceled. Contact your airline.",
+    "steps": {
+      "checkIn": "Check-in desk",
+      "bagDrop": "Bag drop closes",
+      "gate": "Gate",
+      "boarding": "Boarding",
+      "belt": "Baggage belt",
+      "deskUnknown": "Check the airport screens",
+      "gatePending": "Not announced yet",
+      "beltPending": "Shown on airport screens",
+      "estimated": "est."
+    }
   },
   "journal": {
     "title": "Trip journal",
@@ -2176,7 +2187,11 @@
     "delayed": "{min} min delay",
     "canceled": "Canceled",
     "onTime": "On time",
-    "landed": "Landed"
+    "landed": "Landed",
+    "checkIn": "Check-in",
+    "deskUnknown": "Check the screens for your desk",
+    "gatePending": "Gate not announced yet",
+    "beltPending": "Belt number shown on screens"
   },
   "notifySettings": {
     "title": "Notifications",

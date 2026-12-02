@@ -27,7 +27,7 @@ Deno.test('önbellek ömrü: uzak uçuş sorgulanmaz, yaklaştıkça sıklaşır
 });
 
 const sample = [
-  { number: 'TK 1865', status: 'Expected', departure: { airport: { iata: 'ZRH' }, scheduledTime: { utc: '2026-10-26 15:30Z' }, revisedTime: { utc: '2026-10-26 16:15Z' }, terminal: '2', gate: 'A14' }, arrival: { airport: { iata: 'IST' }, scheduledTime: { utc: '2026-10-26 18:50Z' }, revisedTime: { utc: '2026-10-26 19:30Z' }, baggageBelt: '7' } },
+  { number: 'TK 1865', status: 'Expected', departure: { airport: { iata: 'ZRH' }, scheduledTime: { utc: '2026-10-26 15:30Z' }, revisedTime: { utc: '2026-10-26 16:15Z' }, terminal: '2', gate: 'A14', checkInDesk: '112-118' }, arrival: { airport: { iata: 'IST' }, scheduledTime: { utc: '2026-10-26 18:50Z' }, revisedTime: { utc: '2026-10-26 19:30Z' }, baggageBelt: '7' } },
   { number: 'TK 1865', status: 'Canceled', departure: { airport: { iata: 'IST' }, scheduledTime: { utc: '2026-10-27 05:00Z' } }, arrival: { airport: { iata: 'ZRH' } } },
 ];
 
@@ -112,4 +112,11 @@ Deno.test('gateMessage / gateToAnnounce: ilk kapı, değişiklik, terminal; kalk
   const s = { state: 'scheduled', departure: { scheduled_utc: null, revised_utc: null, delay_min: 0, terminal: null, gate: ' B12 ' }, arrival: { scheduled_utc: null, revised_utc: null, delay_min: 0, terminal: null, gate: null, baggage_belt: null } } as const;
   assertEquals(gateToAnnounce(s as never), 'B12');
   assertEquals(gateToAnnounce({ ...s, state: 'departed' } as never), null);
+});
+
+Deno.test('parseFlights: check-in bankosu varsa okunur, yoksa null', () => {
+  const withDesk = parseFlights([{ status: 'Expected', departure: { airport: { iata: 'IST' }, scheduledTime: { utc: '2026-10-26 15:30Z' }, checkInDesk: ' 112-118 ' }, arrival: {} }], 'IST')!;
+  assertEquals(withDesk.departure.check_in_desk, '112-118');
+  const none = parseFlights([{ status: 'Expected', departure: { airport: { iata: 'SZG' }, scheduledTime: { utc: '2026-10-26 15:30Z' } }, arrival: {} }], 'SZG')!;
+  assertEquals(none.departure.check_in_desk, null);
 });

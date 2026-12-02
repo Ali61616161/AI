@@ -1965,7 +1965,18 @@
     "alertDelayTitle": "Twój lot jest opóźniony",
     "alertDelayBody": "{{number}}: nowy odlot {{time}} (opóźnienie {{min}} min).",
     "alertCanceledTitle": "Twój lot został odwołany",
-    "alertCanceledBody": "Lot {{number}} został odwołany. Skontaktuj się z linią lotniczą."
+    "alertCanceledBody": "Lot {{number}} został odwołany. Skontaktuj się z linią lotniczą.",
+    "steps": {
+      "checkIn": "Stanowisko odprawy",
+      "bagDrop": "Nadanie bagażu do",
+      "gate": "Wyjście",
+      "boarding": "Boarding",
+      "belt": "Taśma bagażowa",
+      "deskUnknown": "Sprawdź ekrany",
+      "gatePending": "Jeszcze nieogłoszone",
+      "beltPending": "Na ekranach",
+      "estimated": "szac."
+    }
   },
   "journal": {
     "title": "Dziennik podróży",
@@ -2254,7 +2265,11 @@
     "delayed": "opóźnienie {min} min",
     "canceled": "Odwołany",
     "onTime": "Punktualnie",
-    "landed": "Wylądował"
+    "landed": "Wylądował",
+    "checkIn": "Odprawa",
+    "deskUnknown": "Sprawdź stanowisko na ekranach",
+    "gatePending": "Wyjście jeszcze nieogłoszone",
+    "beltPending": "Taśma będzie na ekranach"
   },
   "notifySettings": {
     "title": "Powiadomienia",

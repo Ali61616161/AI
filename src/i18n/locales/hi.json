@@ -1889,7 +1889,18 @@
     "alertDelayTitle": "आपकी फ़्लाइट लेट है",
     "alertDelayBody": "{{number}}: नया प्रस्थान {{time}} ({{min}} मिनट की देरी)।",
     "alertCanceledTitle": "आपकी फ़्लाइट रद्द हो गई",
-    "alertCanceledBody": "{{number}} रद्द हो गई। अपनी एयरलाइन से संपर्क करें।"
+    "alertCanceledBody": "{{number}} रद्द हो गई। अपनी एयरलाइन से संपर्क करें।",
+    "steps": {
+      "checkIn": "चेक-इन काउंटर",
+      "bagDrop": "बैगेज ड्रॉप बंद",
+      "gate": "गेट",
+      "boarding": "बोर्डिंग",
+      "belt": "बैगेज बेल्ट",
+      "deskUnknown": "एयरपोर्ट स्क्रीन देखें",
+      "gatePending": "अभी घोषित नहीं",
+      "beltPending": "स्क्रीन पर",
+      "estimated": "अनुमानित"
+    }
   },
   "journal": {
     "title": "यात्रा डायरी",
@@ -2176,7 +2187,11 @@
     "delayed": "{min} मिनट देरी",
     "canceled": "रद्द",
     "onTime": "समय पर",
-    "landed": "उतर गई"
+    "landed": "उतर गई",
+    "checkIn": "चेक-इन",
+    "deskUnknown": "काउंटर स्क्रीन पर देखें",
+    "gatePending": "गेट अभी घोषित नहीं",
+    "beltPending": "बेल्ट नंबर स्क्रीन पर"
   },
   "notifySettings": {
     "title": "सूचनाएँ",

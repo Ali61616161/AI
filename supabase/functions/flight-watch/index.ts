@@ -53,6 +53,7 @@ Deno.serve(async (req) => {
         delayMin: status.departure.delay_min,
         terminal: status.departure.terminal ?? (typeof details.terminal === 'string' ? details.terminal : null),
         gate: status.departure.gate ?? (typeof details.gate === 'string' ? details.gate : null),
+        checkInDesk: status.departure.check_in_desk ?? null,
         belt: status.arrival.baggage_belt,
         boarding: boardingIso(typeof details.boarding_time === 'string' ? details.boarding_time : null, scheduledDepart, r.start_timezone),
         nowMs: now,

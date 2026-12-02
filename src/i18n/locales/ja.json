@@ -1851,7 +1851,18 @@
     "alertDelayTitle": "フライトが遅延しています",
     "alertDelayBody": "{{number}}：新しい出発時刻は{{time}}（{{min}}分遅延）。",
     "alertCanceledTitle": "フライトが欠航になりました",
-    "alertCanceledBody": "{{number}}は欠航になりました。航空会社にお問い合わせください。"
+    "alertCanceledBody": "{{number}}は欠航になりました。航空会社にお問い合わせください。",
+    "steps": {
+      "checkIn": "チェックインカウンター",
+      "bagDrop": "手荷物預け締切",
+      "gate": "搭乗口",
+      "boarding": "搭乗",
+      "belt": "手荷物受取",
+      "deskUnknown": "空港の画面で確認",
+      "gatePending": "未発表",
+      "beltPending": "画面に表示",
+      "estimated": "目安"
+    }
   },
   "journal": {
     "title": "旅行日記",
@@ -2137,7 +2148,11 @@
     "delayed": "{min}分遅れ",
     "canceled": "欠航",
     "onTime": "定刻",
-    "landed": "到着済み"
+    "landed": "到着済み",
+    "checkIn": "チェックイン",
+    "deskUnknown": "カウンターは画面で確認",
+    "gatePending": "搭乗口はまだ未発表",
+    "beltPending": "受取場は画面に表示"
   },
   "notifySettings": {
     "title": "通知",
