@@ -26,14 +26,14 @@ Deno.test('apnsJwt + sendLiveActivity: ES256 imza, doğru başlıklar ve içerik
   const payload = liveActivityPayload('Flight', { a: 1 }, { event: 'update', nowMs: 2_000_000, staleMs: 3_000_000 });
   assertEquals(payload.aps['content-state'], { name: 'Flight', props: '{"a":1}' });
   let seen: { url: string; headers: Record<string, string> } | null = null;
-  const fake = (async (url: string, init: RequestInit) => {
+  const fake = ((url: string, init: RequestInit) => {
     seen = { url, headers: init.headers as Record<string, string> };
-    return new Response('{}', { status: 200 });
+    return Promise.resolve(new Response('{}', { status: 200 }));
   }) as unknown as typeof fetch;
   assertEquals(await sendLiveActivity(cfg, 'abcd1234', payload, fake), 'ok');
   assertEquals(seen!.url, 'https://apns.test/3/device/abcd1234');
   assertEquals(seen!.headers['apns-topic'], 'com.akturangroup.yola.push-type.liveactivity');
   assertEquals(seen!.headers['apns-push-type'], 'liveactivity');
-  const gone = (async () => new Response('{"reason":"BadDeviceToken"}', { status: 400 })) as unknown as typeof fetch;
+  const gone = (() => Promise.resolve(new Response('{"reason":"BadDeviceToken"}', { status: 400 }))) as unknown as typeof fetch;
   assertEquals(await sendLiveActivity(cfg, 'abcd1234', payload, gone), 'gone');
 });

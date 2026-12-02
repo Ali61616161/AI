@@ -22,6 +22,7 @@ const T: Record<Lang, Texts> = {
   id: { inviteTitle: '{name} mengajakmu bertemu', inviteBody: '{place} · Ketuk untuk membalas.', messageBody: 'Mengirimimu pesan baru.', someone: 'Seorang pelancong' },
 };
 
+// deno-lint-ignore no-control-regex
 const clean = (s: string | null | undefined, max: number) => (s ?? '').replace(/[\u0000-\u001f\u007f]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, max);
 
 export function socialMessage(language: string, kind: 'invite' | 'message', vars: { name: string | null; place?: string | null }): { title: string; body: string } {
