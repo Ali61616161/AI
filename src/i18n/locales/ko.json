@@ -348,7 +348,8 @@
     "settingsUpdated": "여행 설정이 업데이트되었어요.",
     "suggestionAsk": "내일은 뭘 할까요?",
     "suggestionChange": "다음 날을 더 저렴하고 여유롭게 바꿔 줘",
-    "askBar": "Yola에게 물어보기…"
+    "askBar": "Yola에게 물어보기…",
+    "moreDays": "{{n}}일이 더 남았어요. \"계속\"이라고 쓰면 나머지도 바꿀게요."
   },
   "ticket": {
     "title": "티켓·호텔 올리기",
@@ -2055,5 +2056,34 @@
     "body": "플랜에 {{city}} 명소가 {{n}}곳 있어요. 카드 한 장으로 입장료가 해결돼요.",
     "bodyTransport": "플랜에 {{city}} 명소가 {{n}}곳 있어요. 카드 한 장으로 입장료와 대중교통이 해결돼요.",
     "compare": "공식 사이트에서 가격 비교"
+  },
+  "reservationNew": {
+    "title": "예약 추가",
+    "short": "직접 입력",
+    "save": "저장",
+    "types": {
+      "hotel": "호텔",
+      "flight": "항공편",
+      "train": "기차",
+      "bus": "버스",
+      "ferry": "페리",
+      "event": "이벤트",
+      "other": "기타"
+    },
+    "hotelName": "호텔 이름",
+    "travelTitle": "항공편 / 열차 번호",
+    "name": "이름",
+    "from": "출발",
+    "to": "도착",
+    "address": "주소",
+    "checkIn": "체크인",
+    "checkOut": "체크아웃",
+    "start": "날짜",
+    "end": "종료 날짜",
+    "time": "시간",
+    "reference": "예약 코드 (선택)",
+    "required": "필수",
+    "endBeforeStart": "시작보다 이전일 수 없어요",
+    "planNote": "저장한 예약은 여행의 고정 일정이에요. 어시스턴트에게 경로를 맞춰 달라고 하세요."
   }
 }

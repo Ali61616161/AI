@@ -350,7 +350,8 @@
     "settingsUpdated": "Your trip settings were updated.",
     "suggestionAsk": "What are we doing tomorrow?",
     "suggestionChange": "Make the next day cheaper and more relaxed",
-    "askBar": "Ask Yola…"
+    "askBar": "Ask Yola…",
+    "moreDays": "{{n}} more days left. Write \"continue\" and I'll do them too."
   },
   "ticket": {
     "title": "Upload ticket or hotel",
@@ -2094,5 +2095,34 @@
     "body": "You have {{n}} sights in {{city}} in your plan. One card covers entry fees.",
     "bodyTransport": "You have {{n}} sights in {{city}} in your plan. One card covers entry fees and public transport.",
     "compare": "Compare prices on the official site"
+  },
+  "reservationNew": {
+    "title": "Add a booking",
+    "short": "Enter manually",
+    "save": "Save",
+    "types": {
+      "hotel": "Hotel",
+      "flight": "Flight",
+      "train": "Train",
+      "bus": "Bus",
+      "ferry": "Ferry",
+      "event": "Event",
+      "other": "Other"
+    },
+    "hotelName": "Hotel name",
+    "travelTitle": "Flight / train number",
+    "name": "Name",
+    "from": "From",
+    "to": "To",
+    "address": "Address",
+    "checkIn": "Check-in",
+    "checkOut": "Check-out",
+    "start": "Date",
+    "end": "End date",
+    "time": "Time",
+    "reference": "Booking code (optional)",
+    "required": "Required",
+    "endBeforeStart": "Can't be before the start",
+    "planNote": "Saved bookings are fixed points in your trip. Ask the assistant to update the route around them."
   }
 }

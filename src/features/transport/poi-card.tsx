@@ -1,5 +1,6 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
-import { ActivityIndicator, Pressable, StyleSheet, View } from 'react-native';
+import { Image } from 'expo-image';
+import { ActivityIndicator, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import { Text } from '@/components/ui/text';
@@ -46,6 +47,20 @@ export function PoiCard({ placeId, name, onClose }: { placeId: string; name: str
           {t('place.loadError')}
         </Text>
       )}
+      {data && data.photos.length > 0 && (
+        <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.photos}>
+          {data.photos.map((p) => (
+            <View key={p.uri}>
+              <Image source={{ uri: p.uri }} contentFit="cover" transition={150} style={[styles.photo, { backgroundColor: colors.surfaceMuted }]} accessibilityIgnoresInvertColors />
+              {p.author && (
+                <Text variant="caption" color="textMuted" numberOfLines={1} style={styles.credit}>
+                  {t('place.photoBy', { name: p.author })}
+                </Text>
+              )}
+            </View>
+          ))}
+        </ScrollView>
+      )}
       {data?.summary && (
         <Text variant="caption" color="textSecondary" numberOfLines={2}>
           {data.summary}
@@ -57,7 +72,10 @@ export function PoiCard({ placeId, name, onClose }: { placeId: string; name: str
 }
 
 const styles = StyleSheet.create({
-  card: { gap: Spacing.sm, padding: Spacing.md, borderRadius: Radius.xl, borderWidth: 1, maxHeight: 360 },
+  card: { gap: Spacing.sm, padding: Spacing.md, borderRadius: Radius.xl, borderWidth: 1, maxHeight: 460 },
+  photos: { gap: Spacing.sm },
+  photo: { width: 168, height: 112, borderRadius: Radius.md },
+  credit: { width: 168, fontSize: 10, marginTop: 2 },
   head: { flexDirection: 'row', alignItems: 'flex-start', gap: Spacing.sm },
   meta: { flexDirection: 'row', alignItems: 'center', gap: Spacing.sm, flexWrap: 'wrap' },
   flex: { flex: 1, gap: 2 },

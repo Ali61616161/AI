@@ -31,7 +31,7 @@ export function Button({ title, variant = 'primary', size = 'md', icon, loading 
   ) : (
     <View style={styles.row}>
       {icon && <Ionicons name={icon} size={size === 'sm' ? 16 : 18} color={foreground} style={icon.includes('forward') ? flip : undefined} />}
-      <Text variant={size === 'sm' ? 'caption' : 'bodyStrong'} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.8} style={{ color: foreground }}>
+      <Text variant={size === 'sm' ? 'caption' : 'bodyStrong'} numberOfLines={1} style={[styles.label, { color: foreground }]}>
         {title}
       </Text>
     </View>
@@ -65,6 +65,7 @@ export function Button({ title, variant = 'primary', size = 'md', icon, loading 
 }
 
 const styles = StyleSheet.create({
+  label: { flexShrink: 1 },
   base: {
     paddingHorizontal: Spacing.xl,
     borderRadius: Radius.pill,
@@ -73,7 +74,7 @@ const styles = StyleSheet.create({
     overflow: 'hidden',
   },
   radius: { borderRadius: Radius.pill },
-  row: { flexDirection: 'row', alignItems: 'center', gap: Spacing.sm },
+  row: { flexDirection: 'row', alignItems: 'center', gap: Spacing.sm, maxWidth: '100%' },
   shine: { position: 'absolute', top: 0, left: 0, right: 0, height: '50%', backgroundColor: 'rgba(255,255,255,0.12)' },
   glow: { shadowOpacity: 0.45, shadowRadius: 16, shadowOffset: { width: 0, height: 8 }, elevation: 6 },
 });

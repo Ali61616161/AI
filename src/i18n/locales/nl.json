@@ -350,7 +350,8 @@
     "settingsUpdated": "Je reisinstellingen zijn bijgewerkt.",
     "suggestionAsk": "Wat gaan we morgen doen?",
     "suggestionChange": "Maak de volgende dag goedkoper en rustiger",
-    "askBar": "Vraag het Yola…"
+    "askBar": "Vraag het Yola…",
+    "moreDays": "Nog {{n}} dagen. Schrijf \"ga door\" en ik doe die ook."
   },
   "ticket": {
     "title": "Ticket of hotel uploaden",
@@ -2094,5 +2095,34 @@
     "body": "Je plan heeft {{n}} bezienswaardigheden in {{city}}. Eén kaart dekt de entree.",
     "bodyTransport": "Je plan heeft {{n}} bezienswaardigheden in {{city}}. Eén kaart dekt entree en openbaar vervoer.",
     "compare": "Vergelijk prijzen op de officiële site"
+  },
+  "reservationNew": {
+    "title": "Boeking toevoegen",
+    "short": "Handmatig invoeren",
+    "save": "Opslaan",
+    "types": {
+      "hotel": "Hotel",
+      "flight": "Vlucht",
+      "train": "Trein",
+      "bus": "Bus",
+      "ferry": "Veerboot",
+      "event": "Evenement",
+      "other": "Overig"
+    },
+    "hotelName": "Hotelnaam",
+    "travelTitle": "Vlucht- / treinnummer",
+    "name": "Naam",
+    "from": "Van",
+    "to": "Naar",
+    "address": "Adres",
+    "checkIn": "Inchecken",
+    "checkOut": "Uitchecken",
+    "start": "Datum",
+    "end": "Einddatum",
+    "time": "Tijd",
+    "reference": "Boekingscode (optioneel)",
+    "required": "Verplicht",
+    "endBeforeStart": "Kan niet vóór het begin liggen",
+    "planNote": "Opgeslagen boekingen zijn vaste punten in je reis. Vraag de assistent de route eromheen aan te passen."
   }
 }

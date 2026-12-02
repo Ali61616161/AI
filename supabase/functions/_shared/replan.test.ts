@@ -119,7 +119,7 @@ Deno.test('buildCrisisPrompt: mesaj, konum, saat ve kurallar', () => {
   assertStringIncludes(prompt, '41.8983, 12.4763 (Roma)');
   assertStringIncludes(prompt, '2026-11-13 14:40 (Europe/Rome)');
   assertStringIncludes(prompt, '15:00 Trastevere yürüyüşü @ Trastevere');
-  assertStringIncludes(prompt, 'Answer in Turkish');
+  assertStringIncludes(prompt, 'if unclear, Turkish');
 });
 
 Deno.test('buildCrisisPrompt: gerçek yakın yerler varsa sadece onlardan seçtirir, yoksa eski kural', () => {

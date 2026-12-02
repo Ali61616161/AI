@@ -20,7 +20,7 @@ export function TripTools({ tripId }: { tripId: string }) {
     { key: 'packing', icon: 'briefcase-outline', href: { pathname: '/packing', params: { tripId } } },
     { key: 'visa', icon: 'document-text-outline', href: { pathname: '/visa', params: { tripId } } },
     { key: 'jetlag', icon: 'time-outline', href: { pathname: '/jetlag', params: { tripId } } },
-    { key: 'translate', icon: 'language-outline', href: '/translate' },
+    { key: 'translate', icon: 'language-outline', href: { pathname: '/translate', params: { tripId } } },
     { key: 'sos', icon: 'medkit-outline', href: '/sos' },
   ];
   return (

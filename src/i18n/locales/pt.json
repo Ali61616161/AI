@@ -352,7 +352,8 @@
     "settingsUpdated": "As configurações da sua viagem foram atualizadas.",
     "suggestionAsk": "O que vamos fazer amanhã?",
     "suggestionChange": "Deixe o próximo dia mais barato e tranquilo",
-    "askBar": "Pergunte ao Yola…"
+    "askBar": "Pergunte ao Yola…",
+    "moreDays": "Faltam mais {{n}} dias. Escreva \"continue\" e eu faço também."
   },
   "ticket": {
     "title": "Enviar passagem ou hotel",
@@ -2133,5 +2134,34 @@
     "body": "Seu plano tem {{n}} atrações em {{city}}. Um cartão cobre as entradas.",
     "bodyTransport": "Seu plano tem {{n}} atrações em {{city}}. Um cartão cobre entradas e transporte público.",
     "compare": "Compare preços no site oficial"
+  },
+  "reservationNew": {
+    "title": "Adicionar reserva",
+    "short": "Inserir manualmente",
+    "save": "Salvar",
+    "types": {
+      "hotel": "Hotel",
+      "flight": "Voo",
+      "train": "Trem",
+      "bus": "Ônibus",
+      "ferry": "Balsa",
+      "event": "Evento",
+      "other": "Outro"
+    },
+    "hotelName": "Nome do hotel",
+    "travelTitle": "Número do voo / trem",
+    "name": "Nome",
+    "from": "De",
+    "to": "Para",
+    "address": "Endereço",
+    "checkIn": "Check-in",
+    "checkOut": "Check-out",
+    "start": "Data",
+    "end": "Data final",
+    "time": "Hora",
+    "reference": "Código da reserva (opcional)",
+    "required": "Obrigatório",
+    "endBeforeStart": "Não pode ser antes do início",
+    "planNote": "Reservas salvas são pontos fixos da viagem. Peça ao assistente para atualizar o roteiro em volta delas."
   }
 }

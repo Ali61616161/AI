@@ -350,7 +350,8 @@
     "settingsUpdated": "Les réglages de ton voyage ont été mis à jour.",
     "suggestionAsk": "Que fait-on demain ?",
     "suggestionChange": "Rends le jour suivant moins cher et plus tranquille",
-    "askBar": "Demander à Yola…"
+    "askBar": "Demander à Yola…",
+    "moreDays": "Encore {{n}} jours. Écrivez « continue » et je les fais aussi."
   },
   "ticket": {
     "title": "Importer un billet ou un hôtel",
@@ -2094,5 +2095,34 @@
     "body": "Votre plan compte {{n}} visites à {{city}}. Une carte couvre les entrées.",
     "bodyTransport": "Votre plan compte {{n}} visites à {{city}}. Une carte couvre les entrées et les transports.",
     "compare": "Comparez les prix sur le site officiel"
+  },
+  "reservationNew": {
+    "title": "Ajouter une réservation",
+    "short": "Saisir à la main",
+    "save": "Enregistrer",
+    "types": {
+      "hotel": "Hôtel",
+      "flight": "Vol",
+      "train": "Train",
+      "bus": "Bus",
+      "ferry": "Ferry",
+      "event": "Événement",
+      "other": "Autre"
+    },
+    "hotelName": "Nom de l’hôtel",
+    "travelTitle": "Numéro de vol / train",
+    "name": "Nom",
+    "from": "De",
+    "to": "À",
+    "address": "Adresse",
+    "checkIn": "Arrivée",
+    "checkOut": "Départ",
+    "start": "Date",
+    "end": "Date de fin",
+    "time": "Heure",
+    "reference": "Code de réservation (facultatif)",
+    "required": "Obligatoire",
+    "endBeforeStart": "Ne peut pas précéder le début",
+    "planNote": "Les réservations enregistrées sont des points fixes du voyage. Demandez à l’assistant d’adapter l’itinéraire."
   }
 }

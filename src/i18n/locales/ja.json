@@ -348,7 +348,8 @@
     "settingsUpdated": "旅行の設定を更新しました。",
     "suggestionAsk": "明日は何をしますか？",
     "suggestionChange": "次の日をもっと安くゆったりにして",
-    "askBar": "Yolaに聞く…"
+    "askBar": "Yolaに聞く…",
+    "moreDays": "あと{{n}}日あります。「続けて」と書けば残りも変更します。"
   },
   "ticket": {
     "title": "チケット・ホテルをアップロード",
@@ -2055,5 +2056,34 @@
     "body": "プランに{{city}}の見どころが{{n}}か所あります。1枚のカードで入場料がカバーされます。",
     "bodyTransport": "プランに{{city}}の見どころが{{n}}か所あります。1枚のカードで入場料と公共交通がカバーされます。",
     "compare": "公式サイトで料金を比較"
+  },
+  "reservationNew": {
+    "title": "予約を追加",
+    "short": "手動で入力",
+    "save": "保存",
+    "types": {
+      "hotel": "ホテル",
+      "flight": "フライト",
+      "train": "電車",
+      "bus": "バス",
+      "ferry": "フェリー",
+      "event": "イベント",
+      "other": "その他"
+    },
+    "hotelName": "ホテル名",
+    "travelTitle": "便名 / 列車番号",
+    "name": "名前",
+    "from": "出発地",
+    "to": "到着地",
+    "address": "住所",
+    "checkIn": "チェックイン",
+    "checkOut": "チェックアウト",
+    "start": "日付",
+    "end": "終了日",
+    "time": "時刻",
+    "reference": "予約コード（任意）",
+    "required": "必須",
+    "endBeforeStart": "開始より前にはできません",
+    "planNote": "保存した予約は旅の固定ポイントです。アシスタントにルートの更新を頼めます。"
   }
 }

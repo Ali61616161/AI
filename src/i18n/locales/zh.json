@@ -348,7 +348,8 @@
     "settingsUpdated": "行程设置已更新。",
     "suggestionAsk": "明天做什么？",
     "suggestionChange": "把第二天安排得更省钱、更轻松",
-    "askBar": "问问 Yola…"
+    "askBar": "问问 Yola…",
+    "moreDays": "还剩 {{n}} 天。输入“继续”，我接着改。"
   },
   "ticket": {
     "title": "上传机票或酒店",
@@ -2055,5 +2056,34 @@
     "body": "你的计划中在{{city}}有 {{n}} 个景点。一张卡涵盖门票。",
     "bodyTransport": "你的计划中在{{city}}有 {{n}} 个景点。一张卡涵盖门票和公共交通。",
     "compare": "在官网比较价格"
+  },
+  "reservationNew": {
+    "title": "添加预订",
+    "short": "手动填写",
+    "save": "保存",
+    "types": {
+      "hotel": "酒店",
+      "flight": "航班",
+      "train": "火车",
+      "bus": "巴士",
+      "ferry": "渡轮",
+      "event": "活动",
+      "other": "其他"
+    },
+    "hotelName": "酒店名称",
+    "travelTitle": "航班 / 车次",
+    "name": "名称",
+    "from": "出发地",
+    "to": "目的地",
+    "address": "地址",
+    "checkIn": "入住",
+    "checkOut": "退房",
+    "start": "日期",
+    "end": "结束日期",
+    "time": "时间",
+    "reference": "预订码（可选）",
+    "required": "必填",
+    "endBeforeStart": "不能早于开始时间",
+    "planNote": "已保存的预订是行程中的固定点。可以让助手围绕它们更新路线。"
   }
 }

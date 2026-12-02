@@ -98,11 +98,22 @@ export default function TripScreen() {
     <Screen
       footer={
         readOnly ? undefined : (
-          <Button
-            title={t('trip.addDocument')}
-            variant="secondary"
-            onPress={() => router.push({ pathname: '/ticket', params: { tripId: trip.id } })}
-          />
+          <View style={styles.footerRow}>
+            <Button
+              title={t('trip.addDocument')}
+              variant="secondary"
+              icon="document-attach-outline"
+              onPress={() => router.push({ pathname: '/ticket', params: { tripId: trip.id } })}
+              style={styles.flex1}
+            />
+            <Button
+              title={t('reservationNew.short')}
+              variant="secondary"
+              icon="create-outline"
+              onPress={() => router.push({ pathname: '/reservation-new', params: { tripId: trip.id } })}
+              style={styles.flex1}
+            />
+          </View>
         )
       }>
       <TripHero
@@ -278,6 +289,8 @@ export default function TripScreen() {
 }
 
 const styles = StyleSheet.create({
+  footerRow: { flexDirection: 'row', gap: Spacing.sm },
+  flex1: { flex: 1 },
   hub: { flexDirection: 'row', gap: Spacing.sm },
   hubTile: { flex: 1, alignItems: 'center', gap: Spacing.xs, paddingVertical: Spacing.md, paddingHorizontal: Spacing.xs, borderRadius: Radius.lg, borderWidth: 1 },
   hubText: { textAlign: 'center' },

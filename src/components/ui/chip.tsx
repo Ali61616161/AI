@@ -22,7 +22,7 @@ export function Chip({ label, icon, selected = false, onPress }: Props) {
   const inner = (
     <>
       {icon && <Ionicons name={icon} size={15} color={selected ? foreground : colors.textSecondary} />}
-      <Text variant="caption" numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.8} style={{ color: foreground }}>
+      <Text variant="caption" numberOfLines={1} style={[styles.label, { color: foreground }]}>
         {label}
       </Text>
     </>
@@ -45,6 +45,7 @@ export function Chip({ label, icon, selected = false, onPress }: Props) {
 }
 
 const styles = StyleSheet.create({
+  label: { flexShrink: 1 },
   chip: {
     flexDirection: 'row',
     alignItems: 'center',

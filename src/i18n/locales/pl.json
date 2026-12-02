@@ -354,7 +354,8 @@
     "settingsUpdated": "Ustawienia twojej podróży zostały zaktualizowane.",
     "suggestionAsk": "Co robimy jutro?",
     "suggestionChange": "Zrób następny dzień tańszy i spokojniejszy",
-    "askBar": "Zapytaj Yolę…"
+    "askBar": "Zapytaj Yolę…",
+    "moreDays": "Zostało jeszcze {{n}} dni. Napisz „dalej”, a zmienię też je."
   },
   "ticket": {
     "title": "Prześlij bilet lub hotel",
@@ -2172,5 +2173,34 @@
     "body": "Masz w planie {{n}} atrakcji w {{city}}. Jedna karta obejmuje bilety wstępu.",
     "bodyTransport": "Masz w planie {{n}} atrakcji w {{city}}. Jedna karta obejmuje bilety wstępu i komunikację.",
     "compare": "Porównaj ceny na oficjalnej stronie"
+  },
+  "reservationNew": {
+    "title": "Dodaj rezerwację",
+    "short": "Wpisz ręcznie",
+    "save": "Zapisz",
+    "types": {
+      "hotel": "Hotel",
+      "flight": "Lot",
+      "train": "Pociąg",
+      "bus": "Autobus",
+      "ferry": "Prom",
+      "event": "Wydarzenie",
+      "other": "Inne"
+    },
+    "hotelName": "Nazwa hotelu",
+    "travelTitle": "Numer lotu / pociągu",
+    "name": "Nazwa",
+    "from": "Skąd",
+    "to": "Dokąd",
+    "address": "Adres",
+    "checkIn": "Zameldowanie",
+    "checkOut": "Wymeldowanie",
+    "start": "Data",
+    "end": "Data końca",
+    "time": "Godzina",
+    "reference": "Kod rezerwacji (opcjonalnie)",
+    "required": "Wymagane",
+    "endBeforeStart": "Nie może być przed początkiem",
+    "planNote": "Zapisane rezerwacje to stałe punkty podróży. Poproś asystenta o dopasowanie trasy."
   }
 }

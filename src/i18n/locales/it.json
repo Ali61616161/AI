@@ -350,7 +350,8 @@
     "settingsUpdated": "Le impostazioni del viaggio sono state aggiornate.",
     "suggestionAsk": "Cosa facciamo domani?",
     "suggestionChange": "Rendi il giorno dopo più economico e tranquillo",
-    "askBar": "Chiedi a Yola…"
+    "askBar": "Chiedi a Yola…",
+    "moreDays": "Mancano altri {{n}} giorni. Scrivi \"continua\" e faccio anche quelli."
   },
   "ticket": {
     "title": "Carica biglietto o hotel",
@@ -2094,5 +2095,34 @@
     "body": "Nel tuo piano ci sono {{n}} visite a {{city}}. Una carta copre gli ingressi.",
     "bodyTransport": "Nel tuo piano ci sono {{n}} visite a {{city}}. Una carta copre ingressi e trasporti pubblici.",
     "compare": "Confronta i prezzi sul sito ufficiale"
+  },
+  "reservationNew": {
+    "title": "Aggiungi prenotazione",
+    "short": "Inserisci a mano",
+    "save": "Salva",
+    "types": {
+      "hotel": "Hotel",
+      "flight": "Volo",
+      "train": "Treno",
+      "bus": "Autobus",
+      "ferry": "Traghetto",
+      "event": "Evento",
+      "other": "Altro"
+    },
+    "hotelName": "Nome dell’hotel",
+    "travelTitle": "Numero di volo / treno",
+    "name": "Nome",
+    "from": "Da",
+    "to": "A",
+    "address": "Indirizzo",
+    "checkIn": "Check-in",
+    "checkOut": "Check-out",
+    "start": "Data",
+    "end": "Data di fine",
+    "time": "Ora",
+    "reference": "Codice prenotazione (facoltativo)",
+    "required": "Obbligatorio",
+    "endBeforeStart": "Non può essere prima dell’inizio",
+    "planNote": "Le prenotazioni salvate sono punti fissi del viaggio. Chiedi all’assistente di aggiornare il percorso."
   }
 }

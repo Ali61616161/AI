@@ -5,7 +5,7 @@ import { buildAssistantPrompt, normalizeAssistant, tripSummaryForPrompt } from '
 const ctx = { planDates: ['2026-11-02', '2026-11-03', '2026-11-04'], today: '2026-11-02' };
 
 Deno.test('soru olduğu gibi geçer', () => {
-  assertEquals(normalizeAssistant({ intent: 'question', reply: 'Uçuşun 10:30.' }, ctx), { intent: 'question', reply: 'Uçuşun 10:30.', date: null, instruction: null, settings: null });
+  assertEquals(normalizeAssistant({ intent: 'question', reply: 'Uçuşun 10:30.' }, ctx), { intent: 'question', reply: 'Uçuşun 10:30.', date: null, dates: [], instruction: null, settings: null });
 });
 
 Deno.test('gün yeniden planı: geçerli tarih kabul edilir, geçmiş/bilinmeyen tarih other olur', () => {
@@ -40,4 +40,19 @@ Deno.test('özet ve istem: seyahat verisi ve tarihler yer alır, tırnak kaçar'
   assertEquals(prompt.includes("Selam 'dünya'"), true);
   assertEquals(prompt.includes('Turkish'), true);
   assertEquals(prompt.includes('2026-11-03, 2026-11-04'), true);
+});
+
+Deno.test('normalizeAssistant: birden çok gün ve günleri boşaltma; geçmiş/plan dışı tarihler atılır', () => {
+  const ctx = { planDates: ['2026-11-02', '2026-11-03', '2026-11-04'], today: '2026-11-03' };
+  const many = normalizeAssistant({ intent: 'replan_day', reply: 'Tamam', dates: ['2026-11-04', '2026-11-02', '2026-11-03', '2026-11-04', '2027-01-01'], instruction: 'Daha ucuz' }, ctx);
+  assertEquals([many.intent, many.dates, many.date, many.remaining], ['replan_day', ['2026-11-03', '2026-11-04'], '2026-11-03', 0]);
+  const clear = normalizeAssistant({ intent: 'clear_days', reply: 'Boşalttım', dates: ['2026-11-03', '2026-11-04'] }, ctx);
+  assertEquals([clear.intent, clear.dates], ['clear_days', ['2026-11-03', '2026-11-04']]);
+  assertEquals(normalizeAssistant({ intent: 'clear_days', reply: 'x', dates: ['2026-11-02'] }, ctx).intent, 'other', 'yalnız geçmiş gün');
+});
+
+Deno.test('buildAssistantPrompt: kullanıcının yazdığı dilde cevap, tek gün sınırı yok', () => {
+  const p = buildAssistantPrompt({ language: 'en', today: '2026-11-03', message: 'her günü boş bırak', summary: 's', planDates: ['2026-11-03'] });
+  assertEquals(p.includes('language the traveler wrote their message in'), true);
+  assertEquals(p.includes('clear_days'), true);
 });

@@ -350,7 +350,8 @@
     "settingsUpdated": "Deine Reiseeinstellungen wurden aktualisiert.",
     "suggestionAsk": "Was machen wir morgen?",
     "suggestionChange": "Mach den nächsten Tag günstiger und entspannter",
-    "askBar": "Frag Yola …"
+    "askBar": "Frag Yola …",
+    "moreDays": "Noch {{n}} Tage. Schreib „weiter“, dann mache ich sie auch."
   },
   "ticket": {
     "title": "Ticket oder Hotel hochladen",
@@ -2094,5 +2095,34 @@
     "body": "Dein Plan hat {{n}} Sehenswürdigkeiten in {{city}}. Eine Karte deckt die Eintritte ab.",
     "bodyTransport": "Dein Plan hat {{n}} Sehenswürdigkeiten in {{city}}. Eine Karte deckt Eintritte und öffentlichen Verkehr ab.",
     "compare": "Preise auf der offiziellen Seite vergleichen"
+  },
+  "reservationNew": {
+    "title": "Buchung hinzufügen",
+    "short": "Manuell eingeben",
+    "save": "Speichern",
+    "types": {
+      "hotel": "Hotel",
+      "flight": "Flug",
+      "train": "Zug",
+      "bus": "Bus",
+      "ferry": "Fähre",
+      "event": "Event",
+      "other": "Andere"
+    },
+    "hotelName": "Hotelname",
+    "travelTitle": "Flug-/Zugnummer",
+    "name": "Name",
+    "from": "Von",
+    "to": "Nach",
+    "address": "Adresse",
+    "checkIn": "Check-in",
+    "checkOut": "Check-out",
+    "start": "Datum",
+    "end": "Enddatum",
+    "time": "Uhrzeit",
+    "reference": "Buchungscode (optional)",
+    "required": "Pflichtfeld",
+    "endBeforeStart": "Darf nicht vor dem Beginn liegen",
+    "planNote": "Gespeicherte Buchungen sind feste Punkte deiner Reise. Bitte den Assistenten, die Route darum herum anzupassen."
   }
 }

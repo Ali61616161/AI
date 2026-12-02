@@ -70,7 +70,7 @@ export function DateField({ label, value, onChange, min, max, initial, error, hi
           }}
           style={styles.row}>
           <Ionicons name="calendar-outline" size={20} color={colors.primary} />
-          <Text variant="body" color={date ? 'text' : 'textMuted'} style={styles.flex} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.8}>
+          <Text variant="body" color={date ? 'text' : 'textMuted'} style={styles.flex} numberOfLines={1}>
             {date ? formatDayShort(value) : t('common.pickDate')}
           </Text>
           {optional && date && (
@@ -131,7 +131,7 @@ export function TimeField({ label, value, onChange, error, hint, optional = true
           }}
           style={styles.row}>
           <Ionicons name="time-outline" size={20} color={colors.primary} />
-          <Text variant="body" color={time ? 'text' : 'textMuted'} style={styles.flex} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.8}>
+          <Text variant="body" color={time ? 'text' : 'textMuted'} style={styles.flex} numberOfLines={1}>
             {time ? formatClock(time) : t('common.pickTime')}
           </Text>
           {optional && time && (

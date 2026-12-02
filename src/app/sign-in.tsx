@@ -123,6 +123,8 @@ export default function SignInScreen() {
     <Screen
       footer={
         <>
+          {/* Onaylar düğmenin hemen üstünde: kaydırılan içerikte kalınca alttaki sabit düğmenin arkasında kesiliyordu. */}
+          {configured && <ConsentBox value={consent} onChange={setConsent} />}
           <Button
             title={mode === 'signin' ? t('auth.signInWithPassword') : t('auth.sendCode')}
             onPress={primary}
@@ -183,7 +185,6 @@ export default function SignInScreen() {
           onSubmitEditing={signInWithPassword}
         />
       )}
-      {configured && <ConsentBox value={consent} onChange={setConsent} />}
       {configured ? (
         <View style={styles.links}>
           {mode === 'signin' && <Button title={t('auth.forgotPassword')} variant="ghost" onPress={() => switchMode('reset')} />}

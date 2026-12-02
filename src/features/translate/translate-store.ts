@@ -5,9 +5,11 @@ import { createJSONStorage, persist } from 'zustand/middleware';
 type TranslateState = {
   myLanguage: string | null;
   theirLanguage: string | null;
+  /** Karşı dil hangi ülkenin seyahatindeyken seçildi; başka ülkeye gidilince o ülkenin diline dönülür. */
+  theirFor: string | null;
   /** Dil (konuşma kodu, ör. tr-TR) → seçilen ses kimliği. */
   voices: Record<string, string>;
-  setLanguages: (mine: string, theirs: string) => void;
+  setLanguages: (mine: string, theirs: string, country?: string | null) => void;
   setVoice: (speechTag: string, identifier: string) => void;
 };
 
@@ -17,8 +19,9 @@ export const useTranslateStore = create<TranslateState>()(
     (set) => ({
       myLanguage: null,
       theirLanguage: null,
+      theirFor: null,
       voices: {},
-      setLanguages: (myLanguage, theirLanguage) => set({ myLanguage, theirLanguage }),
+      setLanguages: (myLanguage, theirLanguage, country) => set({ myLanguage, theirLanguage, theirFor: country ?? null }),
       setVoice: (speechTag, identifier) => set((s) => ({ voices: { ...s.voices, [speechTag]: identifier } })),
     }),
     {

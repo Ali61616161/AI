@@ -287,10 +287,56 @@ Deno.serve(async (req) => {
     const parsed = normalizeAssistant(raw, { planDates, today });
     const plain = { intent: parsed.intent, reply: parsed.reply, suggestions: [], weather: null, plan_version_id: null, previous_version_id: null, date: today, quota: { plan: quota.plan, remaining: quota.remaining } };
 
-    if (parsed.intent === 'replan_day' && parsed.date && parsed.instruction) {
-      const res = await crisis({ message: parsed.instruction, date: parsed.date, timezone: clientTz, location: input.location }, trip, profile);
-      if (!res.ok) return res;
-      return json({ ...(await res.json()), intent: 'replan_day' });
+    if (parsed.intent === 'replan_day' && parsed.dates.length && parsed.instruction) {
+      // Birden çok gün: her gün sırayla yeniden planlanır; her adımdan sonra seyahat yeniden okunur (önceki günün
+      // değişikliği ezilmesin). "Geri al" ilk değişiklikten önceki sürüme döner. Kota biterse o ana kadar yapılanlar kalır.
+      const firstPrevious = trip.activePlan?.id ?? null;
+      let current: LoadedTrip | null = trip;
+      // deno-lint-ignore no-explicit-any
+      let last: any = null;
+      let changed = 0;
+      for (const date of parsed.dates) {
+        if (!current) break;
+        const res = await crisis({ message: parsed.instruction, date, timezone: clientTz, location: date === today ? input.location : null }, current, profile);
+        if (!res.ok) {
+          if (changed === 0) return res;
+          break;
+        }
+        last = await res.json();
+        if (last.plan_version_id) changed++;
+        current = await loadTrip(supabase, trip.id, profile);
+      }
+      if (parsed.dates.length === 1) return json({ ...last, intent: 'replan_day' });
+      return json({
+        ...last,
+        intent: 'replan_day',
+        reply: changed < parsed.dates.length ? `${parsed.reply}\n(${changed}/${parsed.dates.length})` : parsed.reply,
+        remaining_days: (parsed.remaining ?? 0) + (parsed.dates.length - changed),
+        previous_version_id: changed ? firstPrevious : null,
+        days_changed: changed,
+        date: parsed.dates[0],
+      });
+    }
+
+    if (parsed.intent === 'clear_days' && parsed.dates.length && trip.activePlan) {
+      // Günleri boşalt: sabit kalemler (rezervasyonlar, okul programı) kalır, diğerleri çıkar. Yapay zekâ çağrısı yok.
+      const { data: canEdit } = await supabase.rpc('can_edit_trip', { p_trip_id: trip.id });
+      if (!canEdit) return json({ ...plain, intent: 'other' });
+      const wanted = new Set(parsed.dates);
+      const days = trip.activePlan.days.map((d) => {
+        const payload = storedDayToPayload(d);
+        if (!wanted.has(d.date)) return payload;
+        return { ...payload, items: payload.items.filter((i) => i.is_locked).map((item, position) => ({ ...item, position })) };
+      });
+      const { data: versionId, error: saveError } = await supabase.rpc('save_plan_version', {
+        p_trip_id: trip.id,
+        p_reason: 'manual_edit',
+        p_days: days,
+        p_summary: parsed.reply,
+        p_user_prompt: message,
+      });
+      if (saveError) return dbError('replan assistant clear', saveError, 400);
+      return json({ ...plain, intent: 'clear_days', plan_version_id: versionId, previous_version_id: trip.activePlan.id, date: parsed.dates[0], days_changed: parsed.dates.length });
     }
 
     if (parsed.intent === 'update_settings' && parsed.settings) {

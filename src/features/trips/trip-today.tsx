@@ -43,7 +43,7 @@ export function TripToday({ trip }: { trip: TripListItem }) {
 
   const tiles = [
     { key: 'wallet', icon: 'wallet' as const, label: t('wallet.title'), go: () => router.push({ pathname: '/wallet', params: { tripId: trip.id } }) },
-    { key: 'translate', icon: 'language' as const, label: t('today.quick.translate'), go: () => router.push('/translate') },
+    { key: 'translate', icon: 'language' as const, label: t('today.quick.translate'), go: () => router.push({ pathname: '/translate', params: { tripId: trip.id } }) },
     { key: 'sos', icon: 'medkit' as const, label: t('today.quick.sos'), go: () => router.push({ pathname: '/sos', params: { tripId: trip.id } }) },
     ...(Features.social ? [{ key: 'social', icon: 'people' as const, label: t('today.quick.travelers'), go: () => router.push('/social') }] : []),
   ];

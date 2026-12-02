@@ -50,6 +50,7 @@ export default function AppLayout() {
       <Stack.Screen name="wallet" options={{ presentation: 'modal' }} />
       <Stack.Screen name="group-info" options={{ presentation: 'modal' }} />
       <Stack.Screen name="identify" options={{ presentation: 'modal' }} />
+      <Stack.Screen name="reservation-new" options={{ presentation: 'modal' }} />
       <Stack.Screen name="packing" options={{ presentation: 'modal' }} />
       <Stack.Screen name="visa" options={{ presentation: 'modal' }} />
       <Stack.Screen name="jetlag" options={{ presentation: 'modal' }} />

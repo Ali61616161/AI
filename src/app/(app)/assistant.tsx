@@ -183,7 +183,7 @@ export default function AssistantScreen() {
             disabled={Boolean(a.step)}
             onPress={() => {
               if (a.key === 'addTicket') router.replace('/ticket');
-              if (a.key === 'translate') router.replace('/translate');
+              if (a.key === 'translate') router.replace(currentTrip ? { pathname: '/translate', params: { tripId: currentTrip.id } } : '/translate');
               if (a.key === 'sos') router.replace('/sos');
             }}
             style={[styles.quickItem, { backgroundColor: colors.surface, borderColor: colors.border, opacity: a.step ? 0.55 : 1 }]}>
@@ -265,6 +265,11 @@ export default function AssistantScreen() {
                         {m.undone ? t('assistant.undone') : t('assistant.planUpdated')}
                       </Text>
                     </View>
+                    {!m.undone && (m.result.remaining_days ?? 0) > 0 && (
+                      <Text variant="caption" color="textSecondary">
+                        {t('assistant.moreDays', { n: m.result.remaining_days })}
+                      </Text>
+                    )}
                     {!m.undone && (
                       <View style={styles.updatedActions}>
                         <Chip

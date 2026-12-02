@@ -240,7 +240,7 @@ ${ctx.plannedDate ? `- This is a FUTURE day (${ctx.plannedDate}), not today: pla
 - Interests: ${ctx.interests.join(', ') || 'general sightseeing'}
 
 What to do:
-- Answer in ${LANGUAGE_NAMES[ctx.language] ?? 'English'}: short, warm and concrete.
+- Answer in the language the traveler wrote their message in (if unclear, ${LANGUAGE_NAMES[ctx.language] ?? 'English'}): short, warm and concrete.
 - If the situation affects today's plan (weather, delay, closure, fatigue, budget, time gap), set change_plan true and give a new plan for the rest of today in items. Start no earlier than 15 minutes from now and keep every fixed booking reachable.
 - If it is only a question, set change_plan false and put 1-4 suggestions in items.
 - Prefer places within about 1 km or a short transit ride from the location. If it is raining or cold, prefer is_indoor places.

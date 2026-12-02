@@ -121,7 +121,7 @@ export function useCheaperDay(tripId: string) {
   });
 }
 
-export type AssistantResult = CrisisResult & { intent: 'question' | 'replan_day' | 'update_settings' | 'other'; settings_updated?: boolean };
+export type AssistantResult = CrisisResult & { intent: 'question' | 'replan_day' | 'clear_days' | 'update_settings' | 'other'; settings_updated?: boolean; days_changed?: number; remaining_days?: number };
 
 /**
  * Seyahat asistanı: seçilen seyahat hakkında soru sorulur, ayarları (bütçe, yol arkadaşı, ilgi alanları) değiştirilir ya da

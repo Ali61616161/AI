@@ -350,7 +350,8 @@
     "settingsUpdated": "Seyahat ayarların güncellendi.",
     "suggestionAsk": "Yarın ne yapıyoruz?",
     "suggestionChange": "Bir sonraki günü daha ucuz ve rahat yap",
-    "askBar": "Yola'ya sor…"
+    "askBar": "Yola'ya sor…",
+    "moreDays": "{{n}} gün daha kaldı. \"Devam et\" yaz, onları da yapayım."
   },
   "ticket": {
     "title": "Bilet veya otel yükle",
@@ -2094,5 +2095,34 @@
     "body": "Planında {{city}}'da {{n}} gezi yeri var. Tek kart giriş ücretlerini kapsıyor.",
     "bodyTransport": "Planında {{city}}'da {{n}} gezi yeri var. Tek kart giriş ücretlerini ve toplu taşımayı kapsıyor.",
     "compare": "Fiyatları resmi sitede karşılaştır"
+  },
+  "reservationNew": {
+    "title": "Rezervasyon ekle",
+    "short": "Elle ekle",
+    "save": "Kaydet",
+    "types": {
+      "hotel": "Otel",
+      "flight": "Uçuş",
+      "train": "Tren",
+      "bus": "Otobüs",
+      "ferry": "Feribot",
+      "event": "Etkinlik",
+      "other": "Diğer"
+    },
+    "hotelName": "Otel adı",
+    "travelTitle": "Uçuş / tren numarası",
+    "name": "Ad",
+    "from": "Nereden",
+    "to": "Nereye",
+    "address": "Adres",
+    "checkIn": "Giriş",
+    "checkOut": "Çıkış",
+    "start": "Tarih",
+    "end": "Bitiş tarihi",
+    "time": "Saat",
+    "reference": "Rezervasyon kodu (isteğe bağlı)",
+    "required": "Gerekli",
+    "endBeforeStart": "Başlangıçtan önce olamaz",
+    "planNote": "Kaydedilen rezervasyonlar seyahatinde sabit noktalardır. Rotayı onlara göre güncellemesini asistana söyleyebilirsin."
   }
 }

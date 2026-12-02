@@ -20,7 +20,7 @@ const get = (path) => call(`/rest/v1/${path}`, undefined, 'GET');
 const romeDate = (offset = 0) => new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Rome' }).format(new Date(Date.now() + offset * 86_400_000));
 const ask = (message) => call('/functions/v1/replan', { mode: 'assistant', trip_id: tripId, message, timezone: 'Europe/Rome' });
 async function activePlan() {
-  const { data } = await get(`plan_versions?trip_id=eq.${tripId}&is_active=eq.true&select=id,version,reason,day_plans(date,plan_items(title,starts_at))`);
+  const { data } = await get(`plan_versions?trip_id=eq.${tripId}&is_active=eq.true&select=id,version,reason,day_plans(date,plan_items(title,starts_at,is_locked))`);
   data[0].day_plans.sort((a, b) => a.date.localeCompare(b.date));
   return data[0];
 }
@@ -104,6 +104,32 @@ await step('Geçmiş gün istenirse plan değişmez; doğrudan geçmiş tarih re
   assert.equal((await activePlan()).id, before.id);
   const direct = await call('/functions/v1/replan', { mode: 'crisis', trip_id: tripId, message: 'x', date: '2020-01-01', timezone: 'Europe/Rome' });
   assert.equal(direct.status, 400);
+});
+
+await step('Birden çok gün: hepsi tek mesajla değişir, geri al ilk sürüme döner', async () => {
+  const before = await activePlan();
+  const r = await ask('COKGUN tüm seyahati rahat yap');
+  assert.equal(r.status, 200, JSON.stringify(r.data));
+  assert.equal(r.data.intent, 'replan_day');
+  assert.ok(r.data.days_changed >= 1, JSON.stringify(r.data));
+  assert.equal(r.data.previous_version_id, before.id);
+  const undo = await rpc('restore_plan_version', { p_version_id: before.id });
+  assert.ok([200, 204].includes(undo.status), JSON.stringify(undo.data));
+});
+
+await step('Günleri boşalt: sabit kalemler kalır, diğerleri çıkar, yapay zekâ kotası harcanmaz', async () => {
+  const before = await activePlan();
+  const r = await ask('BOSALT her günü boş bırak');
+  assert.equal(r.status, 200, JSON.stringify(r.data));
+  assert.equal(r.data.intent, 'clear_days');
+  assert.equal(r.data.previous_version_id, before.id);
+  const after = await activePlan();
+  assert.equal(after.reason, 'manual_edit');
+  const cleared = after.day_plans.filter((d) => d.date >= start);
+  assert.ok(cleared.length > 0);
+  for (const d of cleared) assert.ok(d.plan_items.every((i) => i.is_locked), `${d.date}: yalnız sabit kalemler kalmalı`);
+  const undo = await rpc('restore_plan_version', { p_version_id: before.id });
+  assert.ok([200, 204].includes(undo.status), JSON.stringify(undo.data));
 });
 
 await step('Başka kullanıcı bu seyahat için asistanı kullanamaz', async () => {

@@ -3,21 +3,24 @@
 import { LANGUAGE_NAMES, safeText, type TripContext } from './itinerary.ts';
 import type { StoredDay } from './replan.ts';
 
-export type Intent = 'question' | 'replan_day' | 'update_settings' | 'other';
+export type Intent = 'question' | 'replan_day' | 'clear_days' | 'update_settings' | 'other';
+
+/** Tek mesajda yeniden planlanabilecek en fazla gün (her gün ayrı yapay zekâ çağrısı). */
+export const MAX_REPLAN_DAYS = 4;
 
 export const BUDGETS = ['low', 'mid', 'lux'] as const;
 export const COMPANIONS = ['solo', 'couple', 'family', 'friends'] as const;
 
 export type AssistantSettings = { budget_tier?: (typeof BUDGETS)[number]; companion_type?: (typeof COMPANIONS)[number]; interests?: string[] };
-export type AssistantIntent = { intent: Intent; reply: string; date: string | null; instruction: string | null; settings: AssistantSettings | null };
+export type AssistantIntent = { intent: Intent; reply: string; date: string | null; dates: string[]; instruction: string | null; settings: AssistantSettings | null; /** Sınır yüzünden bu mesajda yapılamayan gün sayısı. */ remaining?: number };
 
 export const ASSISTANT_RESPONSE_SCHEMA = {
   type: 'OBJECT',
   properties: {
-    intent: { type: 'STRING', enum: ['question', 'replan_day', 'update_settings', 'other'] },
-    reply: { type: 'STRING', description: 'Answer or short confirmation for the traveler (1-4 sentences)' },
-    date: { type: 'STRING', nullable: true, description: 'YYYY-MM-DD of the day to replan (replan_day only)' },
-    instruction: { type: 'STRING', nullable: true, description: 'What the traveler wants for that day, in one clear sentence (replan_day only)' },
+    intent: { type: 'STRING', enum: ['question', 'replan_day', 'clear_days', 'update_settings', 'other'] },
+    reply: { type: 'STRING', description: 'Answer or short confirmation for the traveler (1-4 sentences), in the language the traveler wrote in' },
+    dates: { type: 'ARRAY', nullable: true, items: { type: 'STRING' }, description: 'YYYY-MM-DD days to change (replan_day and clear_days); every plannable date if they mean the whole trip' },
+    instruction: { type: 'STRING', nullable: true, description: 'What the traveler wants for those days, in one clear sentence (replan_day only)' },
     settings: {
       type: 'OBJECT',
       nullable: true,
@@ -71,17 +74,18 @@ export function buildAssistantPrompt(ctx: { language: string; today: string; mes
 Trip data (this is all you know):
 ${ctx.summary}
 
-Today's date: ${ctx.today}. Plannable dates (replan_day date must be one of these and not in the past): ${ctx.planDates.join(', ') || 'none'}.
+Today's date: ${ctx.today}. Plannable dates (dates must be among these; never in the past): ${ctx.planDates.join(', ') || 'none'}.
 
 The traveler says: "${ctx.message.replace(/"/g, "'")}"
 
 Decide the intent:
 - question: they ask something about the trip (what is planned, when is a flight, budget, how long, what to wear, ...). Answer ONLY from the trip data; if the data does not contain it, say you do not have that information. Do not invent bookings or times.
-- replan_day: they want to change the plan of a specific day (e.g. "make Tuesday more relaxed", "add a museum on day 3", "it will rain tomorrow", "cheaper dinner"). Set date to that day (pick the matching plannable date; relative words use today's date) and instruction to a clear one-sentence request. Reply with one short sentence like "On it".
+- replan_day: they want to change the plan of one or more days (e.g. "make Tuesday more relaxed", "add a museum on day 3", "it will rain tomorrow", "make the whole trip cheaper", "days 2 to 4 more museums"). Put every matching plannable date in dates (all of them for the whole trip; relative words use today's date) and instruction to a clear one-sentence request. Reply with one short sentence like "On it, updating N days".
+- clear_days: they want days emptied / left free / "no plan for now" (e.g. "leave every day free, my school has its own program", "clear Thursday"). Put the matching plannable dates in dates (all of them for the whole trip). Fixed items (bookings, school program) always stay. Reply with a short confirmation.
 - update_settings: they want to change trip preferences: budget level (low, mid, lux), who travels (solo, couple, family, friends), or interests. Fill only the changed fields in settings (interests = the full new list). Reply with a short confirmation and mention they can ask you to re-plan days to match.
 - other: anything else, for example changing trip dates (tell them to use "Change dates" on the trip screen), booking flights/hotels, or unrelated topics. Reply politely and say what you can do.
 
-Answer in ${lang}. Be short, warm and concrete.`;
+Reply in the language the traveler wrote their message in (if unclear, ${lang}). Be short, warm and concrete. Never say you can only change one day.`;
 }
 
 const isDate = (v: unknown): v is string => typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v);
@@ -90,15 +94,23 @@ const isDate = (v: unknown): v is string => typeof v === 'string' && /^\d{4}-\d{
 export function normalizeAssistant(raw: unknown, ctx: { planDates: string[]; today: string }): AssistantIntent {
   const root = (raw && typeof raw === 'object' ? raw : {}) as Record<string, unknown>;
   const reply = typeof root.reply === 'string' ? root.reply.trim().slice(0, 800) : '';
-  const base: AssistantIntent = { intent: 'other', reply, date: null, instruction: null, settings: null };
+  const base: AssistantIntent = { intent: 'other', reply, date: null, dates: [], instruction: null, settings: null };
   const intent = root.intent;
 
   if (intent === 'question') return { ...base, intent: 'question' };
 
+  // Gün listesi: yalnızca planlanabilir ve geçmemiş tarihler, tekrarsız, sıralı. Eski "date" alanı da kabul edilir.
+  const rawDates = Array.isArray(root.dates) ? root.dates : isDate(root.date) ? [root.date] : [];
+  const dates = [...new Set(rawDates.filter(isDate))].filter((d) => ctx.planDates.includes(d) && d >= ctx.today).sort();
+
   if (intent === 'replan_day') {
-    const date = isDate(root.date) ? root.date : null;
     const instruction = typeof root.instruction === 'string' ? root.instruction.trim().slice(0, 300) : '';
-    if (date && ctx.planDates.includes(date) && date >= ctx.today && instruction) return { ...base, intent: 'replan_day', date, instruction };
+    if (dates.length && instruction) return { ...base, intent: 'replan_day', date: dates[0], dates: dates.slice(0, MAX_REPLAN_DAYS), instruction, remaining: Math.max(dates.length - MAX_REPLAN_DAYS, 0) };
+    return base;
+  }
+
+  if (intent === 'clear_days') {
+    if (dates.length) return { ...base, intent: 'clear_days', date: dates[0], dates };
     return base;
   }
 

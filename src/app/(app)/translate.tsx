@@ -34,7 +34,7 @@ const TABS: { key: Tab; icon: ComponentProps<typeof Ionicons>['name'] }[] = [
 export default function TranslateScreen() {
   const { t, i18n } = useTranslation();
   const { colors } = useTheme();
-  const params = useLocalSearchParams<{ tab?: Tab }>();
+  const params = useLocalSearchParams<{ tab?: Tab; tripId?: string }>();
   const [tab, setTab] = useState<Tab>(params.tab ?? 'conversation');
   const [showVoices, setShowVoices] = useState(false);
   const online = useIsOnline();
@@ -42,13 +42,20 @@ export default function TranslateScreen() {
   const { data: trips } = useTrips();
   const store = useTranslateStore();
 
-  // Karşı tarafın dili: önce son seçim, yoksa şu anki/sıradaki seyahatin ülkesi, yoksa İngilizce.
+  // Karşı tarafın dili: açıldığı seyahatin (yoksa şu an süren, yoksa sıradaki seyahatin) ülkesinin dili. Kullanıcı aynı
+  // ülkede başka dil seçtiyse o hatırlanır; başka ülkeye geçince yeniden ülkenin diline döner.
   const today = todayIsoDate();
-  const trip = trips?.find((x) => !x.end_date || x.end_date >= today);
+  const live = trips?.filter((x) => !x.end_date || x.end_date >= today) ?? [];
+  const trip =
+    (params.tripId ? trips?.find((x) => x.id === params.tripId) : undefined) ??
+    live.find((x) => x.start_date && x.start_date <= today) ??
+    [...live].sort((a, b) => (a.start_date ?? '9999').localeCompare(b.start_date ?? '9999'))[0];
+  const country = trip?.trip_destinations[0]?.country_code?.toUpperCase() ?? null;
   const mine = store.myLanguage ?? fromAppLanguage(i18n.language);
-  const guess = languageForCountry(trip?.trip_destinations[0]?.country_code);
-  const theirs = store.theirLanguage ?? (guess && guess !== mine ? guess : mine === 'en' ? 'es' : 'en');
-  const setLanguages = (m: string, th: string) => store.setLanguages(m, th);
+  const guess = languageForCountry(country);
+  const remembered = store.theirLanguage && (!country || store.theirFor === country) ? store.theirLanguage : null;
+  const theirs = remembered ?? (guess && guess !== mine ? guess : mine === 'en' ? 'es' : 'en');
+  const setLanguages = (m: string, th: string) => store.setLanguages(m, th, country);
   const available = Boolean(session) && isSupabaseConfigured() && online;
 
   return (

@@ -348,7 +348,8 @@
     "settingsUpdated": "Pengaturan perjalananmu telah diperbarui.",
     "suggestionAsk": "Besok kita ngapain?",
     "suggestionChange": "Buat hari berikutnya lebih murah dan santai",
-    "askBar": "Tanya Yola…"
+    "askBar": "Tanya Yola…",
+    "moreDays": "Masih ada {{n}} hari lagi. Tulis \"lanjut\" dan saya ubah juga."
   },
   "ticket": {
     "title": "Unggah tiket atau hotel",
@@ -2055,5 +2056,34 @@
     "body": "Rencanamu punya {{n}} tempat wisata di {{city}}. Satu kartu mencakup tiket masuk.",
     "bodyTransport": "Rencanamu punya {{n}} tempat wisata di {{city}}. Satu kartu mencakup tiket masuk dan transportasi umum.",
     "compare": "Bandingkan harga di situs resmi"
+  },
+  "reservationNew": {
+    "title": "Tambah pemesanan",
+    "short": "Isi manual",
+    "save": "Simpan",
+    "types": {
+      "hotel": "Hotel",
+      "flight": "Penerbangan",
+      "train": "Kereta",
+      "bus": "Bus",
+      "ferry": "Feri",
+      "event": "Acara",
+      "other": "Lainnya"
+    },
+    "hotelName": "Nama hotel",
+    "travelTitle": "Nomor penerbangan / kereta",
+    "name": "Nama",
+    "from": "Dari",
+    "to": "Ke",
+    "address": "Alamat",
+    "checkIn": "Check-in",
+    "checkOut": "Check-out",
+    "start": "Tanggal",
+    "end": "Tanggal selesai",
+    "time": "Waktu",
+    "reference": "Kode pemesanan (opsional)",
+    "required": "Wajib",
+    "endBeforeStart": "Tidak boleh sebelum mulai",
+    "planNote": "Pemesanan yang disimpan adalah titik tetap perjalanan. Minta asisten memperbarui rute di sekitarnya."
   }
 }
