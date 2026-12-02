@@ -1,0 +1,53 @@
+# Push bildirimi testi: bir hesabın telefonlarına deneme bildirimi gönderir ve Expo'nun teslim makbuzunu okur
+# (Apple anahtarı eksikse makbuzda "InvalidCredentials" görünür). E-posta yazdırılmaz.
+# Elle çalışır (Actions → Push testi → Run). Gerekli sırlar: SUPABASE_ACCESS_TOKEN, SUPABASE_PROJECT_REF.
+name: Push testi
+
+on:
+  workflow_dispatch:
+    inputs:
+      email:
+        description: Bildirimin gideceği hesabın e-postası (boşsa yalnız kayıtlı cihaz sayısı)
+        required: false
+
+permissions:
+  contents: read
+
+jobs:
+  push:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Gönder ve doğrula
+        env:
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+          SUPABASE_PROJECT_REF: ${{ secrets.SUPABASE_PROJECT_REF }}
+        run: |
+          set -u
+          EMAIL=$(jq -r '.inputs.email // ""' "$GITHUB_EVENT_PATH" | tr -d '[:space:]' | tr '[:upper:]' '[:lower:]')
+          [ -n "$EMAIL" ] && echo "::add-mask::$EMAIL"
+          ref=$(printf '%s' "$SUPABASE_PROJECT_REF" | tr -d '[:space:]')
+          token=$(printf '%s' "$SUPABASE_ACCESS_TOKEN" | tr -d '[:space:]')
+          echo "::add-mask::$token"
+          sum() { echo "$1" | tee -a "$GITHUB_STEP_SUMMARY"; }
+          sql() { curl -sSf -X POST -H "Authorization: Bearer $token" -H 'Content-Type: application/json' \
+            "https://api.supabase.com/v1/projects/$ref/database/query" -d "$(jq -n --arg q "$1" '{query: $q}')"; }
+
+          sum "### Kayıtlı cihazlar"
+          sum "- Toplam push kaydı: $(sql "select count(*) as n from public.push_tokens" | jq -r '.[0].n') (iOS: $(sql "select count(*) as n from public.push_tokens where platform = 'ios'" | jq -r '.[0].n'))"
+          [ -z "$EMAIL" ] && exit 0
+          printf '%s' "$EMAIL" | grep -Eq '^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$' || { sum "- ❌ Geçersiz e-posta"; exit 1; }
+          tokens=$(sql "select t.token from public.push_tokens t join auth.users u on u.id = t.user_id where lower(u.email) = '$EMAIL'" | jq -r '.[].token')
+          if [ -z "$tokens" ]; then
+            sum "- ❌ Bu hesapta kayıtlı cihaz yok: uygulamada bildirim izni verilip giriş yapılmalı (TestFlight 66+)."
+            exit 1
+          fi
+          sum "- Bu hesapta $(echo "$tokens" | wc -l | tr -d ' ') cihaz var"
+          body=$(echo "$tokens" | jq -R . | jq -s 'map({to: ., title: "Yola", body: "Deneme bildirimi: push çalışıyor ✅", sound: "default", priority: "high", data: {url: "/price-watch"}})')
+          send=$(curl -sS -X POST https://exp.host/--/api/v2/push/send -H 'content-type: application/json' -H 'accept: application/json' -d "$body")
+          echo "$send" | jq -r '.data[] | "- Gönderim: \(.status) \(.message // "") \(.details.error // "")"' | tee -a "$GITHUB_STEP_SUMMARY"
+          ids=$(echo "$send" | jq -c '[.data[] | select(.id) | .id]')
+          [ "$ids" = "[]" ] && exit 1
+          sleep 20
+          receipts=$(curl -sS -X POST https://exp.host/--/api/v2/push/getReceipts -H 'content-type: application/json' -d "$(jq -n --argjson ids "$ids" '{ids: $ids}')")
+          echo "$receipts" | jq -r '.data | to_entries[] | "- Teslim makbuzu: \(.value.status) \(.value.message // "") \(.value.details.error // "")"' | tee -a "$GITHUB_STEP_SUMMARY"
+          echo "$receipts" | jq -e '[.data[] | select(.status == "error")] | length == 0' > /dev/null
