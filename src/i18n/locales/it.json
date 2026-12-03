@@ -1935,7 +1935,19 @@
       "5": "Scrivi una frase su come è stata la giornata."
     },
     "placesTitle": "Luoghi visitati oggi",
-    "statsPlaces": "luoghi: {{places}}"
+    "statsPlaces": "luoghi: {{places}}",
+    "dayN": "Giorno {{n}}",
+    "today": "Oggi",
+    "saving": "Salvataggio…",
+    "tapToWrite": "Tocca per scrivere di questo giorno",
+    "noNote": "Umore e foto aggiunti",
+    "moodQuestion": "Come ti sei sentito?",
+    "anotherPrompt": "Un'altra domanda",
+    "takePhoto": "Fotocamera",
+    "gallery": "Galleria",
+    "photosTitle": "Foto {{n}}/{{max}}",
+    "overview": "{{written}} giorni scritti su {{total}}",
+    "overviewStats": "{{photos}} foto · {{places}} luoghi"
   },
   "esim": {
     "title": "Dati mobili (eSIM)",

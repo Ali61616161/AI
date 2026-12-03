@@ -2,15 +2,16 @@
 
 export const JOURNAL_MOODS = ['amazing', 'good', 'ok', 'tired', 'bad'] as const;
 export type JournalMood = (typeof JOURNAL_MOODS)[number];
-export const MOOD_ICONS: Record<JournalMood, 'happy' | 'happy-outline' | 'remove-circle-outline' | 'moon-outline' | 'sad-outline'> = {
-  amazing: 'happy',
-  good: 'happy-outline',
-  ok: 'remove-circle-outline',
-  tired: 'moon-outline',
-  bad: 'sad-outline',
+/** Ruh hâli emojileri (veritabanındaki değerler aynı kalır; yalnızca görünüm). */
+export const MOOD_EMOJI: Record<JournalMood, string> = {
+  amazing: '🤩',
+  good: '😊',
+  ok: '😐',
+  tired: '😴',
+  bad: '😞',
 };
 
-export const MAX_PHOTOS = 4;
+export const MAX_PHOTOS = 8;
 export const MAX_NOTE = 2000;
 export const MAX_PLACES = 6;
 export const PROMPT_COUNT = 6;
@@ -64,3 +65,12 @@ export function journalStats(entries: JournalEntry[]): { days: number; photos: n
 
 /** Kayıt boşsa (not, ruh hali ve fotoğraf yok) silinmesi gerekir. */
 export const isEmptyEntry = (e: { note: string; mood: JournalMood | null; photos: string[]; places?: string[] }) => e.note.trim() === '' && e.mood === null && e.photos.length === 0 && (e.places?.length ?? 0) === 0;
+
+/** Seyahatin kaçıncı günü (1'den başlar); başlangıç bilinmiyorsa null. */
+export function dayNumber(start: string | null, date: string): number | null {
+  if (!start || date < start) return null;
+  return Math.round((Date.parse(`${date}T00:00:00Z`) - Date.parse(`${start}T00:00:00Z`)) / 86_400_000) + 1;
+}
+
+/** Bir sonraki yazma ipucu (döngüsel): "Başka bir soru" düğmesi için. */
+export const nextPrompt = (i: number) => (i + 1) % PROMPT_COUNT;

@@ -12,7 +12,7 @@ import { Radius, Spacing } from '@/theme/tokens';
 import { useTheme } from '@/theme/use-theme';
 
 import { usePhotoUrls, useJournal } from './api';
-import { journalStats, MOOD_ICONS } from './logic';
+import { journalStats, MOOD_EMOJI } from './logic';
 
 /** Seyahat özetindeki anılar: gün gün not, ruh hali ve fotoğraflar (salt okunur); düzenleme günlük ekranında. */
 export function JournalSummary({ tripId }: { tripId: string }) {
@@ -40,7 +40,7 @@ export function JournalSummary({ tripId }: { tripId: string }) {
       {(entries ?? []).map((e, i) => (
         <View key={e.id} style={styles.entry}>
           <View style={styles.row}>
-            {e.mood && <Ionicons name={MOOD_ICONS[e.mood]} size={18} color={colors.primary} />}
+            {e.mood && <Text style={styles.emoji}>{MOOD_EMOJI[e.mood]}</Text>}
             <Text variant="bodyStrong">{formatDayShort(e.entry_date)}</Text>
           </View>
           {e.note ? <Text variant="body">{notes[i] ?? e.note}</Text> : null}
@@ -78,6 +78,7 @@ export function JournalSummary({ tripId }: { tripId: string }) {
 }
 
 const styles = StyleSheet.create({
+  emoji: { fontSize: 18, lineHeight: 22 },
   box: { gap: Spacing.md, padding: Spacing.lg, borderRadius: Radius.lg, borderWidth: 1 },
   row: { flexDirection: 'row', alignItems: 'center', gap: Spacing.sm },
   flex: { flex: 1 },

@@ -1897,7 +1897,19 @@
       "5": "오늘 하루가 어땠는지 한 문장으로 적어 보세요."
     },
     "placesTitle": "오늘 다녀온 곳",
-    "statsPlaces": "장소: {{places}}"
+    "statsPlaces": "장소: {{places}}",
+    "dayN": "{{n}}일차",
+    "today": "오늘",
+    "saving": "저장 중…",
+    "tapToWrite": "탭하여 이 날을 기록하세요",
+    "noNote": "기분과 사진이 추가됨",
+    "moodQuestion": "기분이 어땠나요?",
+    "anotherPrompt": "다른 질문",
+    "takePhoto": "카메라",
+    "gallery": "갤러리",
+    "photosTitle": "사진 {{n}}/{{max}}",
+    "overview": "{{total}}일 중 {{written}}일 작성",
+    "overviewStats": "사진 {{photos}}장 · 장소 {{places}}곳"
   },
   "esim": {
     "title": "모바일 데이터 (eSIM)",

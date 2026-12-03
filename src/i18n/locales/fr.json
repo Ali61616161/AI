@@ -1935,7 +1935,19 @@
       "5": "Écris une phrase sur ce que cette journée t'a fait ressentir."
     },
     "placesTitle": "Lieux visités aujourd'hui",
-    "statsPlaces": "lieux : {{places}}"
+    "statsPlaces": "lieux : {{places}}",
+    "dayN": "Jour {{n}}",
+    "today": "Aujourd'hui",
+    "saving": "Enregistrement…",
+    "tapToWrite": "Touchez pour écrire sur cette journée",
+    "noNote": "Humeur et photos ajoutées",
+    "moodQuestion": "Comment vous êtes-vous senti ?",
+    "anotherPrompt": "Une autre question",
+    "takePhoto": "Appareil photo",
+    "gallery": "Galerie",
+    "photosTitle": "Photos {{n}}/{{max}}",
+    "overview": "{{written}} jours écrits sur {{total}}",
+    "overviewStats": "{{photos}} photos · {{places}} lieux"
   },
   "esim": {
     "title": "Données mobiles (eSIM)",

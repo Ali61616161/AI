@@ -1935,7 +1935,19 @@
       "5": "Write one sentence about how today felt."
     },
     "placesTitle": "Places you went today",
-    "statsPlaces": "places: {{places}}"
+    "statsPlaces": "places: {{places}}",
+    "dayN": "Day {{n}}",
+    "today": "Today",
+    "saving": "Saving…",
+    "tapToWrite": "Tap to write about this day",
+    "noNote": "Mood and photos added",
+    "moodQuestion": "How did you feel?",
+    "anotherPrompt": "Another question",
+    "takePhoto": "Camera",
+    "gallery": "Gallery",
+    "photosTitle": "Photos {{n}}/{{max}}",
+    "overview": "{{written}} of {{total}} days written",
+    "overviewStats": "{{photos}} photos · {{places}} places"
   },
   "esim": {
     "title": "Mobile data (eSIM)",

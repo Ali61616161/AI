@@ -2011,7 +2011,19 @@
       "5": "Napisz jedno zdanie o tym, jak minął dzisiejszy dzień."
     },
     "placesTitle": "Miejsca, w których dziś byłeś(-aś)",
-    "statsPlaces": "miejsca: {{places}}"
+    "statsPlaces": "miejsca: {{places}}",
+    "dayN": "Dzień {{n}}",
+    "today": "Dziś",
+    "saving": "Zapisywanie…",
+    "tapToWrite": "Dotknij, aby opisać ten dzień",
+    "noNote": "Dodano nastrój i zdjęcia",
+    "moodQuestion": "Jak się czułeś?",
+    "anotherPrompt": "Inne pytanie",
+    "takePhoto": "Aparat",
+    "gallery": "Galeria",
+    "photosTitle": "Zdjęcia {{n}}/{{max}}",
+    "overview": "Opisane dni: {{written}} z {{total}}",
+    "overviewStats": "Zdjęcia: {{photos}} · miejsca: {{places}}"
   },
   "esim": {
     "title": "Dane mobilne (eSIM)",

@@ -1897,7 +1897,19 @@
       "5": "用一句话写下今天的感受。"
     },
     "placesTitle": "今天去过的地方",
-    "statsPlaces": "地点：{{places}}"
+    "statsPlaces": "地点：{{places}}",
+    "dayN": "第 {{n}} 天",
+    "today": "今天",
+    "saving": "正在保存…",
+    "tapToWrite": "点按以记录这一天",
+    "noNote": "已添加心情和照片",
+    "moodQuestion": "你感觉如何？",
+    "anotherPrompt": "换个问题",
+    "takePhoto": "相机",
+    "gallery": "相册",
+    "photosTitle": "照片 {{n}}/{{max}}",
+    "overview": "已写 {{written}}/{{total}} 天",
+    "overviewStats": "{{photos}} 张照片 · {{places}} 个地点"
   },
   "esim": {
     "title": "手机流量（eSIM）",

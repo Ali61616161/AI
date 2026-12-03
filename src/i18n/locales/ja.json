@@ -1897,7 +1897,19 @@
       "5": "今日の気持ちを一文で書いてみましょう。"
     },
     "placesTitle": "今日訪れた場所",
-    "statsPlaces": "場所：{{places}}"
+    "statsPlaces": "場所：{{places}}",
+    "dayN": "{{n}}日目",
+    "today": "今日",
+    "saving": "保存中…",
+    "tapToWrite": "タップしてこの日を記録",
+    "noNote": "気分と写真を追加済み",
+    "moodQuestion": "どんな気分でしたか？",
+    "anotherPrompt": "別の質問",
+    "takePhoto": "カメラ",
+    "gallery": "ギャラリー",
+    "photosTitle": "写真 {{n}}/{{max}}",
+    "overview": "{{total}}日中{{written}}日記録",
+    "overviewStats": "写真{{photos}}枚 · {{places}}か所"
   },
   "esim": {
     "title": "モバイルデータ（eSIM）",

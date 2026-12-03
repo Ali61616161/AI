@@ -1935,7 +1935,19 @@
       "5": "आज का दिन कैसा लगा, इस पर एक वाक्य लिखें।"
     },
     "placesTitle": "आज आप जहाँ-जहाँ गए",
-    "statsPlaces": "जगहें: {{places}}"
+    "statsPlaces": "जगहें: {{places}}",
+    "dayN": "दिन {{n}}",
+    "today": "आज",
+    "saving": "सहेजा जा रहा है…",
+    "tapToWrite": "इस दिन के बारे में लिखने के लिए टैप करें",
+    "noNote": "मूड और फ़ोटो जोड़े गए",
+    "moodQuestion": "आपको कैसा लगा?",
+    "anotherPrompt": "दूसरा सवाल",
+    "takePhoto": "कैमरा",
+    "gallery": "गैलरी",
+    "photosTitle": "फ़ोटो {{n}}/{{max}}",
+    "overview": "{{total}} में से {{written}} दिन लिखे",
+    "overviewStats": "{{photos}} फ़ोटो · {{places}} जगहें"
   },
   "esim": {
     "title": "मोबाइल डेटा (eSIM)",

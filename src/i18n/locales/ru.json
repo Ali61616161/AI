@@ -2011,7 +2011,19 @@
       "5": "Напишите одно предложение о том, каким был этот день."
     },
     "placesTitle": "Места, где вы побывали сегодня",
-    "statsPlaces": "мест: {{places}}"
+    "statsPlaces": "мест: {{places}}",
+    "dayN": "День {{n}}",
+    "today": "Сегодня",
+    "saving": "Сохранение…",
+    "tapToWrite": "Нажмите, чтобы написать об этом дне",
+    "noNote": "Настроение и фото добавлены",
+    "moodQuestion": "Как вы себя чувствовали?",
+    "anotherPrompt": "Другой вопрос",
+    "takePhoto": "Камера",
+    "gallery": "Галерея",
+    "photosTitle": "Фото {{n}}/{{max}}",
+    "overview": "Записано дней: {{written}} из {{total}}",
+    "overviewStats": "Фото: {{photos}} · мест: {{places}}"
   },
   "esim": {
     "title": "Мобильный интернет (eSIM)",

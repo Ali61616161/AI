@@ -1897,7 +1897,19 @@
       "5": "Tulis satu kalimat tentang bagaimana rasanya hari ini."
     },
     "placesTitle": "Tempat yang kamu kunjungi hari ini",
-    "statsPlaces": "tempat: {{places}}"
+    "statsPlaces": "tempat: {{places}}",
+    "dayN": "Hari ke-{{n}}",
+    "today": "Hari ini",
+    "saving": "Menyimpan…",
+    "tapToWrite": "Ketuk untuk menulis tentang hari ini",
+    "noNote": "Suasana hati dan foto ditambahkan",
+    "moodQuestion": "Bagaimana perasaanmu?",
+    "anotherPrompt": "Pertanyaan lain",
+    "takePhoto": "Kamera",
+    "gallery": "Galeri",
+    "photosTitle": "Foto {{n}}/{{max}}",
+    "overview": "{{written}} dari {{total}} hari ditulis",
+    "overviewStats": "{{photos}} foto · {{places}} tempat"
   },
   "esim": {
     "title": "Data seluler (eSIM)",

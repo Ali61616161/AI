@@ -1973,7 +1973,19 @@
       "5": "Escreva uma frase sobre como foi o dia de hoje."
     },
     "placesTitle": "Lugares que você visitou hoje",
-    "statsPlaces": "lugares: {{places}}"
+    "statsPlaces": "lugares: {{places}}",
+    "dayN": "Dia {{n}}",
+    "today": "Hoje",
+    "saving": "Salvando…",
+    "tapToWrite": "Toque para escrever sobre este dia",
+    "noNote": "Humor e fotos adicionados",
+    "moodQuestion": "Como você se sentiu?",
+    "anotherPrompt": "Outra pergunta",
+    "takePhoto": "Câmera",
+    "gallery": "Galeria",
+    "photosTitle": "Fotos {{n}}/{{max}}",
+    "overview": "{{written}} de {{total}} dias escritos",
+    "overviewStats": "{{photos}} fotos · {{places}} lugares"
   },
   "esim": {
     "title": "Dados móveis (eSIM)",

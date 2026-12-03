@@ -2087,7 +2087,19 @@
       "5": "اكتب جملة واحدة عن شعورك بهذا اليوم."
     },
     "placesTitle": "الأماكن التي زرتها اليوم",
-    "statsPlaces": "الأماكن: {{places}}"
+    "statsPlaces": "الأماكن: {{places}}",
+    "dayN": "اليوم {{n}}",
+    "today": "اليوم",
+    "saving": "جارٍ الحفظ…",
+    "tapToWrite": "اضغط للكتابة عن هذا اليوم",
+    "noNote": "تمت إضافة المزاج والصور",
+    "moodQuestion": "كيف شعرت؟",
+    "anotherPrompt": "سؤال آخر",
+    "takePhoto": "الكاميرا",
+    "gallery": "المعرض",
+    "photosTitle": "الصور {{n}}/{{max}}",
+    "overview": "تمت كتابة {{written}} من {{total}} أيام",
+    "overviewStats": "{{photos}} صور · {{places}} أماكن"
   },
   "esim": {
     "title": "بيانات الجوال (eSIM)",

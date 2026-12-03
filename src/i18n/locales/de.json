@@ -1935,7 +1935,19 @@
       "5": "Schreibe einen Satz darüber, wie sich der Tag angefühlt hat."
     },
     "placesTitle": "Orte, die du heute besucht hast",
-    "statsPlaces": "Orte: {{places}}"
+    "statsPlaces": "Orte: {{places}}",
+    "dayN": "Tag {{n}}",
+    "today": "Heute",
+    "saving": "Wird gespeichert…",
+    "tapToWrite": "Tippe, um über diesen Tag zu schreiben",
+    "noNote": "Stimmung und Fotos hinzugefügt",
+    "moodQuestion": "Wie hast du dich gefühlt?",
+    "anotherPrompt": "Andere Frage",
+    "takePhoto": "Kamera",
+    "gallery": "Galerie",
+    "photosTitle": "Fotos {{n}}/{{max}}",
+    "overview": "{{written}} von {{total}} Tagen geschrieben",
+    "overviewStats": "{{photos}} Fotos · {{places}} Orte"
   },
   "esim": {
     "title": "Mobile Daten (eSIM)",

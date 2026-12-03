@@ -1935,7 +1935,19 @@
       "5": "Schrijf één zin over hoe vandaag voelde."
     },
     "placesTitle": "Plekken waar je vandaag was",
-    "statsPlaces": "plekken: {{places}}"
+    "statsPlaces": "plekken: {{places}}",
+    "dayN": "Dag {{n}}",
+    "today": "Vandaag",
+    "saving": "Opslaan…",
+    "tapToWrite": "Tik om over deze dag te schrijven",
+    "noNote": "Stemming en foto's toegevoegd",
+    "moodQuestion": "Hoe voelde je je?",
+    "anotherPrompt": "Andere vraag",
+    "takePhoto": "Camera",
+    "gallery": "Galerij",
+    "photosTitle": "Foto's {{n}}/{{max}}",
+    "overview": "{{written}} van {{total}} dagen geschreven",
+    "overviewStats": "{{photos}} foto's · {{places}} plekken"
   },
   "esim": {
     "title": "Mobiele data (eSIM)",

@@ -1935,7 +1935,19 @@
       "5": "Bugünün nasıl hissettirdiğini tek cümleyle yaz."
     },
     "placesTitle": "Bugün gittiğin yerler",
-    "statsPlaces": "yer: {{places}}"
+    "statsPlaces": "yer: {{places}}",
+    "dayN": "{{n}}. gün",
+    "today": "Bugün",
+    "saving": "Kaydediliyor…",
+    "tapToWrite": "Bu günü yazmak için dokun",
+    "noNote": "Ruh hâli ve fotoğraflar eklendi",
+    "moodQuestion": "Bugün nasıl hissettin?",
+    "anotherPrompt": "Başka bir soru",
+    "takePhoto": "Kamera",
+    "gallery": "Galeri",
+    "photosTitle": "Fotoğraflar {{n}}/{{max}}",
+    "overview": "{{total}} günün {{written}} günü yazıldı",
+    "overviewStats": "{{photos}} fotoğraf · {{places}} yer"
   },
   "esim": {
     "title": "Mobil veri (eSIM)",

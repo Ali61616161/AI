@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import { isEmptyEntry, isMood, journalDays, journalStats, photoPath } from './logic.ts';
+import { dayNumber, isEmptyEntry, isMood, journalDays, journalStats, MOOD_EMOJI, JOURNAL_MOODS, nextPrompt, photoPath } from './logic.ts';
 
 test('henüz başlamamış seyahatte gün yok', () => {
   assert.deepEqual(journalDays('2026-11-10', '2026-11-15', '2026-11-01'), []);
@@ -43,4 +43,17 @@ test('yazma ipucu: tarihe göre döner, aralık içinde', () => {
   assert.ok(promptIndex('2026-11-10') >= 0 && promptIndex('2026-11-10') < PROMPT_COUNT);
   assert.notEqual(promptIndex('2026-11-10'), promptIndex('2026-11-11'));
   assert.equal(isEmptyEntry({ note: '', mood: null, photos: [], places: ['Kule'] }), false);
+});
+
+test('seyahatin kaçıncı günü', () => {
+  assert.equal(dayNumber('2026-12-01', '2026-12-01'), 1);
+  assert.equal(dayNumber('2026-12-01', '2026-12-03'), 3);
+  assert.equal(dayNumber('2026-12-01', '2026-11-30'), null);
+  assert.equal(dayNumber(null, '2026-12-03'), null);
+});
+
+test('her ruh hâlinin emojisi var; ipucu döngüsel', () => {
+  for (const m of JOURNAL_MOODS) assert.ok(MOOD_EMOJI[m]);
+  assert.equal(nextPrompt(PROMPT_COUNT - 1), 0);
+  assert.equal(nextPrompt(0), 1);
 });
