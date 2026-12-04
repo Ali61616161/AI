@@ -36,3 +36,6 @@ jobs:
             echo "- $k: $([ "$same" = true ] && echo ✅ || echo ❌)" | tee -a "$GITHUB_STEP_SUMMARY"
             [ "$same" = true ]
           done
+          exp=$(jq -r '.mailer_otp_exp' now.json)
+          echo "- Kod geçerliliği: $((exp / 60)) dakika" | tee -a "$GITHUB_STEP_SUMMARY"
+          [ "$exp" = "$(jq -r '.mailer_otp_exp' payload.json)" ]

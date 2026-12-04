@@ -34,8 +34,11 @@ const TYPES = {
   },
 };
 
+/** Kodun geçerlilik süresi (dakika); Supabase ayarı (mailer_otp_exp) da buradan uygulanır. */
+const OTP_MINUTES = 15;
+
 const COMMON = {
-  expires: ['Kod 1 saat geçerlidir.', 'The code is valid for 1 hour.'],
+  expires: [`Kod ${OTP_MINUTES} dakika geçerlidir.`, `The code is valid for ${OTP_MINUTES} minutes.`],
   ignore: ['Bu isteği sen yapmadıysan bu e-postayı yok sayabilirsin; kod olmadan kimse hesabına giremez.', "If you didn't request this, you can ignore this email; no one can sign in without the code."],
   tagline: ['Yapay zekâ destekli seyahat asistanın', 'Your AI travel companion'],
   sentTo: ['Bu e-posta {{ .Email }} adresine gönderildi.', 'This email was sent to {{ .Email }}.'],
@@ -111,7 +114,7 @@ function fill(tpl, lang) {
 
 const args = process.argv.slice(2);
 if (args[0] === '--payload') {
-  const payload = {};
+  const payload = { mailer_otp_exp: OTP_MINUTES * 60 };
   for (const type of Object.keys(TYPES)) {
     payload[`mailer_subjects_${type}`] = subject(type);
     payload[`mailer_templates_${type}_content`] = body(type);
