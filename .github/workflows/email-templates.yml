@@ -1,0 +1,38 @@
+# Giriş e-postalarının (doğrulama kodu) tasarımını Supabase'e uygular: scripts/email-templates.mjs üretir.
+# Türkçe kullanıcıya Türkçe, diğerlerine İngilizce gider. Sır yazdırmaz.
+# Elle çalışır (Actions → E-posta şablonları → Run). Gerekli sırlar: SUPABASE_ACCESS_TOKEN, SUPABASE_PROJECT_REF.
+name: E-posta şablonları
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Uygula
+        env:
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+          SUPABASE_PROJECT_REF: ${{ secrets.SUPABASE_PROJECT_REF }}
+        run: |
+          set -eu
+          ref=$(printf '%s' "$SUPABASE_PROJECT_REF" | tr -d '[:space:]')
+          token=$(printf '%s' "$SUPABASE_ACCESS_TOKEN" | tr -d '[:space:]')
+          echo "::add-mask::$token"
+          node scripts/email-templates.mjs --payload > payload.json
+          curl -sSf -X PATCH "https://api.supabase.com/v1/projects/$ref/config/auth" \
+            -H "Authorization: Bearer $token" -H 'Content-Type: application/json' --data-binary @payload.json > /dev/null
+          curl -sSf -H "Authorization: Bearer $token" "https://api.supabase.com/v1/projects/$ref/config/auth" > now.json
+          echo "### E-posta şablonları uygulandı" | tee -a "$GITHUB_STEP_SUMMARY"
+          for k in confirmation magic_link email_change reauthentication; do
+            same=$(jq -r --arg k "$k" --slurpfile p payload.json '(.["mailer_templates_" + $k + "_content"] == $p[0]["mailer_templates_" + $k + "_content"]) and (.["mailer_subjects_" + $k] == $p[0]["mailer_subjects_" + $k])' now.json)
+            echo "- $k: $([ "$same" = true ] && echo ✅ || echo ❌)" | tee -a "$GITHUB_STEP_SUMMARY"
+            [ "$same" = true ]
+          done
