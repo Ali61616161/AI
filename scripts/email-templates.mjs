@@ -43,6 +43,10 @@ const COMMON = {
 
 const FONT = "-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif";
 
+/** Uygulamanın koyu teması: gece mavisi zemin, mercan vurgu (src/theme/tokens.ts ile aynı renkler). */
+const C = { bg: '#070B16', card: '#0C1222', line: '#1B2238', text: '#F3F5FF', soft: '#B4BAD0', muted: '#737B95', coral: '#FF6B4A', codeBg: '#141B2E' };
+const LOGO = 'https://ali61616161.github.io/AI/email/logo.png';
+
 function body(type) {
   const t = TYPES[type];
   const s = (pair) => pick(pair[0], pair[1]);
@@ -51,35 +55,40 @@ function body(type) {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="color-scheme" content="light">
+<meta name="color-scheme" content="dark">
+<meta name="supported-color-schemes" content="dark">
 <title>${s(t.title)}</title>
+<style>:root{color-scheme:dark;supported-color-schemes:dark;}</style>
 </head>
-<body style="margin:0;padding:0;background:#F4F6FB;">
+<body style="margin:0;padding:0;background:${C.bg};">
 <div style="display:none;max-height:0;overflow:hidden;opacity:0;">${s(t.lead)} {{ .Token }}</div>
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#F4F6FB;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="${C.bg}" style="background:${C.bg};">
 <tr><td align="center" style="padding:32px 16px;">
-  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:480px;background:#FFFFFF;border:1px solid #E7EAF3;border-radius:20px;overflow:hidden;">
-    <tr><td style="height:6px;line-height:6px;font-size:0;background:#FF5A60;background-image:linear-gradient(90deg,#FF7A45,#FF3D7F);">&nbsp;</td></tr>
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="${C.card}" style="max-width:480px;background:${C.card};border:1px solid ${C.line};border-radius:22px;overflow:hidden;">
+    <tr><td style="height:4px;line-height:4px;font-size:0;background:${C.coral};background-image:linear-gradient(90deg,#FF7A45,#FF3D7F);">&nbsp;</td></tr>
     <tr><td style="padding:28px 32px 0 32px;font-family:${FONT};">
-      <span style="font-size:24px;font-weight:800;letter-spacing:-0.5px;color:#0C1222;">Yola</span><span style="font-size:24px;font-weight:800;color:#FF3D7F;">.</span>
+      <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
+        <td style="padding-right:12px;"><img src="${LOGO}" width="44" height="44" alt="Yola" style="display:block;width:44px;height:44px;border-radius:11px;border:0;"></td>
+        <td style="font-family:${FONT};font-size:22px;font-weight:800;letter-spacing:-0.4px;color:${C.text};">Yola</td>
+      </tr></table>
     </td></tr>
-    <tr><td style="padding:20px 32px 0 32px;font-family:${FONT};">
-      <h1 style="margin:0 0 8px 0;font-size:22px;line-height:28px;font-weight:700;color:#0C1222;">${s(t.title)}</h1>
-      <p style="margin:0;font-size:15px;line-height:22px;color:#5B6478;">${s(t.lead)}</p>
+    <tr><td style="padding:24px 32px 0 32px;font-family:${FONT};">
+      <h1 style="margin:0 0 8px 0;font-size:22px;line-height:28px;font-weight:700;color:${C.text};">${s(t.title)}</h1>
+      <p style="margin:0;font-size:15px;line-height:22px;color:${C.soft};">${s(t.lead)}</p>
     </td></tr>
     <tr><td style="padding:20px 32px 0 32px;">
       <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
-        <tr><td align="center" style="background:#FFF4EF;border:1px solid #FFDCCB;border-radius:14px;padding:18px 8px;font-family:'SF Mono',Menlo,Consolas,'Courier New',monospace;font-size:34px;line-height:40px;font-weight:700;letter-spacing:10px;color:#0C1222;">{{ .Token }}</td></tr>
+        <tr><td align="center" bgcolor="${C.codeBg}" style="background:${C.codeBg};border:1px solid ${C.coral};border-radius:16px;padding:18px 8px;font-family:'SF Mono',Menlo,Consolas,'Courier New',monospace;font-size:34px;line-height:40px;font-weight:700;letter-spacing:10px;color:${C.text};">{{ .Token }}</td></tr>
       </table>
     </td></tr>
-    <tr><td style="padding:12px 32px 0 32px;font-family:${FONT};font-size:13px;line-height:18px;color:#8A93A6;" align="center">${s(COMMON.expires)}</td></tr>
+    <tr><td style="padding:12px 32px 0 32px;font-family:${FONT};font-size:13px;line-height:18px;color:${C.muted};" align="center">${s(COMMON.expires)}</td></tr>
     <tr><td style="padding:24px 32px 28px 32px;font-family:${FONT};">
-      <div style="border-top:1px solid #E7EAF3;padding-top:16px;font-size:13px;line-height:19px;color:#8A93A6;">🔒 ${s(COMMON.ignore)}</div>
+      <div style="border-top:1px solid ${C.line};padding-top:16px;font-size:13px;line-height:19px;color:${C.muted};">🔒 ${s(COMMON.ignore)}</div>
     </td></tr>
   </table>
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:480px;">
-    <tr><td align="center" style="padding:16px 24px 0 24px;font-family:${FONT};font-size:12px;line-height:18px;color:#8A93A6;">
-      <strong style="color:#5B6478;">Yola</strong> · ${s(COMMON.tagline)}<br>${s(COMMON.sentTo)}
+    <tr><td align="center" style="padding:16px 24px 0 24px;font-family:${FONT};font-size:12px;line-height:18px;color:${C.muted};">
+      <strong style="color:${C.soft};">Yola</strong> · ${s(COMMON.tagline)}<br>${s(COMMON.sentTo)}
     </td></tr>
   </table>
 </td></tr>
