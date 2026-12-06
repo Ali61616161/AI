@@ -140,7 +140,7 @@ http
 
     if (req.method === 'POST' && url.pathname === '/v1/places:autocomplete') {
       const body = JSON.parse(Buffer.concat(chunks).toString() || '{}');
-      calls.push({ api: 'places:autocomplete', body });
+      calls.push({ api: 'places:autocomplete', body, errors: [] });
       // Şehir aramasında yalnızca şehirler; haritada yer aramasında (tür filtresi yok) konum önceliği ve mesafe.
       if (!body.input || !body.sessionToken) return send(res, 400, { error: { code: 400, status: 'INVALID_ARGUMENT' } });
       if (body.includedPrimaryTypes === undefined) {
@@ -159,7 +159,7 @@ http
     }
     const cityDetails = /^\/v1\/places\/(fake-city-([A-Z]{2})-([A-Za-z]+))$/.exec(url.pathname);
     if (req.method === 'GET' && cityDetails) {
-      calls.push({ api: 'places:cityDetails', params: Object.fromEntries(url.searchParams) });
+      calls.push({ api: 'places:cityDetails', params: Object.fromEntries(url.searchParams), errors: [] });
       return send(res, 200, { id: cityDetails[1], displayName: { text: cityDetails[3] }, addressComponents: [{ types: ['locality'], shortText: cityDetails[3] }, { types: ['country', 'political'], shortText: cityDetails[2] }], location: ROME });
     }
     if (req.method === 'POST' && url.pathname === '/v1/places:searchText') {

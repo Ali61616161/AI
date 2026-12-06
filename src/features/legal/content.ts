@@ -10,7 +10,7 @@ export type LegalLanguage = 'en' | 'tr';
 export type LegalDocKey = 'privacy' | 'terms' | 'kvkk';
 
 /** Kayıtta onaylanan sözleşme sürümü. Metinler önemli ölçüde değişince güncellenir. */
-export const LEGAL_VERSION = '2026-12-03';
+export const LEGAL_VERSION = '2026-12-06';
 
 const privacyEn: LegalDoc = {
   title: 'Privacy Policy',
@@ -114,7 +114,7 @@ const termsEn: LegalDoc = {
     },
     {
       heading: 'Social mode',
-      body: 'Social mode is only for people aged 18 and over. Meet only in public places, tell someone you trust where you are, and never share sensitive personal or financial information. Harassment, hate, fake profiles, spam, sexual content and any illegal or unsafe behavior are forbidden. We may review reports and suspend or delete accounts that break these rules. Yola does not screen users and is not responsible for the conduct of other users, to the extent permitted by law.',
+      body: 'Social mode is only for people aged 18 and over. Meet only in public places, tell someone you trust where you are, and never share sensitive personal or financial information. Harassment, hate, fake profiles, spam, sexual content and any illegal or unsafe behavior are forbidden. There is zero tolerance for objectionable content or abusive users: you can report or block anyone from their profile or a chat, blocked people can no longer see or message you, and we review reports within 24 hours and remove the content and the accounts that break these rules. Yola does not screen users and is not responsible for the conduct of other users, to the extent permitted by law.',
     },
     {
       heading: 'Subscriptions and purchases',
@@ -227,7 +227,7 @@ const termsTr: LegalDoc = {
     },
     {
       heading: 'Sosyal mod',
-      body: 'Sosyal mod sadece 18 yaş ve üzeri içindir. Sadece halka açık yerlerde buluş, güvendiğin birine nerede olduğunu söyle ve hassas kişisel veya finansal bilgilerini paylaşma. Taciz, nefret söylemi, sahte profil, spam, cinsel içerik ve her türlü yasa dışı veya güvensiz davranış yasaktır. Şikayetleri inceleyebilir, kuralları ihlal eden hesapları askıya alabilir veya silebiliriz. Yola kullanıcıları önceden denetlemez; kanunun izin verdiği ölçüde diğer kullanıcıların davranışlarından sorumlu değildir.',
+      body: 'Sosyal mod sadece 18 yaş ve üzeri içindir. Sadece halka açık yerlerde buluş, güvendiğin birine nerede olduğunu söyle ve hassas kişisel veya finansal bilgilerini paylaşma. Taciz, nefret söylemi, sahte profil, spam, cinsel içerik ve her türlü yasa dışı veya güvensiz davranış yasaktır. Uygunsuz içeriğe ve taciz eden kullanıcılara sıfır tolerans uygulanır: herkesi profilinden veya sohbetten şikayet edebilir ya da engelleyebilirsin; engellediğin kişi seni artık göremez ve sana yazamaz. Şikayetleri 24 saat içinde inceler, kuralları ihlal eden içerikleri ve hesapları kaldırırız. Yola kullanıcıları önceden denetlemez; kanunun izin verdiği ölçüde diğer kullanıcıların davranışlarından sorumlu değildir.',
     },
     {
       heading: 'Abonelikler ve satın alımlar',
