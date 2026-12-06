@@ -32,6 +32,10 @@ jobs:
           for n in GEMINI_API_KEY GOOGLE_MAPS_API_KEY GOOGLE_TRANSLATE_API_KEY REVENUECAT_SECRET_KEY REVENUECAT_WEBHOOK_AUTH AERODATABOX_KEY TRAVELPAYOUTS_TOKEN; do
             if echo "$names" | grep -qx "$n"; then sum "- ✅ $n"; else sum "- ❌ $n eksik"; fi
           done
+          # İsteğe bağlı: kilit ekranı uçuş kartının uygulama kapalıyken güncellenmesi için Apple anahtarı.
+          for n in APNS_KEY APNS_KEY_ID APNS_TEAM_ID; do
+            if echo "$names" | grep -qx "$n"; then sum "- ✅ $n"; else sum "- ⚠️ $n yok (uçuş kartı yalnızca uygulama açılınca güncellenir)"; fi
+          done
 
           # Geçici test hesabı (rastgele şifre, sonunda silinir).
           email="smoke-$(date +%s)-$RANDOM@yola-test.invalid"
