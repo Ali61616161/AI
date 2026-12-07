@@ -14,7 +14,8 @@ const config: ExpoConfig = {
   userInterfaceStyle: 'automatic',
   ios: {
     bundleIdentifier: brand.bundleId,
-    supportsTablet: true,
+    // İlk sürüm yalnızca iPhone: iPad'de telefon boyutunda açılır. (Yayından sonra iPad desteği eklenebilir, kaldırılamaz.)
+    supportsTablet: false,
     // "Apple ile giriş" yetkisi (Google ile giriş sunulduğu için Apple da zorunlu, 4.8).
     usesAppleSignIn: true,
     infoPlist: {
