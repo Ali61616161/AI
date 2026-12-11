@@ -20,6 +20,6 @@ export function progressFraction(elapsedMs: number): number {
   return Math.min(0.92, 1 - Math.exp(-t / 6));
 }
 
-const ERROR_CODES = ['quota_exceeded', 'ai_failed', 'not_configured', 'no_dates', 'network'] as const;
+const ERROR_CODES = ['quota_exceeded', 'ai_failed', 'not_configured', 'no_dates', 'ai_consent', 'network'] as const;
 export type BuildErrorCode = (typeof ERROR_CODES)[number];
 export const asBuildError = (v: unknown): BuildErrorCode | null => (typeof v === 'string' && (ERROR_CODES as readonly string[]).includes(v) ? (v as BuildErrorCode) : null);

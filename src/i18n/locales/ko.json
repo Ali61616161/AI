@@ -215,7 +215,8 @@
       "unknown": "문제가 발생했어요. 다시 시도해 주세요.",
       "identity_locked": "출생 연도는 변경할 수 없어요. 수정하려면 고객 지원에 문의하세요.",
       "suspended": "여러 건의 신고로 인해 계정의 여행자 매칭이 일시적으로 중지되었어요. 오류라고 생각되면 고객 지원에 문의하세요.",
-      "invalid_birth_date": "올바른 생년월일을 입력해 주세요."
+      "invalid_birth_date": "올바른 생년월일을 입력해 주세요.",
+      "objectionable": "Yola에서 허용되지 않는 단어가 포함되어 있습니다. 수정한 뒤 다시 시도해 주세요."
     },
     "traveler": "여행자",
     "accept": "수락",
@@ -384,7 +385,8 @@
       "not_configured": "서버가 아직 설정되지 않았어요.",
       "ai_failed": "AI가 문서를 읽지 못했어요. 더 선명한 사진으로 다시 시도하세요.",
       "no_reservations": "이 문서에서 예약 정보를 찾지 못했어요.",
-      "network": "연결 오류예요. 인터넷을 확인하고 다시 시도하세요."
+      "network": "연결 오류예요. 인터넷을 확인하고 다시 시도하세요.",
+      "ai_consent": "$t(aiConsent.declined)"
     }
   },
   "review": {
@@ -463,7 +465,8 @@
       "ai_failed": "경로를 만들지 못했어요. 잠시 후 다시 시도하세요.",
       "not_configured": "서버가 아직 설정되지 않았어요. AI 연결은 15단계에서 설정돼요.",
       "no_dates": "이 여행에는 시작일과 종료일이 없어요.",
-      "network": "연결 오류예요. 인터넷을 확인하고 다시 시도하세요."
+      "network": "연결 오류예요. 인터넷을 확인하고 다시 시도하세요.",
+      "ai_consent": "$t(aiConsent.declined)"
     },
     "customize": "계획 맞춤 설정 (선택)",
     "customizeHide": "맞춤 설정 숨기기",
@@ -656,7 +659,8 @@
       "upstream_failed": "번역에 실패했어요. 다시 시도해 주세요.",
       "ai_failed": "사진을 읽지 못했어요. 더 선명하고 밝은 사진으로 시도해 보세요.",
       "file_too_large": "사진이 너무 커요.",
-      "network": "연결이 없어요. 다시 시도해 주세요."
+      "network": "연결이 없어요. 다시 시도해 주세요.",
+      "ai_consent": "$t(aiConsent.declined)"
     },
     "quotaLeft_other": "오늘 무료 번역 {{count}}회 남음",
     "voice": {
@@ -811,7 +815,8 @@
       "quota_exceeded": "오늘의 무료 비자 조회를 모두 사용했어요. 업그레이드하면 무제한으로 조회할 수 있어요.",
       "not_configured": "비자 정보가 아직 연결되지 않았어요.",
       "ai_failed": "비자 정보를 가져오지 못했어요. 다시 시도해 주세요.",
-      "network": "연결이 없어요. 다시 시도해 주세요."
+      "network": "연결이 없어요. 다시 시도해 주세요.",
+      "ai_consent": "$t(aiConsent.declined)"
     }
   },
   "jetlag": {
@@ -1276,7 +1281,8 @@
       "not_configured": "이 기능은 아직 사용할 수 없어요.",
       "no_home_city": "먼저 사는 도시를 추가하세요.",
       "ai_failed": "지금은 계획을 만들지 못했어요. 다시 시도하세요.",
-      "network": "연결이 없어요. 다시 시도하세요."
+      "network": "연결이 없어요. 다시 시도하세요.",
+      "ai_consent": "$t(aiConsent.declined)"
     },
     "showMore": "더 보기",
     "showLess": "접기"
@@ -1779,7 +1785,8 @@
     "wrongPassword": "비밀번호가 틀렸어요.",
     "codeSendFailed": "코드를 보내지 못했어요. 다시 시도하세요.",
     "deleteFailed": "계정을 삭제하지 못했어요. 연결을 확인하고 다시 시도하세요.",
-    "wrongCode": "코드가 틀렸거나 만료되었어요."
+    "wrongCode": "코드가 틀렸거나 만료되었어요.",
+    "appleCancelled": "계정 삭제를 마치려면 Apple로 확인해 주세요. 코드가 만료되었다면 새 코드를 요청하세요."
   },
   "wallet": {
     "title": "지갑",
@@ -2222,5 +2229,25 @@
       "to": "종료"
     },
     "systemNote": "iPhone 설정 → Yola에서 모든 알림을 끌 수도 있어요."
+  },
+  "aiConsent": {
+    "title": "AI 기능을 사용할까요?",
+    "body": "Yola의 일부 기능은 Google의 AI 서비스인 Google Gemini를 사용합니다. 기능이 작동하도록 Yola는 선택한 콘텐츠를 저희 서버를 거쳐 Google로 보냅니다:",
+    "items": {
+      "plans": "AI 일정, '계획 변경', 내 도시, 여행 보고서를 위한 여행 정보: 도시, 날짜, 예산, 관심사, 메모, 대략적인 위치",
+      "documents": "업로드한 티켓과 예약(기재된 이름과 정보 포함)",
+      "photos": "메뉴나 표지판을 번역하거나 '이게 뭐예요?'라고 묻기 위해 찍은 사진",
+      "travelInfo": "비자 정보를 위한 여권 국가와 목적지"
+    },
+    "footer": "이 기능 중 하나를 사용하기 전까지는 아무것도 보내지 않습니다. 프로필에서 언제든지 끌 수 있습니다. 다른 기능은 AI 없이도 작동합니다.",
+    "allow": "허용",
+    "notNow": "나중에",
+    "declined": "이 기능은 AI를 사용합니다. 사용하려면 AI 기능을 허용하거나 나중에 프로필에서 켜 주세요.",
+    "settingLabel": "AI 기능",
+    "on": "켜짐",
+    "off": "꺼짐",
+    "withdrawTitle": "AI 기능을 끌까요?",
+    "withdrawBody": "Yola가 Google Gemini로 콘텐츠를 보내지 않습니다. AI 일정, 티켓 읽기, 사진 번역, 비자 정보는 다시 허락을 요청합니다.",
+    "withdraw": "끄기"
   }
 }

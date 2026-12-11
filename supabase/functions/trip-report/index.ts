@@ -72,7 +72,8 @@ Deno.serve(async (req) => {
   let aiFailed = false;
   const apiKey = Deno.env.get('GEMINI_API_KEY');
   // AI özeti seyahat başına sınırlı; kota dolduysa sadece istatistikler kaydedilir.
-  if (apiKey && (await consumeQuota(supabase, 'trip_report', trip.id)).allowed) {
+  // ai: false → kullanıcı AI veri iznini vermedi; Gemini'ye hiçbir şey gönderilmez.
+  if (apiKey && body.ai !== false && (await consumeQuota(supabase, 'trip_report', trip.id)).allowed) {
     try {
       const raw = await generateJson({
         apiBase: Deno.env.get('GEMINI_API_BASE'),

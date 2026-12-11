@@ -10,7 +10,7 @@ import { ModalHeader } from '@/components/ui/modal-header';
 import { Screen } from '@/components/ui/screen';
 import { Text } from '@/components/ui/text';
 import { openInMaps } from '@/features/places/api';
-import { REPORT_REASONS, useBlockAndReport, useDeleteMessage, useMessages, useMyInvites, useSendMessage } from '@/features/social/api';
+import { REPORT_REASONS, SocialError, useBlockAndReport, useDeleteMessage, useMessages, useMyInvites, useSendMessage } from '@/features/social/api';
 import { TranslatableText } from '@/features/social/translatable-text';
 import { formatLocalDateTime, formatTime } from '@/lib/format';
 import { useSessionStore } from '@/stores/session-store';
@@ -38,8 +38,13 @@ export default function ChatScreen() {
 
   async function submit() {
     if (!text.trim()) return;
-    await send.mutateAsync(text);
-    setText('');
+    try {
+      await send.mutateAsync(text);
+      setText('');
+    } catch (e) {
+      // Metin kutuda kalır; kullanıcı düzeltip yeniden gönderebilir.
+      Alert.alert(t(`social.errors.${e instanceof SocialError ? e.code : 'unknown'}`));
+    }
   }
 
   async function block(reason?: (typeof REPORT_REASONS)[number]) {

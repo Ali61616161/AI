@@ -19,6 +19,8 @@ for f in parse-document generate-itinerary replan places translate travel-info t
 npx supabase functions deploy revenuecat-webhook --no-verify-jwt
 ```
 
+- **Apple ile girişin iptali (App Store 5.1.1(v), Apple TN3194):** Apple ile giren kullanıcı hesabını silince Apple'daki yetkisi de iptal edilir. Apple Developer → Certificates, IDs & Profiles → Keys'te "Sign in with Apple" açık bir anahtar oluşturun (APNs anahtarı bu yetki eklenirse aynı olabilir) ve şu sırları ekleyin: `APPLE_SIGNIN_KEY` (.p8 içeriği), `APPLE_SIGNIN_KEY_ID`, `APPLE_TEAM_ID`, isteğe bağlı `APPLE_CLIENT_ID` (varsayılan `com.akturangroup.yola`). Sırlar yoksa hesap yine silinir, iptal atlanır ve `delete-account` günlüğüne uyarı yazılır.
+- **İçerik filtresi (App Store 1.2):** gezgin sohbeti, görünen ad ve tanıtım yazısı `public.moderation_terms` listesine göre sunucuda süzülür. Terim eklemek için SQL düzenleyicide: `insert into public.moderation_terms (term, match) values ('kelime', 'word');`
 - Auth → Email: giriş e-postası şablonunda **kod** (`{{ .Token }}`) gösterilmeli; özel SMTP (ör. Resend, `RESEND_API_KEY`) bağlanmalı.
 - Auth → URL Configuration: `yola://` yönlendirmesi.
 - Storage: `documents` bucket'ı migration ile oluşur (özel).

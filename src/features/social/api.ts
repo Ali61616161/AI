@@ -45,7 +45,7 @@ export type GoVisibleInput = {
   until: string | null;
 };
 
-export type SocialErrorCode = 'age_required' | 'name_required' | 'identity_locked' | 'suspended' | 'invalid_birth_date' | 'unknown';
+export type SocialErrorCode = 'age_required' | 'name_required' | 'identity_locked' | 'suspended' | 'invalid_birth_date' | 'objectionable' | 'unknown';
 
 export class SocialError extends Error {
   constructor(readonly code: SocialErrorCode) {
@@ -68,6 +68,8 @@ export function useGoVisible() {
         const hint = (profileError as { hint?: string }).hint;
         if (hint === 'identity_locked') throw new SocialError('identity_locked');
         if (hint === 'invalid_birth_date') throw new SocialError('invalid_birth_date');
+        // Sunucudaki içerik filtresi (App Store 1.2) adı veya tanıtım yazısını reddetti.
+        if (hint === 'objectionable') throw new SocialError('objectionable');
         throw profileError;
       }
       const { error: consentError } = await supabase.from('consents').insert([
@@ -278,7 +280,11 @@ export function useSendMessage(inviteId: string) {
   return useMutation({
     mutationFn: async (body: string) => {
       const { error } = await getSupabase().from('messages').insert({ invite_id: inviteId, body: body.trim().slice(0, 2000) });
-      if (error) throw error;
+      if (error) {
+        // Sunucudaki içerik filtresi (App Store 1.2) mesajı reddetti.
+        if ((error as { hint?: string }).hint === 'objectionable') throw new SocialError('objectionable');
+        throw error;
+      }
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['messages', inviteId] });

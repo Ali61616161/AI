@@ -217,7 +217,8 @@
       "unknown": "Something went wrong. Please try again.",
       "identity_locked": "Your birth year can't be changed. Contact support to correct it.",
       "suspended": "Traveler matching is temporarily off for your account because of multiple reports. If you think this is a mistake, contact support.",
-      "invalid_birth_date": "Enter a valid date of birth."
+      "invalid_birth_date": "Enter a valid date of birth.",
+      "objectionable": "This includes words that aren't allowed in Yola. Please change it and try again."
     },
     "traveler": "Traveler",
     "accept": "Accept",
@@ -387,7 +388,8 @@
       "not_configured": "The server isn't configured yet.",
       "ai_failed": "AI couldn't read the document. Try again with a sharper photo.",
       "no_reservations": "No reservation details were found in this document.",
-      "network": "Connection error. Check your internet and try again."
+      "network": "Connection error. Check your internet and try again.",
+      "ai_consent": "$t(aiConsent.declined)"
     }
   },
   "review": {
@@ -467,7 +469,8 @@
       "ai_failed": "Couldn't build the route. Try again in a moment.",
       "not_configured": "The server isn't configured yet. The AI connection is set up in step 15.",
       "no_dates": "This trip has no start and end dates.",
-      "network": "Connection error. Check your internet and try again."
+      "network": "Connection error. Check your internet and try again.",
+      "ai_consent": "$t(aiConsent.declined)"
     },
     "customize": "Customize the plan (optional)",
     "customizeHide": "Hide customization",
@@ -664,7 +667,8 @@
       "upstream_failed": "Translation failed. Please try again.",
       "ai_failed": "Couldn't read the photo. Try a sharper, well-lit photo.",
       "file_too_large": "The photo is too large.",
-      "network": "No connection. Please try again."
+      "network": "No connection. Please try again.",
+      "ai_consent": "$t(aiConsent.declined)"
     },
     "quotaLeft_one": "{{count}} free translation left today",
     "quotaLeft_other": "{{count}} free translations left today",
@@ -822,7 +826,8 @@
       "quota_exceeded": "You've used today's free visa checks. Upgrade for unlimited checks.",
       "not_configured": "Visa information isn't connected yet.",
       "ai_failed": "Couldn't get visa information. Please try again.",
-      "network": "No connection. Please try again."
+      "network": "No connection. Please try again.",
+      "ai_consent": "$t(aiConsent.declined)"
     }
   },
   "jetlag": {
@@ -1303,7 +1308,8 @@
       "not_configured": "This feature isn’t available yet.",
       "no_home_city": "Add your home city first.",
       "ai_failed": "We couldn’t make a plan right now. Try again.",
-      "network": "No connection. Try again."
+      "network": "No connection. Try again.",
+      "ai_consent": "$t(aiConsent.declined)"
     },
     "showMore": "More",
     "showLess": "Less"
@@ -1817,7 +1823,8 @@
     "wrongPassword": "Wrong password.",
     "codeSendFailed": "Couldn't send the code. Try again.",
     "deleteFailed": "Couldn't delete the account. Check your connection and try again.",
-    "wrongCode": "The code is wrong or has expired."
+    "wrongCode": "The code is wrong or has expired.",
+    "appleCancelled": "Confirm with Apple to finish deleting your account. If the code has expired, ask for a new one."
   },
   "wallet": {
     "title": "Wallet",
@@ -2261,5 +2268,25 @@
       "to": "To"
     },
     "systemNote": "You can also turn off all notifications in iPhone Settings → Yola."
+  },
+  "aiConsent": {
+    "title": "Use AI features?",
+    "body": "Some Yola features use Google Gemini, an AI service from Google. To make them work, Yola sends the content you choose to Google through our servers:",
+    "items": {
+      "plans": "Trip details for AI plans, Change the plan, My City and trip reports: cities, dates, budget, interests, your notes and approximate location",
+      "documents": "Tickets and bookings you upload, including the names and details on them",
+      "photos": "Photos you take to translate a menu or sign, or to ask \"What is this?\"",
+      "travelInfo": "Your passport country and destination for visa info"
+    },
+    "footer": "Nothing is sent until you use one of these features. You can turn this off anytime in Profile. Other features keep working without AI.",
+    "allow": "Allow",
+    "notNow": "Not now",
+    "declined": "This feature uses AI. Allow AI features to use it, or turn them on later in Profile.",
+    "settingLabel": "AI features",
+    "on": "On",
+    "off": "Off",
+    "withdrawTitle": "Turn off AI features?",
+    "withdrawBody": "Yola will stop sending your content to Google Gemini. AI plans, ticket reading, photo translation and visa info will ask for permission again.",
+    "withdraw": "Turn off"
   }
 }

@@ -1,6 +1,7 @@
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 import { AppState, Platform } from 'react-native';
 
+import { AiConsentDeclinedError, ensureAiConsent, needsAiConsent } from '@/features/legal/ai-consent';
 import type { Database } from '@/types/database';
 
 import { secureSessionStorage } from './secure-session-storage';
@@ -40,6 +41,17 @@ export function getSupabase(): SupabaseClient<Database> {
       flowType: 'pkce',
     },
   });
+
+  // Kullanıcı verisini Google Gemini'ye gönderen çağrılardan önce açık izin istenir (App Store 5.1.2(i)).
+  // Tek noktada yapılır ki yeni bir AI özelliği izni atlayamasın.
+  const functions = client.functions;
+  const invoke = functions.invoke.bind(functions);
+  functions.invoke = (async (name: string, options?: Parameters<typeof invoke>[1]) => {
+    if (needsAiConsent(name, options?.body) && !(await ensureAiConsent())) {
+      return { data: null, error: new AiConsentDeclinedError(), response: undefined };
+    }
+    return invoke(name, options);
+  }) as typeof functions.invoke;
 
   // Oturum yenileme sadece uygulama ön plandayken çalışsın.
   if (Platform.OS !== 'web') {

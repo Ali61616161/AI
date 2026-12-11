@@ -217,7 +217,8 @@
       "unknown": "Bir şeyler ters gitti. Tekrar dene.",
       "identity_locked": "Doğum yılı değiştirilemez. Düzeltme için destekle iletişime geç.",
       "suspended": "Hesabın birden fazla şikayet aldığı için Gezginler geçici olarak kapatıldı. Hata olduğunu düşünüyorsan destekle iletişime geç.",
-      "invalid_birth_date": "Geçerli bir doğum tarihi gir."
+      "invalid_birth_date": "Geçerli bir doğum tarihi gir.",
+      "objectionable": "Bu metin Yola'da izin verilmeyen kelimeler içeriyor. Lütfen değiştirip tekrar dene."
     },
     "traveler": "Gezgin",
     "accept": "Kabul et",
@@ -387,7 +388,8 @@
       "not_configured": "Sunucu henüz yapılandırılmadı.",
       "ai_failed": "AI belgeyi okuyamadı. Daha net bir fotoğrafla tekrar dene.",
       "no_reservations": "Bu belgede rezervasyon bilgisi bulunamadı.",
-      "network": "Bağlantı hatası. İnternetini kontrol edip tekrar dene."
+      "network": "Bağlantı hatası. İnternetini kontrol edip tekrar dene.",
+      "ai_consent": "$t(aiConsent.declined)"
     }
   },
   "review": {
@@ -467,7 +469,8 @@
       "ai_failed": "Rota oluşturulamadı. Biraz sonra tekrar dene.",
       "not_configured": "Sunucu henüz yapılandırılmadı. AI bağlantısı 15. adımda kurulacak.",
       "no_dates": "Seyahatin başlangıç ve bitiş tarihi yok.",
-      "network": "Bağlantı hatası. İnternetini kontrol edip tekrar dene."
+      "network": "Bağlantı hatası. İnternetini kontrol edip tekrar dene.",
+      "ai_consent": "$t(aiConsent.declined)"
     },
     "customize": "Planı kişiselleştir (isteğe bağlı)",
     "customizeHide": "Kişiselleştirmeyi gizle",
@@ -664,7 +667,8 @@
       "upstream_failed": "Çeviri yapılamadı. Tekrar dene.",
       "ai_failed": "Fotoğraf okunamadı. Daha net ve aydınlık bir fotoğraf dene.",
       "file_too_large": "Fotoğraf çok büyük.",
-      "network": "Bağlantı yok. Tekrar dene."
+      "network": "Bağlantı yok. Tekrar dene.",
+      "ai_consent": "$t(aiConsent.declined)"
     },
     "quotaLeft_one": "Bugün {{count}} ücretsiz çeviri hakkın kaldı",
     "quotaLeft_other": "Bugün {{count}} ücretsiz çeviri hakkın kaldı",
@@ -822,7 +826,8 @@
       "quota_exceeded": "Bugünkü ücretsiz vize sorgularını kullandın. Sınırsız sorgu için yükselt.",
       "not_configured": "Vize bilgisi henüz bağlanmadı.",
       "ai_failed": "Vize bilgisi alınamadı. Tekrar dene.",
-      "network": "Bağlantı yok. Tekrar dene."
+      "network": "Bağlantı yok. Tekrar dene.",
+      "ai_consent": "$t(aiConsent.declined)"
     }
   },
   "jetlag": {
@@ -1303,7 +1308,8 @@
       "not_configured": "Bu özellik henüz kullanılamıyor.",
       "no_home_city": "Önce yaşadığın şehri ekle.",
       "ai_failed": "Şu an plan çıkaramadık. Tekrar dene.",
-      "network": "Bağlantı yok. Tekrar dene."
+      "network": "Bağlantı yok. Tekrar dene.",
+      "ai_consent": "$t(aiConsent.declined)"
     },
     "showMore": "Daha fazla",
     "showLess": "Daha az"
@@ -1817,7 +1823,8 @@
     "wrongPassword": "Şifre yanlış.",
     "codeSendFailed": "Kod gönderilemedi. Tekrar dene.",
     "deleteFailed": "Hesap silinemedi. İnternetini kontrol edip tekrar dene.",
-    "wrongCode": "Kod yanlış ya da süresi dolmuş."
+    "wrongCode": "Kod yanlış ya da süresi dolmuş.",
+    "appleCancelled": "Hesabını silmeyi bitirmek için Apple ile onayla. Kodun süresi dolduysa yeni kod iste."
   },
   "wallet": {
     "title": "Cüzdan",
@@ -2261,5 +2268,25 @@
       "to": "Bitiş"
     },
     "systemNote": "Tüm bildirimleri iPhone Ayarlar → Yola'dan da kapatabilirsin."
+  },
+  "aiConsent": {
+    "title": "Yapay zeka özellikleri kullanılsın mı?",
+    "body": "Yola'nın bazı özellikleri Google'ın yapay zeka hizmeti Google Gemini'yi kullanır. Bunların çalışması için Yola, seçtiğin içeriği sunucularımız üzerinden Google'a gönderir:",
+    "items": {
+      "plans": "AI planları, Planı Değiştir, Şehrim ve seyahat raporları için seyahat bilgileri: şehirler, tarihler, bütçe, ilgi alanları, notların ve yaklaşık konumun",
+      "documents": "Yüklediğin biletler ve rezervasyonlar, üzerlerindeki isimler ve bilgilerle birlikte",
+      "photos": "Menü veya tabela çevirmek ya da \"Bu ne?\" diye sormak için çektiğin fotoğraflar",
+      "travelInfo": "Vize bilgisi için pasaport ülken ve gideceğin ülke"
+    },
+    "footer": "Bu özelliklerden birini kullanana kadar hiçbir şey gönderilmez. İstediğin zaman Profil'den kapatabilirsin. Diğer özellikler yapay zeka olmadan çalışmaya devam eder.",
+    "allow": "İzin ver",
+    "notNow": "Şimdi değil",
+    "declined": "Bu özellik yapay zeka kullanır. Kullanmak için yapay zeka özelliklerine izin ver ya da sonra Profil'den aç.",
+    "settingLabel": "Yapay zeka özellikleri",
+    "on": "Açık",
+    "off": "Kapalı",
+    "withdrawTitle": "Yapay zeka özellikleri kapatılsın mı?",
+    "withdrawBody": "Yola içeriğini Google Gemini'ye göndermeyi bırakır. AI planları, bilet okuma, fotoğraf çevirisi ve vize bilgisi yeniden izin ister.",
+    "withdraw": "Kapat"
   }
 }

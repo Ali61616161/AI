@@ -2,6 +2,7 @@ import { FunctionsHttpError } from '@supabase/supabase-js';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 
 import { notePositiveMoment } from '@/features/engagement/rating';
+import { isAiConsentDeclined } from '@/features/legal/ai-consent';
 import { getSupabase, isSupabaseConfigured } from '@/lib/supabase';
 import { useSessionStore } from '@/stores/session-store';
 
@@ -41,7 +42,7 @@ export type EveningPlan = {
 export type GetawayResult = Getaway & { directionsUrl: string; tickets?: TicketOption[] };
 export type GetawaysResponse = { city: string; currency: string; days: number; budget_per_person: number; getaways: GetawayResult[] };
 
-export type CityErrorCode = 'quota_exceeded' | 'not_configured' | 'no_home_city' | 'ai_failed' | 'network';
+export type CityErrorCode = 'quota_exceeded' | 'not_configured' | 'no_home_city' | 'ai_failed' | 'ai_consent' | 'network';
 
 export class CityError extends Error {
   constructor(readonly code: CityErrorCode) {
@@ -54,7 +55,8 @@ async function invokeCity<T>(body: Record<string, unknown>): Promise<T> {
   const { data, error } = await getSupabase().functions.invoke('city', { body });
   if (error) {
     let code: CityErrorCode = 'network';
-    if (error instanceof FunctionsHttpError) {
+    if (isAiConsentDeclined(error)) code = 'ai_consent';
+    else if (error instanceof FunctionsHttpError) {
       const e = (await error.context.json().catch(() => null))?.error;
       code = e?.message === 'no_home_city' ? 'no_home_city' : e?.code === 'quota_exceeded' || e?.code === 'not_configured' ? e.code : 'ai_failed';
     }

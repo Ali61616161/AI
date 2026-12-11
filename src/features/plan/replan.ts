@@ -2,13 +2,14 @@ import { FunctionsHttpError } from '@supabase/supabase-js';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import * as Location from 'expo-location';
 
+import { isAiConsentDeclined } from '@/features/legal/ai-consent';
 import { getSupabase, isSupabaseConfigured } from '@/lib/supabase';
 import { useSessionStore } from '@/stores/session-store';
 
 import type { DateChangeAnalysis, StoredDay } from '../../../supabase/functions/_shared/replan.ts';
 import type { PlanItem } from '../../../supabase/functions/_shared/itinerary.ts';
 
-export type ReplanErrorCode = 'quota_exceeded' | 'ai_failed' | 'not_configured' | 'network';
+export type ReplanErrorCode = 'quota_exceeded' | 'ai_failed' | 'not_configured' | 'ai_consent' | 'network';
 
 export class ReplanError extends Error {
   constructor(readonly code: ReplanErrorCode, message?: string) {
@@ -21,7 +22,8 @@ async function invokeReplan<T>(body: Record<string, unknown>): Promise<T> {
   const { data, error } = await getSupabase().functions.invoke('replan', { body });
   if (error) {
     let code: ReplanErrorCode = 'network';
-    if (error instanceof FunctionsHttpError) {
+    if (isAiConsentDeclined(error)) code = 'ai_consent';
+    else if (error instanceof FunctionsHttpError) {
       const serverCode = (await error.context.json().catch(() => null))?.error?.code;
       code = serverCode === 'quota_exceeded' || serverCode === 'not_configured' ? serverCode : 'ai_failed';
     }

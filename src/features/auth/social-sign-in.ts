@@ -43,6 +43,22 @@ export async function signInWithApple(): Promise<SocialResult> {
   }
 }
 
+/**
+ * Hesap silinirken Apple'daki yetkiyi iptal edebilmek için Apple'dan yeni bir yetki kodu alır (App Store 5.1.1(v),
+ * Apple TN3194). Kod 5 dakika geçerlidir; silme isteğinden hemen önce istenir. Kullanıcı Apple penceresini
+ * kapatırsa 'cancelled' döner; başka bir hata olursa kod olmadan devam edilir.
+ */
+export async function appleAuthorizationCodeForDeletion(): Promise<{ code: string | null } | 'cancelled'> {
+  if (!(await isAppleSignInAvailable())) return { code: null };
+  try {
+    const credential = await AppleAuthentication.signInAsync({ requestedScopes: [] });
+    return { code: credential.authorizationCode ?? null };
+  } catch (e) {
+    if ((e as { code?: string })?.code === 'ERR_REQUEST_CANCELED') return 'cancelled';
+    return { code: null };
+  }
+}
+
 const googleWebClientId = process.env.EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID;
 const googleIosClientId = process.env.EXPO_PUBLIC_GOOGLE_IOS_CLIENT_ID;
 

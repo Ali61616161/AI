@@ -217,7 +217,8 @@
       "unknown": "Er ging iets mis. Probeer het opnieuw.",
       "identity_locked": "Je geboortejaar kan niet worden gewijzigd. Neem contact op met support om het te corrigeren.",
       "suspended": "Reizigers ontmoeten is tijdelijk uitgeschakeld voor je account vanwege meerdere meldingen. Denk je dat dit een vergissing is, neem dan contact op met support.",
-      "invalid_birth_date": "Voer een geldige geboortedatum in."
+      "invalid_birth_date": "Voer een geldige geboortedatum in.",
+      "objectionable": "De tekst bevat woorden die niet zijn toegestaan in Yola. Pas hem aan en probeer het opnieuw."
     },
     "traveler": "Reiziger",
     "accept": "Accepteren",
@@ -387,7 +388,8 @@
       "not_configured": "De server is nog niet ingesteld.",
       "ai_failed": "AI kon het document niet lezen. Probeer het opnieuw met een scherpere foto.",
       "no_reservations": "In dit document zijn geen reserveringsgegevens gevonden.",
-      "network": "Verbindingsfout. Controleer je internet en probeer het opnieuw."
+      "network": "Verbindingsfout. Controleer je internet en probeer het opnieuw.",
+      "ai_consent": "$t(aiConsent.declined)"
     }
   },
   "review": {
@@ -467,7 +469,8 @@
       "ai_failed": "De route kon niet worden gebouwd. Probeer het zo opnieuw.",
       "not_configured": "De server is nog niet ingesteld. De AI-koppeling wordt in stap 15 ingericht.",
       "no_dates": "Deze reis heeft geen begin- en einddatum.",
-      "network": "Verbindingsfout. Controleer je internet en probeer het opnieuw."
+      "network": "Verbindingsfout. Controleer je internet en probeer het opnieuw.",
+      "ai_consent": "$t(aiConsent.declined)"
     },
     "customize": "Plan aanpassen (optioneel)",
     "customizeHide": "Aanpassen verbergen",
@@ -664,7 +667,8 @@
       "upstream_failed": "Vertalen mislukt. Probeer het opnieuw.",
       "ai_failed": "De foto kon niet worden gelezen. Probeer een scherpere, goed belichte foto.",
       "file_too_large": "De foto is te groot.",
-      "network": "Geen verbinding. Probeer het opnieuw."
+      "network": "Geen verbinding. Probeer het opnieuw.",
+      "ai_consent": "$t(aiConsent.declined)"
     },
     "quotaLeft_one": "Nog {{count}} gratis vertaling vandaag",
     "quotaLeft_other": "Nog {{count}} gratis vertalingen vandaag",
@@ -822,7 +826,8 @@
       "quota_exceeded": "Je hebt de gratis visumcontroles van vandaag gebruikt. Upgrade voor onbeperkt controleren.",
       "not_configured": "Visuminformatie is nog niet gekoppeld.",
       "ai_failed": "Visuminformatie kon niet worden opgehaald. Probeer het opnieuw.",
-      "network": "Geen verbinding. Probeer het opnieuw."
+      "network": "Geen verbinding. Probeer het opnieuw.",
+      "ai_consent": "$t(aiConsent.declined)"
     }
   },
   "jetlag": {
@@ -1303,7 +1308,8 @@
       "not_configured": "Deze functie is nog niet beschikbaar.",
       "no_home_city": "Voeg eerst je woonplaats toe.",
       "ai_failed": "We konden nu geen plan maken. Probeer het opnieuw.",
-      "network": "Geen verbinding. Probeer het opnieuw."
+      "network": "Geen verbinding. Probeer het opnieuw.",
+      "ai_consent": "$t(aiConsent.declined)"
     },
     "showMore": "Meer",
     "showLess": "Minder"
@@ -1817,7 +1823,8 @@
     "wrongPassword": "Onjuist wachtwoord.",
     "codeSendFailed": "De code kon niet worden verstuurd. Probeer het opnieuw.",
     "deleteFailed": "Het account kon niet worden verwijderd. Controleer je verbinding en probeer het opnieuw.",
-    "wrongCode": "De code is onjuist of verlopen."
+    "wrongCode": "De code is onjuist of verlopen.",
+    "appleCancelled": "Bevestig met Apple om het verwijderen van je account af te ronden. Is de code verlopen, vraag dan een nieuwe aan."
   },
   "wallet": {
     "title": "Portemonnee",
@@ -2261,5 +2268,25 @@
       "to": "Tot"
     },
     "systemNote": "Je kunt alle meldingen ook uitzetten via iPhone-instellingen → Yola."
+  },
+  "aiConsent": {
+    "title": "AI-functies gebruiken?",
+    "body": "Sommige functies van Yola gebruiken Google Gemini, een AI-dienst van Google. Om ze te laten werken, stuurt Yola de inhoud die je kiest via onze servers naar Google:",
+    "items": {
+      "plans": "Reisgegevens voor AI-plannen, ‘Plan wijzigen’, Mijn stad en reisverslagen: steden, data, budget, interesses, je notities en globale locatie",
+      "documents": "Tickets en boekingen die je uploadt, inclusief de namen en gegevens erop",
+      "photos": "Foto's die je maakt om een menu of bord te vertalen, of om ‘Wat is dit?’ te vragen",
+      "travelInfo": "Het land van je paspoort en je bestemming voor visuminformatie"
+    },
+    "footer": "Er wordt niets verstuurd tot je een van deze functies gebruikt. Je kunt dit altijd uitzetten in Profiel. Andere functies blijven werken zonder AI.",
+    "allow": "Toestaan",
+    "notNow": "Niet nu",
+    "declined": "Deze functie gebruikt AI. Sta AI-functies toe om haar te gebruiken, of zet ze later aan in Profiel.",
+    "settingLabel": "AI-functies",
+    "on": "Aan",
+    "off": "Uit",
+    "withdrawTitle": "AI-functies uitzetten?",
+    "withdrawBody": "Yola stuurt je inhoud niet meer naar Google Gemini. AI-plannen, tickets lezen, fotovertaling en visuminfo vragen dan opnieuw om toestemming.",
+    "withdraw": "Uitzetten"
   }
 }

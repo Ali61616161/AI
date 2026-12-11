@@ -215,7 +215,8 @@
       "unknown": "出错了，请重试。",
       "identity_locked": "出生年份无法更改。如需更正，请联系客服。",
       "suspended": "由于收到多项举报，你的账号已暂时关闭旅伴功能。如果你认为有误，请联系客服。",
-      "invalid_birth_date": "请输入有效的出生日期。"
+      "invalid_birth_date": "请输入有效的出生日期。",
+      "objectionable": "内容包含 Yola 不允许的词语。请修改后重试。"
     },
     "traveler": "旅行者",
     "accept": "接受",
@@ -384,7 +385,8 @@
       "not_configured": "服务器尚未配置。",
       "ai_failed": "AI 无法识别该文件，请换一张更清晰的照片再试。",
       "no_reservations": "该文件中未找到预订信息。",
-      "network": "连接错误，请检查网络后重试。"
+      "network": "连接错误，请检查网络后重试。",
+      "ai_consent": "$t(aiConsent.declined)"
     }
   },
   "review": {
@@ -463,7 +465,8 @@
       "ai_failed": "无法生成路线，请稍后再试。",
       "not_configured": "服务器尚未配置。AI 连接将在第 15 步完成。",
       "no_dates": "此行程没有开始和结束日期。",
-      "network": "连接错误，请检查网络后重试。"
+      "network": "连接错误，请检查网络后重试。",
+      "ai_consent": "$t(aiConsent.declined)"
     },
     "customize": "自定义行程（可选）",
     "customizeHide": "收起自定义",
@@ -656,7 +659,8 @@
       "upstream_failed": "翻译失败，请重试。",
       "ai_failed": "无法识别照片，请换一张更清晰明亮的照片。",
       "file_too_large": "照片太大。",
-      "network": "没有网络连接，请重试。"
+      "network": "没有网络连接，请重试。",
+      "ai_consent": "$t(aiConsent.declined)"
     },
     "quotaLeft_other": "今天还剩 {{count}} 次免费翻译",
     "voice": {
@@ -811,7 +815,8 @@
       "quota_exceeded": "今日免费签证查询次数已用完。升级即可无限查询。",
       "not_configured": "签证信息尚未连接。",
       "ai_failed": "无法获取签证信息，请重试。",
-      "network": "没有网络连接，请重试。"
+      "network": "没有网络连接，请重试。",
+      "ai_consent": "$t(aiConsent.declined)"
     }
   },
   "jetlag": {
@@ -1276,7 +1281,8 @@
       "not_configured": "此功能暂未开放。",
       "no_home_city": "请先添加你的常住城市。",
       "ai_failed": "暂时无法生成计划，请重试。",
-      "network": "没有网络连接，请重试。"
+      "network": "没有网络连接，请重试。",
+      "ai_consent": "$t(aiConsent.declined)"
     },
     "showMore": "更多",
     "showLess": "收起"
@@ -1779,7 +1785,8 @@
     "wrongPassword": "密码错误。",
     "codeSendFailed": "验证码发送失败，请重试。",
     "deleteFailed": "无法删除账户。请检查网络后重试。",
-    "wrongCode": "验证码错误或已过期。"
+    "wrongCode": "验证码错误或已过期。",
+    "appleCancelled": "请通过 Apple 确认以完成删除账户。如果验证码已过期，请重新获取。"
   },
   "wallet": {
     "title": "钱包",
@@ -2222,5 +2229,25 @@
       "to": "结束"
     },
     "systemNote": "也可以在 iPhone 设置 → Yola 中关闭所有通知。"
+  },
+  "aiConsent": {
+    "title": "使用 AI 功能？",
+    "body": "Yola 的部分功能使用 Google 的 AI 服务 Google Gemini。为使其正常工作，Yola 会通过我们的服务器将你选择的内容发送给 Google：",
+    "items": {
+      "plans": "用于 AI 行程、“更改计划”、我的城市和旅行报告的行程信息：城市、日期、预算、兴趣、你的笔记和大致位置",
+      "documents": "你上传的车票、机票和预订，包括其中的姓名和信息",
+      "photos": "你为翻译菜单或标牌、或询问“这是什么？”而拍摄的照片",
+      "travelInfo": "用于签证信息的护照国家和目的地"
+    },
+    "footer": "在你使用这些功能之前不会发送任何内容。你可以随时在“个人资料”中关闭。其他功能无需 AI 也可正常使用。",
+    "allow": "允许",
+    "notNow": "暂不",
+    "declined": "此功能使用 AI。请允许 AI 功能后使用，或稍后在“个人资料”中开启。",
+    "settingLabel": "AI 功能",
+    "on": "开",
+    "off": "关",
+    "withdrawTitle": "关闭 AI 功能？",
+    "withdrawBody": "Yola 将停止向 Google Gemini 发送你的内容。AI 行程、票据识别、照片翻译和签证信息将再次请求许可。",
+    "withdraw": "关闭"
   }
 }

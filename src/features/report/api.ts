@@ -1,6 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 
 import { notePositiveMoment } from '@/features/engagement/rating';
+import { ensureAiConsent } from '@/features/legal/ai-consent';
 import { getSupabase, isSupabaseConfigured } from '@/lib/supabase';
 import { useTranslatedTexts } from '@/features/translate/use-translated-texts';
 import { useSessionStore } from '@/stores/session-store';
@@ -43,8 +44,10 @@ export function useGenerateReport(tripId: string) {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: async (input: { overallRating: number | null; routeRating: number | null; feedback: string }) => {
+      // AI özeti Google Gemini'ye gider: izin yoksa rapor sadece istatistiklerle yazılır.
+      const ai = await ensureAiConsent();
       const { data, error } = await getSupabase().functions.invoke('trip-report', {
-        body: { trip_id: tripId, overall_rating: input.overallRating ?? undefined, route_rating: input.routeRating ?? undefined, feedback: input.feedback },
+        body: { trip_id: tripId, overall_rating: input.overallRating ?? undefined, route_rating: input.routeRating ?? undefined, feedback: input.feedback, ai },
       });
       if (error) throw error;
       return data as { ai_failed: boolean };

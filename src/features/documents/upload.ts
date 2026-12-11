@@ -6,6 +6,7 @@ import { FunctionsHttpError } from '@supabase/supabase-js';
 import { Platform } from 'react-native';
 
 import { normalizeParsedDocument, type ParsedDocument } from '../../../supabase/functions/_shared/documents.ts';
+import { isAiConsentDeclined } from '@/features/legal/ai-consent';
 import { getSupabase } from '@/lib/supabase';
 
 export type LocalFile = {
@@ -38,6 +39,7 @@ export type UploadErrorCode =
   | 'not_configured'
   | 'ai_failed'
   | 'no_reservations'
+  | 'ai_consent'
   | 'network';
 
 export class UploadError extends Error {
@@ -172,7 +174,8 @@ export async function parseDocument(documentId: string): Promise<ParsedDocument>
   });
   if (error) {
     let code: UploadErrorCode = 'network';
-    if (error instanceof FunctionsHttpError) {
+    if (isAiConsentDeclined(error)) code = 'ai_consent';
+    else if (error instanceof FunctionsHttpError) {
       const body = await error.context.json().catch(() => null);
       code = SERVER_CODES[body?.error?.code] ?? 'ai_failed';
     }

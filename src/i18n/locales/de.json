@@ -217,7 +217,8 @@
       "unknown": "Etwas ist schiefgelaufen. Bitte erneut versuchen.",
       "identity_locked": "Das Geburtsjahr kann nicht geändert werden. Wende dich zur Korrektur an den Support.",
       "suspended": "Reisende treffen ist für dein Konto vorübergehend gesperrt, weil mehrere Meldungen vorliegen. Wenn du das für einen Fehler hältst, kontaktiere den Support.",
-      "invalid_birth_date": "Gib ein gültiges Geburtsdatum ein."
+      "invalid_birth_date": "Gib ein gültiges Geburtsdatum ein.",
+      "objectionable": "Der Text enthält Wörter, die in Yola nicht erlaubt sind. Bitte ändere ihn und versuche es erneut."
     },
     "traveler": "Reisende(r)",
     "accept": "Annehmen",
@@ -387,7 +388,8 @@
       "not_configured": "Der Server ist noch nicht eingerichtet.",
       "ai_failed": "Die KI konnte das Dokument nicht lesen. Versuch es mit einem schärferen Foto.",
       "no_reservations": "In diesem Dokument wurden keine Buchungsdaten gefunden.",
-      "network": "Verbindungsfehler. Prüfe deine Internetverbindung und versuch es erneut."
+      "network": "Verbindungsfehler. Prüfe deine Internetverbindung und versuch es erneut.",
+      "ai_consent": "$t(aiConsent.declined)"
     }
   },
   "review": {
@@ -467,7 +469,8 @@
       "ai_failed": "Die Route konnte nicht erstellt werden. Versuch es gleich noch einmal.",
       "not_configured": "Der Server ist noch nicht eingerichtet. Die KI-Anbindung erfolgt in Schritt 15.",
       "no_dates": "Diese Reise hat kein Start- und Enddatum.",
-      "network": "Verbindungsfehler. Prüfe deine Internetverbindung und versuch es erneut."
+      "network": "Verbindungsfehler. Prüfe deine Internetverbindung und versuch es erneut.",
+      "ai_consent": "$t(aiConsent.declined)"
     },
     "customize": "Plan anpassen (optional)",
     "customizeHide": "Anpassung ausblenden",
@@ -664,7 +667,8 @@
       "upstream_failed": "Übersetzung fehlgeschlagen. Bitte erneut versuchen.",
       "ai_failed": "Das Foto konnte nicht gelesen werden. Versuche ein schärferes, helleres Foto.",
       "file_too_large": "Das Foto ist zu groß.",
-      "network": "Keine Verbindung. Bitte erneut versuchen."
+      "network": "Keine Verbindung. Bitte erneut versuchen.",
+      "ai_consent": "$t(aiConsent.declined)"
     },
     "quotaLeft_one": "Heute noch {{count}} kostenlose Übersetzung",
     "quotaLeft_other": "Heute noch {{count}} kostenlose Übersetzungen",
@@ -822,7 +826,8 @@
       "quota_exceeded": "Du hast die kostenlosen Visumabfragen für heute aufgebraucht. Upgrade für unbegrenzte Abfragen.",
       "not_configured": "Visuminformationen sind noch nicht verbunden.",
       "ai_failed": "Visuminformationen konnten nicht geladen werden. Bitte erneut versuchen.",
-      "network": "Keine Verbindung. Bitte erneut versuchen."
+      "network": "Keine Verbindung. Bitte erneut versuchen.",
+      "ai_consent": "$t(aiConsent.declined)"
     }
   },
   "jetlag": {
@@ -1303,7 +1308,8 @@
       "not_configured": "Diese Funktion ist noch nicht verfügbar.",
       "no_home_city": "Füg zuerst deinen Wohnort hinzu.",
       "ai_failed": "Wir konnten gerade keinen Plan erstellen. Versuch es noch mal.",
-      "network": "Keine Verbindung. Versuch es noch mal."
+      "network": "Keine Verbindung. Versuch es noch mal.",
+      "ai_consent": "$t(aiConsent.declined)"
     },
     "showMore": "Mehr",
     "showLess": "Weniger"
@@ -1817,7 +1823,8 @@
     "wrongPassword": "Falsches Passwort.",
     "codeSendFailed": "Code konnte nicht gesendet werden. Versuche es erneut.",
     "deleteFailed": "Konto konnte nicht gelöscht werden. Prüfe deine Verbindung und versuche es erneut.",
-    "wrongCode": "Der Code ist falsch oder abgelaufen."
+    "wrongCode": "Der Code ist falsch oder abgelaufen.",
+    "appleCancelled": "Bestätige mit Apple, um das Löschen deines Kontos abzuschließen. Wenn der Code abgelaufen ist, fordere einen neuen an."
   },
   "wallet": {
     "title": "Wallet",
@@ -2261,5 +2268,25 @@
       "to": "Bis"
     },
     "systemNote": "Du kannst alle Mitteilungen auch in den iPhone-Einstellungen → Yola ausschalten."
+  },
+  "aiConsent": {
+    "title": "KI-Funktionen nutzen?",
+    "body": "Einige Yola-Funktionen nutzen Google Gemini, einen KI-Dienst von Google. Damit sie funktionieren, sendet Yola die von dir gewählten Inhalte über unsere Server an Google:",
+    "items": {
+      "plans": "Reisedaten für KI-Pläne, „Plan ändern“, Meine Stadt und Reiseberichte: Städte, Daten, Budget, Interessen, deine Notizen und ungefährer Standort",
+      "documents": "Hochgeladene Tickets und Buchungen, einschließlich der Namen und Angaben darauf",
+      "photos": "Fotos, die du aufnimmst, um eine Speisekarte oder ein Schild zu übersetzen oder „Was ist das?“ zu fragen",
+      "travelInfo": "Dein Passland und Reiseziel für Visainformationen"
+    },
+    "footer": "Es wird nichts gesendet, bis du eine dieser Funktionen nutzt. Du kannst das jederzeit im Profil ausschalten. Andere Funktionen laufen ohne KI weiter.",
+    "allow": "Erlauben",
+    "notNow": "Nicht jetzt",
+    "declined": "Diese Funktion nutzt KI. Erlaube KI-Funktionen, um sie zu verwenden, oder schalte sie später im Profil ein.",
+    "settingLabel": "KI-Funktionen",
+    "on": "An",
+    "off": "Aus",
+    "withdrawTitle": "KI-Funktionen ausschalten?",
+    "withdrawBody": "Yola sendet deine Inhalte nicht mehr an Google Gemini. KI-Pläne, Ticketerkennung, Fotoübersetzung und Visainfos fragen dann erneut um Erlaubnis.",
+    "withdraw": "Ausschalten"
   }
 }

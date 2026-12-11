@@ -221,7 +221,8 @@
       "unknown": "Coś poszło nie tak. Spróbuj ponownie.",
       "identity_locked": "Roku urodzenia nie można zmienić. Skontaktuj się z pomocą techniczną, aby go poprawić.",
       "suspended": "Poznawanie podróżników jest tymczasowo wyłączone dla twojego konta z powodu wielu zgłoszeń. Jeśli uważasz, że to pomyłka, skontaktuj się z pomocą techniczną.",
-      "invalid_birth_date": "Podaj prawidłową datę urodzenia."
+      "invalid_birth_date": "Podaj prawidłową datę urodzenia.",
+      "objectionable": "Tekst zawiera słowa niedozwolone w Yola. Zmień go i spróbuj ponownie."
     },
     "traveler": "Podróżnik",
     "accept": "Akceptuj",
@@ -391,7 +392,8 @@
       "not_configured": "Serwer nie został jeszcze skonfigurowany.",
       "ai_failed": "AI nie mogło odczytać dokumentu. Spróbuj ponownie z ostrzejszym zdjęciem.",
       "no_reservations": "W tym dokumencie nie znaleziono danych rezerwacji.",
-      "network": "Błąd połączenia. Sprawdź internet i spróbuj ponownie."
+      "network": "Błąd połączenia. Sprawdź internet i spróbuj ponownie.",
+      "ai_consent": "$t(aiConsent.declined)"
     },
     "statusDone_few": "Znaleziono {{count}} rezerwacje",
     "statusDone_many": "Znaleziono {{count}} rezerwacji"
@@ -473,7 +475,8 @@
       "ai_failed": "Nie udało się zbudować trasy. Spróbuj za chwilę.",
       "not_configured": "Serwer nie został jeszcze skonfigurowany. Połączenie z AI ustawia się w kroku 15.",
       "no_dates": "Ta podróż nie ma daty rozpoczęcia i zakończenia.",
-      "network": "Błąd połączenia. Sprawdź internet i spróbuj ponownie."
+      "network": "Błąd połączenia. Sprawdź internet i spróbuj ponownie.",
+      "ai_consent": "$t(aiConsent.declined)"
     },
     "customize": "Dostosuj plan (opcjonalnie)",
     "customizeHide": "Ukryj dostosowanie",
@@ -680,7 +683,8 @@
       "upstream_failed": "Tłumaczenie nie powiodło się. Spróbuj ponownie.",
       "ai_failed": "Nie udało się odczytać zdjęcia. Spróbuj ostrzejszego, dobrze oświetlonego zdjęcia.",
       "file_too_large": "Zdjęcie jest zbyt duże.",
-      "network": "Brak połączenia. Spróbuj ponownie."
+      "network": "Brak połączenia. Spróbuj ponownie.",
+      "ai_consent": "$t(aiConsent.declined)"
     },
     "quotaLeft_one": "Dziś zostało {{count}} bezpłatne tłumaczenie",
     "quotaLeft_other": "Dziś zostało {{count}} bezpłatnych tłumaczeń",
@@ -842,7 +846,8 @@
       "quota_exceeded": "Wykorzystano dzisiejsze bezpłatne sprawdzenia wiz. Przejdź na wyższy plan, by sprawdzać bez limitu.",
       "not_configured": "Informacje o wizach nie są jeszcze podłączone.",
       "ai_failed": "Nie udało się pobrać informacji o wizie. Spróbuj ponownie.",
-      "network": "Brak połączenia. Spróbuj ponownie."
+      "network": "Brak połączenia. Spróbuj ponownie.",
+      "ai_consent": "$t(aiConsent.declined)"
     },
     "maxStay_few": "Do {{count}} dni",
     "maxStay_many": "Do {{count}} dni"
@@ -1349,7 +1354,8 @@
       "not_configured": "Ta funkcja nie jest jeszcze dostępna.",
       "no_home_city": "Najpierw dodaj swoje miasto.",
       "ai_failed": "Nie udało się teraz przygotować planu. Spróbuj ponownie.",
-      "network": "Brak połączenia. Spróbuj ponownie."
+      "network": "Brak połączenia. Spróbuj ponownie.",
+      "ai_consent": "$t(aiConsent.declined)"
     },
     "showMore": "Więcej",
     "showLess": "Mniej",
@@ -1893,7 +1899,8 @@
     "wrongPassword": "Nieprawidłowe hasło.",
     "codeSendFailed": "Nie udało się wysłać kodu. Spróbuj ponownie.",
     "deleteFailed": "Nie udało się usunąć konta. Sprawdź połączenie i spróbuj ponownie.",
-    "wrongCode": "Kod jest nieprawidłowy lub wygasł."
+    "wrongCode": "Kod jest nieprawidłowy lub wygasł.",
+    "appleCancelled": "Potwierdź przez Apple, aby dokończyć usuwanie konta. Jeśli kod wygasł, poproś o nowy."
   },
   "wallet": {
     "title": "Portfel",
@@ -2339,5 +2346,25 @@
       "to": "Do"
     },
     "systemNote": "Wszystkie powiadomienia wyłączysz też w Ustawieniach iPhone → Yola."
+  },
+  "aiConsent": {
+    "title": "Używać funkcji AI?",
+    "body": "Niektóre funkcje Yola korzystają z Google Gemini, usługi AI firmy Google. Aby działały, Yola wysyła wybrane przez Ciebie treści do Google przez nasze serwery:",
+    "items": {
+      "plans": "Dane podróży do planów AI, „Zmień plan”, Moje miasto i raportów z podróży: miasta, daty, budżet, zainteresowania, Twoje notatki i przybliżona lokalizacja",
+      "documents": "Przesłane bilety i rezerwacje, w tym widoczne na nich nazwiska i dane",
+      "photos": "Zdjęcia robione, by przetłumaczyć menu lub tablicę albo zapytać „Co to jest?”",
+      "travelInfo": "Kraj Twojego paszportu i cel podróży do informacji o wizach"
+    },
+    "footer": "Nic nie jest wysyłane, dopóki nie użyjesz jednej z tych funkcji. Możesz to wyłączyć w każdej chwili w Profilu. Inne funkcje działają bez AI.",
+    "allow": "Zezwól",
+    "notNow": "Nie teraz",
+    "declined": "Ta funkcja korzysta z AI. Zezwól na funkcje AI, aby jej użyć, lub włącz je później w Profilu.",
+    "settingLabel": "Funkcje AI",
+    "on": "Włączone",
+    "off": "Wyłączone",
+    "withdrawTitle": "Wyłączyć funkcje AI?",
+    "withdrawBody": "Yola przestanie wysyłać Twoje treści do Google Gemini. Plany AI, odczyt biletów, tłumaczenie zdjęć i informacje o wizach znów poproszą o zgodę.",
+    "withdraw": "Wyłącz"
   }
 }

@@ -23,6 +23,7 @@ import { usePassportPower } from '@/features/identity/use-passport-power';
 import { resetLocalUserData } from '@/features/auth/reset-local-data';
 import { useIsModerator } from '@/features/social/api';
 import { useCurrentPlan } from '@/features/subscription/purchases';
+import { ensureAiConsent, useAiConsentStore } from '@/features/legal/ai-consent';
 import { getSupabase, isSupabaseConfigured } from '@/lib/supabase';
 import { useAppearanceStore, type Appearance } from '@/stores/appearance-store';
 import { useIsSignedIn, useSessionStore } from '@/stores/session-store';
@@ -69,6 +70,19 @@ export default function ProfileScreen() {
     setConfirmDelete(false);
     await getSupabase().auth.signOut().catch(() => undefined);
     await resetLocalUserData();
+  }
+
+  const aiConsent = useAiConsentStore((s) => s.status);
+  /** Yapay zeka veri izni: açıksa geri alma onayı, kapalıysa izin penceresi. */
+  function toggleAiConsent() {
+    if (aiConsent !== 'granted') {
+      void ensureAiConsent();
+      return;
+    }
+    Alert.alert(t('aiConsent.withdrawTitle'), t('aiConsent.withdrawBody'), [
+      { text: t('common.cancel'), style: 'cancel' },
+      { text: t('aiConsent.withdraw'), style: 'destructive', onPress: () => useAiConsentStore.getState().setStatus('denied') },
+    ]);
   }
 
   function confirmSignOut() {
@@ -219,6 +233,7 @@ export default function ProfileScreen() {
           <ListRow icon="shield-checkmark-outline" label={t('legal.privacy')} onPress={() => router.push({ pathname: '/legal', params: { doc: 'privacy' } })} />
           <ListRow icon="document-text-outline" label={t('legal.terms')} onPress={() => router.push({ pathname: '/legal', params: { doc: 'terms' } })} />
           <ListRow icon="reader-outline" label={t('legal.kvkk')} onPress={() => router.push({ pathname: '/legal', params: { doc: 'kvkk' } })} />
+          <ListRow icon="sparkles-outline" label={`${t('aiConsent.settingLabel')} · ${aiConsent === 'granted' ? t('aiConsent.on') : t('aiConsent.off')}`} onPress={toggleAiConsent} />
           {Features.monetization && adPrivacyOptionsAvailable && !isPro && <ListRow icon="megaphone-outline" label={t('ads.privacyOptions')} onPress={openAdPrivacyOptions} />}
           <ListRow icon="log-out-outline" label={t('profile.signOut')} onPress={confirmSignOut} />
           {session && isSupabaseConfigured() && (

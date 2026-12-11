@@ -9,6 +9,7 @@ import { I18nextProvider } from 'react-i18next';
 
 import { usePushRegistration } from '@/features/push/push';
 import { useAuthListener } from '@/features/auth/use-auth-listener';
+import { AiConsentSheet } from '@/features/legal/ai-consent-sheet';
 import { OfflineBanner } from '@/features/offline/offline-banner';
 import i18n, { initI18n } from '@/i18n';
 import { initMonitoring, withMonitoring } from '@/lib/monitoring';
@@ -105,6 +106,7 @@ function RootLayout() {
             <Stack.Screen name="legal" options={{ presentation: 'modal' }} />
           </Stack>
           </Fragment>
+          <AiConsentSheet />
         </ThemeProvider>
       </PersistQueryClientProvider>
     </I18nextProvider>

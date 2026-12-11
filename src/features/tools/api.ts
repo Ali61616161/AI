@@ -2,6 +2,7 @@ import { FunctionsHttpError } from '@supabase/supabase-js';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 
 import { getRate } from '@/lib/fx';
+import { isAiConsentDeclined } from '@/features/legal/ai-consent';
 import { getSupabase, isSupabaseConfigured } from '@/lib/supabase';
 import { useSessionStore } from '@/stores/session-store';
 
@@ -175,7 +176,7 @@ export function useSavePassport() {
 }
 
 export type VisaResult = VisaInfo & { passport: string; destination: string };
-export type ToolErrorCode = 'quota_exceeded' | 'not_configured' | 'ai_failed' | 'network';
+export type ToolErrorCode = 'quota_exceeded' | 'not_configured' | 'ai_failed' | 'ai_consent' | 'network';
 
 export class ToolError extends Error {
   constructor(readonly code: ToolErrorCode) {
@@ -192,6 +193,7 @@ export function useVisaInfo(passport: string | null, destination: string | null)
     queryFn: async () => {
       const { data, error } = await getSupabase().functions.invoke('travel-info', { body: { passport, destination } });
       if (error) {
+        if (isAiConsentDeclined(error)) throw new ToolError('ai_consent');
         const code = error instanceof FunctionsHttpError ? (await error.context.json().catch(() => null))?.error?.code : null;
         throw new ToolError(code === 'quota_exceeded' || code === 'not_configured' ? code : error instanceof FunctionsHttpError ? 'ai_failed' : 'network');
       }

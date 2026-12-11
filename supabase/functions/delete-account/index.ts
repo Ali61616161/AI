@@ -2,12 +2,17 @@
 // hesap silme, KVKK/GDPR). Yüklenen belgeler depodan silinir; kullanıcı
 // silinince veritabanındaki tüm kayıtları cascade ile silinir.
 //
-//   POST { "confirm": "DELETE" } → 204
+//   POST { "confirm": "DELETE", "appleAuthorizationCode"?: string } → 204
 //
-// Gerekli sunucu sırrı: SUPABASE_SERVICE_ROLE_KEY (Supabase verir).
+// Apple ile giriş yapan kullanıcılarda uygulama silmeden hemen önce Apple'dan yeni bir yetki kodu alıp
+// gönderir; Apple'daki yetki de iptal edilir (TN3194). Ayrıntı: ../_shared/apple-revoke.ts.
+//
+// Gerekli sunucu sırrı: SUPABASE_SERVICE_ROLE_KEY (Supabase verir). Apple iptali için APPLE_SIGNIN_KEY,
+// APPLE_SIGNIN_KEY_ID ve APPLE_TEAM_ID.
 import type { SupabaseClient } from 'npm:@supabase/supabase-js@2';
 
 import { adminClient } from '../_shared/admin.ts';
+import { appleConfig, hasAppleIdentity, revokeAppleAuthorization } from '../_shared/apple-revoke.ts';
 import { userClient } from '../_shared/auth.ts';
 import { isFreshLogin } from '../_shared/fresh-login.ts';
 import { corsHeaders, error } from '../_shared/http.ts';
@@ -69,6 +74,18 @@ Deno.serve(async (req) => {
     } catch (e) {
       console.error(`delete-account: ${bucket} cleanup failed`, e instanceof Error ? e.message : String(e));
       return error('bad_request', 500, 'cleanup_failed');
+    }
+  }
+
+  // Apple yetkisini iptal et. Başarısız olsa da hesap silinir: kullanıcının silme hakkı Apple'a bağlı kalmamalı.
+  if (hasAppleIdentity(user)) {
+    const code = typeof body?.appleAuthorizationCode === 'string' ? body.appleAuthorizationCode.trim().slice(0, 2000) : '';
+    const cfg = appleConfig((name) => Deno.env.get(name));
+    if (!cfg) console.warn('delete-account: Apple revoke skipped, APPLE_SIGNIN_* secrets are not set');
+    else if (!code) console.warn('delete-account: Apple revoke skipped, no authorization code from the app');
+    else {
+      const result = await revokeAppleAuthorization(cfg, code);
+      if (result !== 'revoked') console.warn(`delete-account: Apple revoke ${result}`);
     }
   }
 

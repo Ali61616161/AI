@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { Button } from '@/components/ui/button';
 import { Text } from '@/components/ui/text';
 import { TextField } from '@/components/ui/text-field';
+import { appleAuthorizationCodeForDeletion } from '@/features/auth/social-sign-in';
 import { getSupabase } from '@/lib/supabase';
 import { Radius, Spacing } from '@/theme/tokens';
 import { useTheme } from '@/theme/use-theme';
@@ -16,6 +17,7 @@ type Step = 'confirm' | 'password' | 'code';
  * e-postaya gelen kod). Sadece doğrulama geçilirse silme isteği gönderilir.
  */
 class DeleteFailed extends Error {}
+class AppleCancelled extends Error {}
 
 export function DeleteAccountModal({ visible, email, hasPassword, onClose, onDeleted }: { visible: boolean; email: string; hasPassword: boolean; onClose: () => void; onDeleted: () => void }) {
   const { t } = useTranslation();
@@ -39,7 +41,16 @@ export function DeleteAccountModal({ visible, email, hasPassword, onClose, onDel
   };
 
   async function deleteNow() {
-    const { error: deleteError } = await getSupabase().functions.invoke('delete-account', { body: { confirm: 'DELETE' } });
+    // Apple ile giriş yapan kullanıcıda Apple yetkisi de iptal edilir; bunun için Apple'dan yeni kod alınır.
+    const { data } = await getSupabase().auth.getUser();
+    const usesApple = (data.user?.app_metadata?.providers ?? []).includes('apple') || (data.user?.identities ?? []).some((i) => i.provider === 'apple');
+    let appleAuthorizationCode: string | null = null;
+    if (usesApple) {
+      const apple = await appleAuthorizationCodeForDeletion();
+      if (apple === 'cancelled') throw new AppleCancelled();
+      appleAuthorizationCode = apple.code;
+    }
+    const { error: deleteError } = await getSupabase().functions.invoke('delete-account', { body: { confirm: 'DELETE', ...(appleAuthorizationCode ? { appleAuthorizationCode } : {}) } });
     if (deleteError) throw new DeleteFailed();
     reset();
     onDeleted();
@@ -51,7 +62,7 @@ export function DeleteAccountModal({ visible, email, hasPassword, onClose, onDel
     try {
       await action();
     } catch (e) {
-      setError(e instanceof DeleteFailed ? t('deleteAccount.deleteFailed') : failure);
+      setError(e instanceof DeleteFailed ? t('deleteAccount.deleteFailed') : e instanceof AppleCancelled ? t('deleteAccount.appleCancelled') : failure);
     } finally {
       setBusy(false);
     }

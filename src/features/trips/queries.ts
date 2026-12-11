@@ -9,6 +9,7 @@ import { useTranslatedPlan } from '@/features/plan/plan-translation';
 import { notePositiveMoment } from '@/features/engagement/rating';
 import { scheduleTripReminders } from '@/features/engagement/trip-reminders';
 import { requestReminderPermission } from '@/features/travel/reminders';
+import { isAiConsentDeclined } from '@/features/legal/ai-consent';
 import { getSupabase, isSupabaseConfigured } from '@/lib/supabase';
 import { useSessionStore } from '@/stores/session-store';
 import type { Database, Json } from '@/types/database';
@@ -349,7 +350,7 @@ function useActivePlanRaw(tripId: string | undefined, userId: string | null | un
   });
 }
 
-export type GenerateErrorCode = 'quota_exceeded' | 'ai_failed' | 'not_configured' | 'no_dates' | 'network';
+export type GenerateErrorCode = 'quota_exceeded' | 'ai_failed' | 'not_configured' | 'no_dates' | 'ai_consent' | 'network';
 
 export class GenerateError extends Error {
   constructor(readonly code: GenerateErrorCode, message?: string) {
@@ -366,7 +367,8 @@ export function useGenerateItinerary(tripId: string) {
       const { data, error } = await getSupabase().functions.invoke('generate-itinerary', { body: { trip_id: tripId, ...(options && Object.keys(options).length ? { options } : {}) } });
       if (error) {
         let code: GenerateErrorCode = 'network';
-        if (error instanceof FunctionsHttpError) {
+        if (isAiConsentDeclined(error)) code = 'ai_consent';
+        else if (error instanceof FunctionsHttpError) {
           const body = await error.context.json().catch(() => null);
           const serverCode = body?.error?.code;
           const message: string | undefined = body?.error?.message;

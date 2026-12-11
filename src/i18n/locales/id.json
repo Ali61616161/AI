@@ -215,7 +215,8 @@
       "unknown": "Terjadi kesalahan. Silakan coba lagi.",
       "identity_locked": "Tahun lahirmu tidak dapat diubah. Hubungi dukungan untuk memperbaikinya.",
       "suspended": "Pertemuan pelancong dinonaktifkan sementara untuk akunmu karena beberapa laporan. Jika menurutmu ini keliru, hubungi dukungan.",
-      "invalid_birth_date": "Masukkan tanggal lahir yang valid."
+      "invalid_birth_date": "Masukkan tanggal lahir yang valid.",
+      "objectionable": "Teks ini berisi kata yang tidak diizinkan di Yola. Ubah lalu coba lagi."
     },
     "traveler": "Pelancong",
     "accept": "Terima",
@@ -384,7 +385,8 @@
       "not_configured": "Server belum dikonfigurasi.",
       "ai_failed": "AI tidak bisa membaca dokumen. Coba lagi dengan foto yang lebih tajam.",
       "no_reservations": "Tidak ada detail pemesanan yang ditemukan di dokumen ini.",
-      "network": "Kesalahan koneksi. Periksa internetmu dan coba lagi."
+      "network": "Kesalahan koneksi. Periksa internetmu dan coba lagi.",
+      "ai_consent": "$t(aiConsent.declined)"
     }
   },
   "review": {
@@ -463,7 +465,8 @@
       "ai_failed": "Tidak bisa menyusun rute. Coba lagi sebentar lagi.",
       "not_configured": "Server belum dikonfigurasi. Koneksi AI diatur di langkah 15.",
       "no_dates": "Perjalanan ini tidak punya tanggal mulai dan selesai.",
-      "network": "Kesalahan koneksi. Periksa internetmu dan coba lagi."
+      "network": "Kesalahan koneksi. Periksa internetmu dan coba lagi.",
+      "ai_consent": "$t(aiConsent.declined)"
     },
     "customize": "Sesuaikan rencana (opsional)",
     "customizeHide": "Sembunyikan penyesuaian",
@@ -656,7 +659,8 @@
       "upstream_failed": "Terjemahan gagal. Silakan coba lagi.",
       "ai_failed": "Tidak bisa membaca foto. Coba foto yang lebih tajam dan terang.",
       "file_too_large": "Foto terlalu besar.",
-      "network": "Tidak ada koneksi. Silakan coba lagi."
+      "network": "Tidak ada koneksi. Silakan coba lagi.",
+      "ai_consent": "$t(aiConsent.declined)"
     },
     "quotaLeft_other": "Sisa {{count}} terjemahan gratis hari ini",
     "voice": {
@@ -811,7 +815,8 @@
       "quota_exceeded": "Pengecekan visa gratis hari ini sudah terpakai. Upgrade untuk pengecekan tanpa batas.",
       "not_configured": "Informasi visa belum terhubung.",
       "ai_failed": "Tidak bisa mengambil informasi visa. Silakan coba lagi.",
-      "network": "Tidak ada koneksi. Silakan coba lagi."
+      "network": "Tidak ada koneksi. Silakan coba lagi.",
+      "ai_consent": "$t(aiConsent.declined)"
     }
   },
   "jetlag": {
@@ -1276,7 +1281,8 @@
       "not_configured": "Fitur ini belum tersedia.",
       "no_home_city": "Tambahkan kota tempat tinggalmu dulu.",
       "ai_failed": "Kami tidak bisa membuat rencana sekarang. Coba lagi.",
-      "network": "Tidak ada koneksi. Coba lagi."
+      "network": "Tidak ada koneksi. Coba lagi.",
+      "ai_consent": "$t(aiConsent.declined)"
     },
     "showMore": "Lainnya",
     "showLess": "Lebih sedikit"
@@ -1779,7 +1785,8 @@
     "wrongPassword": "Kata sandi salah.",
     "codeSendFailed": "Tidak bisa mengirim kode. Coba lagi.",
     "deleteFailed": "Tidak bisa menghapus akun. Periksa koneksimu dan coba lagi.",
-    "wrongCode": "Kode salah atau sudah kedaluwarsa."
+    "wrongCode": "Kode salah atau sudah kedaluwarsa.",
+    "appleCancelled": "Konfirmasi dengan Apple untuk menyelesaikan penghapusan akun. Jika kode sudah kedaluwarsa, minta kode baru."
   },
   "wallet": {
     "title": "Dompet",
@@ -2222,5 +2229,25 @@
       "to": "Sampai"
     },
     "systemNote": "Semua notifikasi juga bisa dimatikan di Pengaturan iPhone → Yola."
+  },
+  "aiConsent": {
+    "title": "Gunakan fitur AI?",
+    "body": "Beberapa fitur Yola memakai Google Gemini, layanan AI dari Google. Agar berfungsi, Yola mengirim konten yang kamu pilih ke Google melalui server kami:",
+    "items": {
+      "plans": "Detail perjalanan untuk rencana AI, \"Ubah rencana\", Kotaku, dan laporan perjalanan: kota, tanggal, anggaran, minat, catatanmu, dan perkiraan lokasi",
+      "documents": "Tiket dan pemesanan yang kamu unggah, termasuk nama dan detail di dalamnya",
+      "photos": "Foto yang kamu ambil untuk menerjemahkan menu atau papan, atau untuk bertanya \"Apa ini?\"",
+      "travelInfo": "Negara paspor dan tujuanmu untuk info visa"
+    },
+    "footer": "Tidak ada yang dikirim sampai kamu memakai salah satu fitur ini. Kamu bisa mematikannya kapan saja di Profil. Fitur lain tetap berjalan tanpa AI.",
+    "allow": "Izinkan",
+    "notNow": "Nanti saja",
+    "declined": "Fitur ini memakai AI. Izinkan fitur AI untuk memakainya, atau aktifkan nanti di Profil.",
+    "settingLabel": "Fitur AI",
+    "on": "Aktif",
+    "off": "Nonaktif",
+    "withdrawTitle": "Matikan fitur AI?",
+    "withdrawBody": "Yola akan berhenti mengirim kontenmu ke Google Gemini. Rencana AI, pembacaan tiket, terjemahan foto, dan info visa akan meminta izin lagi.",
+    "withdraw": "Matikan"
   }
 }

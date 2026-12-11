@@ -217,7 +217,8 @@
       "unknown": "Qualcosa è andato storto. Riprova.",
       "identity_locked": "L’anno di nascita non può essere modificato. Contatta l’assistenza per correggerlo.",
       "suspended": "Viaggiatori è temporaneamente disattivato sul tuo account per più segnalazioni. Se pensi sia un errore, contatta il supporto.",
-      "invalid_birth_date": "Inserisci una data di nascita valida."
+      "invalid_birth_date": "Inserisci una data di nascita valida.",
+      "objectionable": "Il testo contiene parole non consentite su Yola. Modificalo e riprova."
     },
     "traveler": "Viaggiatore",
     "accept": "Accetta",
@@ -387,7 +388,8 @@
       "not_configured": "Il server non è ancora configurato.",
       "ai_failed": "L’IA non è riuscita a leggere il documento. Riprova con una foto più nitida.",
       "no_reservations": "In questo documento non sono state trovate prenotazioni.",
-      "network": "Errore di connessione. Controlla internet e riprova."
+      "network": "Errore di connessione. Controlla internet e riprova.",
+      "ai_consent": "$t(aiConsent.declined)"
     }
   },
   "review": {
@@ -467,7 +469,8 @@
       "ai_failed": "Impossibile creare l’itinerario. Riprova tra poco.",
       "not_configured": "Il server non è ancora configurato. La connessione IA verrà fatta al passo 15.",
       "no_dates": "Questo viaggio non ha date di inizio e fine.",
-      "network": "Errore di connessione. Controlla internet e riprova."
+      "network": "Errore di connessione. Controlla internet e riprova.",
+      "ai_consent": "$t(aiConsent.declined)"
     },
     "customize": "Personalizza il piano (facoltativo)",
     "customizeHide": "Nascondi personalizzazione",
@@ -664,7 +667,8 @@
       "upstream_failed": "Traduzione non riuscita. Riprova.",
       "ai_failed": "Impossibile leggere la foto. Prova una foto più nitida e luminosa.",
       "file_too_large": "La foto è troppo grande.",
-      "network": "Nessuna connessione. Riprova."
+      "network": "Nessuna connessione. Riprova.",
+      "ai_consent": "$t(aiConsent.declined)"
     },
     "quotaLeft_one": "Oggi ti resta {{count}} traduzione gratuita",
     "quotaLeft_other": "Oggi ti restano {{count}} traduzioni gratuite",
@@ -822,7 +826,8 @@
       "quota_exceeded": "Hai usato le verifiche gratuite di oggi. Passa a un piano superiore per verifiche illimitate.",
       "not_configured": "Le informazioni sui visti non sono ancora collegate.",
       "ai_failed": "Impossibile ottenere le informazioni. Riprova.",
-      "network": "Nessuna connessione. Riprova."
+      "network": "Nessuna connessione. Riprova.",
+      "ai_consent": "$t(aiConsent.declined)"
     }
   },
   "jetlag": {
@@ -1303,7 +1308,8 @@
       "not_configured": "Questa funzione non è ancora disponibile.",
       "no_home_city": "Prima aggiungi la tua città.",
       "ai_failed": "Non riusciamo a creare un piano ora. Riprova.",
-      "network": "Nessuna connessione. Riprova."
+      "network": "Nessuna connessione. Riprova.",
+      "ai_consent": "$t(aiConsent.declined)"
     },
     "showMore": "Altro",
     "showLess": "Meno"
@@ -1817,7 +1823,8 @@
     "wrongPassword": "Password errata.",
     "codeSendFailed": "Impossibile inviare il codice. Riprova.",
     "deleteFailed": "Impossibile eliminare l'account. Controlla la connessione e riprova.",
-    "wrongCode": "Il codice è errato o scaduto."
+    "wrongCode": "Il codice è errato o scaduto.",
+    "appleCancelled": "Conferma con Apple per completare l'eliminazione dell'account. Se il codice è scaduto, richiedine uno nuovo."
   },
   "wallet": {
     "title": "Portafoglio",
@@ -2261,5 +2268,25 @@
       "to": "A"
     },
     "systemNote": "Puoi disattivarle tutte anche da Impostazioni iPhone → Yola."
+  },
+  "aiConsent": {
+    "title": "Usare le funzioni di IA?",
+    "body": "Alcune funzioni di Yola usano Google Gemini, un servizio di IA di Google. Per farle funzionare, Yola invia a Google, tramite i nostri server, i contenuti che scegli:",
+    "items": {
+      "plans": "Dati del viaggio per i piani IA, «Cambia il piano», La mia città e i resoconti di viaggio: città, date, budget, interessi, le tue note e la posizione approssimativa",
+      "documents": "Biglietti e prenotazioni che carichi, compresi i nomi e i dati riportati",
+      "photos": "Foto che scatti per tradurre un menu o un cartello, o per chiedere «Che cos'è?»",
+      "travelInfo": "Il paese del tuo passaporto e la destinazione per le info sui visti"
+    },
+    "footer": "Non viene inviato nulla finché non usi una di queste funzioni. Puoi disattivarle quando vuoi dal Profilo. Le altre funzioni continuano a funzionare senza IA.",
+    "allow": "Consenti",
+    "notNow": "Non ora",
+    "declined": "Questa funzione usa l'IA. Consenti le funzioni di IA per usarla o attivale più tardi dal Profilo.",
+    "settingLabel": "Funzioni di IA",
+    "on": "Attive",
+    "off": "Disattivate",
+    "withdrawTitle": "Disattivare le funzioni di IA?",
+    "withdrawBody": "Yola smetterà di inviare i tuoi contenuti a Google Gemini. Piani IA, lettura dei biglietti, traduzione di foto e info sui visti chiederanno di nuovo il permesso.",
+    "withdraw": "Disattiva"
   }
 }
