@@ -13,6 +13,7 @@ import { useCreateManualTrip, useTrips } from '@/features/trips/queries';
 import { isDuplicateNameError, isDuplicateTripName } from '@/features/trips/trip-name';
 import { normalizeAnswers } from '@/features/trips/trip-answers';
 import { TripQuestions, useDefaultTripAnswers } from '@/features/trips/trip-questions';
+import { isNetworkError } from '@/lib/network-error';
 import { useSessionStore } from '@/stores/session-store';
 
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
@@ -52,6 +53,7 @@ export default function NewTripScreen() {
   async function submit() {
     setShowErrors(true);
     if (answerErrors || !valid) return;
+    // Hata düğmenin üstünde yazar (create.isError); girilenler ekranda kalır.
     const id = await create.mutateAsync({
       title: finalTitle,
       start,
@@ -62,7 +64,8 @@ export default function NewTripScreen() {
       budget: normalized.budgetTier,
       interests: answers.interests,
       answers,
-    });
+    }).catch(() => null);
+    if (!id) return;
     // Okul / grup gezisinde plan kendiliğinden üretilmez: okulun programı belge olarak eklenince ya da kullanıcı
     // istediğinde ("Rotamı oluştur") kurulur. Diğerlerinde rota arka planda üretilir ve hazır seyahat açılır.
     if (answers.companion === 'school') router.replace({ pathname: '/trip/[id]', params: { id } });
@@ -70,7 +73,17 @@ export default function NewTripScreen() {
   }
 
   return (
-    <Screen footer={<Button title={t('newTrip.create')} disabled={!valid} loading={create.isPending} onPress={submit} />}>
+    <Screen
+      footer={
+        <>
+          {create.isError && !serverDuplicate && (
+            <Text variant="caption" color="danger" accessibilityRole="alert">
+              {isNetworkError(create.error) ? t('ticket.errors.network') : t('common.error')}
+            </Text>
+          )}
+          <Button title={t('newTrip.create')} disabled={!valid} loading={create.isPending} onPress={submit} />
+        </>
+      }>
       <ModalHeader title={t('newTrip.title')} subtitle={t('newTrip.subtitle')} />
       <DestinationField value={destination} onChange={setDestination} />
       <DateField label={t('dates.start')} value={start} onChange={changeStart} />
@@ -82,11 +95,6 @@ export default function NewTripScreen() {
         placeholder={city || t('newTrip.namePlaceholder')}
         error={duplicate || serverDuplicate ? t('newTrip.duplicateName') : null}
       />
-      {create.isError && !serverDuplicate && (
-        <Text variant="caption" color="danger">
-          {t('common.error')}
-        </Text>
-      )}
       <TripQuestions value={answers} onChange={setAnswers} tripStart={DATE.test(start) ? start : null} tripEnd={DATE.test(end) ? end : null} errors={showErrors ? normalized : null} />
       <Text variant="caption" color="textMuted">
         {t('newTrip.hint')}

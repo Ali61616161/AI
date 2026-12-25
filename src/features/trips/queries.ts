@@ -207,6 +207,8 @@ function tripPreferences(answers: TripAnswers | undefined) {
 export function useCreateTripFromDocuments() {
   const queryClient = useQueryClient();
   return useMutation({
+    // Bağlantı yokken beklemeye alınmaz, hemen hata verir: yoksa düğme (ya da "oluşturuluyor" ekranı) sonsuza dek döner.
+    networkMode: 'always',
     mutationFn: async (input: { draft: TripDraft; documentIds: string[]; tripId?: string; answers?: TripAnswers }) => {
       const preferences = tripPreferences(input.answers);
       const { data, error } = await getSupabase().rpc('create_trip_from_documents', {
@@ -241,6 +243,8 @@ export function useCreateTripFromDocuments() {
 export function useCreateManualTrip() {
   const queryClient = useQueryClient();
   return useMutation({
+    // Bağlantı yokken beklemeye alınmaz, hemen hata verir: yoksa düğme (ya da "oluşturuluyor" ekranı) sonsuza dek döner.
+    networkMode: 'always',
     mutationFn: async (input: { title: string; start: string; end: string; city: string; countryCode: string | null; companion: string; budget: string; interests: string[]; answers?: TripAnswers }) => {
       const { data, error } = await getSupabase().rpc('create_trip_manual', {
         p_title: input.title,
@@ -362,6 +366,8 @@ export class GenerateError extends Error {
 export function useGenerateItinerary(tripId: string) {
   const queryClient = useQueryClient();
   return useMutation({
+    // Bağlantı yokken beklemeye alınmaz, hemen hata verir: yoksa düğme (ya da "oluşturuluyor" ekranı) sonsuza dek döner.
+    networkMode: 'always',
     mutationFn: async (options?: PlanOptions) => {
       const { data, error } = await getSupabase().functions.invoke('generate-itinerary', { body: { trip_id: tripId, ...(options && Object.keys(options).length ? { options } : {}) } });
       if (error) {

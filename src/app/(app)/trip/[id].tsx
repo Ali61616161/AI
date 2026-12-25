@@ -49,7 +49,7 @@ export default function TripScreen() {
   const { t } = useTranslation();
   const { colors } = useTheme();
   const { id, genError } = useLocalSearchParams<{ id: string; genError?: string }>();
-  const { data: trip, isLoading, isError } = useTrip(id);
+  const { data: trip, isLoading, isError, refetch } = useTrip(id);
   const { data: plan, isLoading: planLoading } = useActivePlan(id);
   const generate = useGenerateItinerary(id);
   const userId = useSessionStore((s) => s.session?.user.id ?? s.userId);
@@ -60,6 +60,7 @@ export default function TripScreen() {
   if (isLoading) {
     return (
       <Screen>
+        <ModalHeader title={t('trips.title')} />
         <ActivityIndicator color={colors.primary} />
       </Screen>
     );
@@ -68,7 +69,9 @@ export default function TripScreen() {
     return (
       <Screen>
         <ModalHeader title={t('trips.title')} />
-        <EmptyState icon="alert-circle-outline" title={t('trip.notFound')} description={t('trips.loadFailed')} />
+        <EmptyState icon="alert-circle-outline" title={isError ? t('trips.loadFailed') : t('trip.notFound')} description={isError ? t('ticket.errors.network') : t('trips.loadFailed')}>
+          <Button title={t('common.retry')} variant="secondary" onPress={() => refetch()} />
+        </EmptyState>
       </Screen>
     );
   }

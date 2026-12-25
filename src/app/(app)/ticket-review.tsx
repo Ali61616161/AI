@@ -15,6 +15,7 @@ import { RESERVATION_ICONS, TRANSPORT_TYPES } from '@/features/documents/reserva
 import { useUploadStore } from '@/features/documents/upload-store';
 import { useCreateTripFromDocuments, useTrips } from '@/features/trips/queries';
 import { isDuplicateNameError, uniqueTripTitle } from '@/features/trips/trip-name';
+import { isNetworkError } from '@/lib/network-error';
 import { useSessionStore } from '@/stores/session-store';
 import { normalizeAnswers } from '@/features/trips/trip-answers';
 import { TripQuestions, useDefaultTripAnswers } from '@/features/trips/trip-questions';
@@ -243,7 +244,7 @@ export default function TicketReviewScreen() {
       if (tripId) router.push({ pathname: '/trip/[id]', params: { id } });
       else router.push({ pathname: '/trip-building', params: { tripId: id } });
     } catch (e) {
-      setFormError(isDuplicateNameError(e) ? t('newTrip.duplicateName') : t('review.createFailed', { message: e instanceof Error ? e.message : String(e) }));
+      setFormError(isDuplicateNameError(e) ? t('newTrip.duplicateName') : isNetworkError(e) ? t('ticket.errors.network') : t('review.createFailed', { message: e instanceof Error ? e.message : String(e) }));
     }
   }
 
