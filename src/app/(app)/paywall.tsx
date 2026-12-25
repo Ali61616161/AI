@@ -16,6 +16,7 @@ import { Text } from '@/components/ui/text';
 import {
   managementUrl,
   PurchaseCancelled,
+  PurchaseNotSynced,
   purchasesAvailable,
   useCurrentPlan,
   useOfferings,
@@ -59,10 +60,14 @@ export default function PaywallScreen() {
     { key: 'offline', free: '✓', pro: '✓' },
   ];
 
+  // Ödeme alındı ama hesaba işlenmedi: "Tekrar dene" aynı ürün için yalnızca eşitlemeyi yineler.
+  const unsynced = purchase.error instanceof PurchaseNotSynced ? purchase.variables : undefined;
+
   async function buy() {
-    if (!choice) return;
+    const item = unsynced?.item ?? choice;
+    if (!item) return;
     try {
-      await purchase.mutateAsync({ item: choice, tripId });
+      await purchase.mutateAsync({ item, tripId, alreadyPaid: Boolean(unsynced) });
       router.back();
     } catch (e) {
       if (!(e instanceof PurchaseCancelled)) console.warn('purchase failed', e);
@@ -131,6 +136,14 @@ export default function PaywallScreen() {
         <ActivityIndicator />
       ) : (
         <>
+          {options.length === 0 && (
+            <View style={[styles.state, { backgroundColor: colors.surface, borderColor: colors.border }]}>
+              <Ionicons name="cloud-offline-outline" size={22} color={colors.warning} />
+              <Text variant="body" style={styles.flex}>
+                {t('paywall.pricesUnavailable')}
+              </Text>
+            </View>
+          )}
           {options.map((o) => {
             const active = choice?.plan === o.plan;
             return (
@@ -161,11 +174,20 @@ export default function PaywallScreen() {
           })}
           {purchase.isError && !(purchase.error instanceof PurchaseCancelled) && (
             <Text variant="caption" color="danger">
-              {t('paywall.failed')}
+              {t(unsynced ? 'paywall.notSynced' : 'paywall.failed')}
             </Text>
           )}
-          <Button title={choice ? t('paywall.continue', { price: choice.priceString }) : t('common.loading')} loading={purchase.isPending} disabled={!choice} onPress={buy} />
+          {options.length === 0 ? (
+            <Button title={t('common.retry')} icon="refresh" loading={offerings.isFetching} onPress={() => offerings.refetch()} />
+          ) : (
+            <Button title={unsynced || !choice ? t('common.retry') : t('paywall.continue', { price: choice.priceString })} loading={purchase.isPending} onPress={buy} />
+          )}
           <Button title={t('paywall.restore')} variant="ghost" loading={restore.isPending} onPress={() => restore.mutate()} />
+          {restore.isError && (
+            <Text variant="caption" color="danger">
+              {t('paywall.restoreFailed')}
+            </Text>
+          )}
           {restore.isSuccess && (
             <Text variant="caption" color="success">
               {restore.data.plan === 'free' ? t('paywall.nothingToRestore') : t('paywall.restored')}

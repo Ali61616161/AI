@@ -975,7 +975,10 @@
       "pro_yearly": "Pro (jaarlijks)"
     },
     "manageHint": "Beheer je abonnement",
-    "upgradeHint": "Onbeperkt plannen, vertalen en meer"
+    "upgradeHint": "Onbeperkt plannen, vertalen en meer",
+    "pricesUnavailable": "De prijzen konden nu niet worden geladen. Controleer je verbinding en probeer het opnieuw.",
+    "notSynced": "Je betaling is gelukt, maar staat nog niet op je account. Tik op Opnieuw proberen; je betaalt niet nog een keer.",
+    "restoreFailed": "Aankopen konden niet worden hersteld. Probeer het opnieuw."
   },
   "newTrip": {
     "title": "Nieuwe reis",

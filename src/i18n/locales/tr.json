@@ -975,7 +975,10 @@
       "pro_yearly": "Pro (yıllık)"
     },
     "manageHint": "Aboneliğini yönet",
-    "upgradeHint": "Sınırsız planlama, çeviri ve daha fazlası"
+    "upgradeHint": "Sınırsız planlama, çeviri ve daha fazlası",
+    "pricesUnavailable": "Fiyatlar şu an yüklenemedi. Bağlantını kontrol edip tekrar dene.",
+    "notSynced": "Ödemen alındı ama hesabına henüz işlenmedi. Tekrar dene'ye dokun; yeniden ücret alınmaz.",
+    "restoreFailed": "Satın alımlar geri yüklenemedi. Tekrar dene."
   },
   "newTrip": {
     "title": "Yeni seyahat",

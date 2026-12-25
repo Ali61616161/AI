@@ -975,7 +975,10 @@
       "pro_yearly": "Pro (jährlich)"
     },
     "manageHint": "Abo verwalten",
-    "upgradeHint": "Unbegrenzt planen, übersetzen und mehr"
+    "upgradeHint": "Unbegrenzt planen, übersetzen und mehr",
+    "pricesUnavailable": "Die Preise konnten gerade nicht geladen werden. Prüfe deine Verbindung und versuche es erneut.",
+    "notSynced": "Deine Zahlung ist eingegangen, aber noch nicht in deinem Konto. Tippe auf „Erneut versuchen“; du zahlst nicht noch einmal.",
+    "restoreFailed": "Käufe konnten nicht wiederhergestellt werden. Versuche es erneut."
   },
   "newTrip": {
     "title": "Neue Reise",

@@ -956,7 +956,10 @@
       "pro_yearly": "Pro（年付）"
     },
     "manageHint": "管理订阅",
-    "upgradeHint": "无限规划、翻译等更多功能"
+    "upgradeHint": "无限规划、翻译等更多功能",
+    "pricesUnavailable": "暂时无法加载价格。请检查网络连接后重试。",
+    "notSynced": "付款已成功，但尚未同步到你的账户。请点按重试，不会再次扣费。",
+    "restoreFailed": "无法恢复购买，请重试。"
   },
   "newTrip": {
     "title": "新建行程",

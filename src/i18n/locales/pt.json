@@ -994,7 +994,10 @@
       "pro_yearly": "Pro (anual)"
     },
     "manageHint": "Gerencie sua assinatura",
-    "upgradeHint": "Planejamento ilimitado, tradução e mais"
+    "upgradeHint": "Planejamento ilimitado, tradução e mais",
+    "pricesUnavailable": "Não foi possível carregar os preços agora. Verifique sua conexão e tente de novo.",
+    "notSynced": "Seu pagamento foi aprovado, mas ainda não aparece na sua conta. Toque em tentar de novo; você não será cobrado outra vez.",
+    "restoreFailed": "Não foi possível restaurar as compras. Tente de novo."
   },
   "newTrip": {
     "title": "Nova viagem",

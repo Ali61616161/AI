@@ -83,17 +83,24 @@ async function syncWithServer(body: Record<string, unknown>) {
 
 export class PurchaseCancelled extends Error {}
 
+/** Mağaza ödemeyi aldı ama plan hesaba işlenemedi: yalnızca eşitleme yinelenir, yeniden satın alınmaz. */
+export class PurchaseNotSynced extends Error {}
+
 export function usePurchase() {
   const queryClient = useQueryClient();
   return useMutation({
-    mutationFn: async (input: { item: PlanPackage; tripId?: string | null }) => {
+    mutationFn: async (input: { item: PlanPackage; tripId?: string | null; alreadyPaid?: boolean }) => {
       try {
-        await Purchases.purchasePackage(input.item.pkg);
+        if (!input.alreadyPaid) await Purchases.purchasePackage(input.item.pkg);
       } catch (e) {
         if ((e as { userCancelled?: boolean }).userCancelled) throw new PurchaseCancelled();
         throw e;
       }
-      return input.item.plan === 'trip_pass' ? syncWithServer({ action: 'claim_trip_pass', trip_id: input.tripId }) : syncWithServer({ action: 'sync' });
+      try {
+        return await syncWithServer(input.item.plan === 'trip_pass' ? { action: 'claim_trip_pass', trip_id: input.tripId } : { action: 'sync' });
+      } catch (e) {
+        throw new PurchaseNotSynced(e instanceof Error ? e.message : String(e));
+      }
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['plan-status'] });

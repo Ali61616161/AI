@@ -975,7 +975,10 @@
       "pro_yearly": "Pro (yearly)"
     },
     "manageHint": "Manage your subscription",
-    "upgradeHint": "Unlimited planning, translation and more"
+    "upgradeHint": "Unlimited planning, translation and more",
+    "pricesUnavailable": "Prices couldn't be loaded right now. Check your connection and try again.",
+    "notSynced": "Your payment went through but isn't on your account yet. Tap Try again; you won't be charged again.",
+    "restoreFailed": "Purchases couldn't be restored. Try again."
   },
   "newTrip": {
     "title": "New trip",

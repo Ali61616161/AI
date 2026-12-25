@@ -956,7 +956,10 @@
       "pro_yearly": "Pro (tahunan)"
     },
     "manageHint": "Kelola langgananmu",
-    "upgradeHint": "Perencanaan tanpa batas, terjemahan, dan lainnya"
+    "upgradeHint": "Perencanaan tanpa batas, terjemahan, dan lainnya",
+    "pricesUnavailable": "Harga belum bisa dimuat. Periksa koneksimu lalu coba lagi.",
+    "notSynced": "Pembayaranmu berhasil tetapi belum masuk ke akunmu. Ketuk Coba lagi; kamu tidak akan ditagih lagi.",
+    "restoreFailed": "Pembelian tidak bisa dipulihkan. Coba lagi."
   },
   "newTrip": {
     "title": "Perjalanan baru",

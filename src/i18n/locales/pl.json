@@ -1013,7 +1013,10 @@
       "pro_yearly": "Pro (roczny)"
     },
     "manageHint": "Zarządzaj subskrypcją",
-    "upgradeHint": "Planowanie bez limitu, tłumaczenie i więcej"
+    "upgradeHint": "Planowanie bez limitu, tłumaczenie i więcej",
+    "pricesUnavailable": "Nie udało się teraz wczytać cen. Sprawdź połączenie i spróbuj ponownie.",
+    "notSynced": "Płatność przeszła, ale nie ma jej jeszcze na koncie. Dotknij Spróbuj ponownie; nie zapłacisz drugi raz.",
+    "restoreFailed": "Nie udało się przywrócić zakupów. Spróbuj ponownie."
   },
   "newTrip": {
     "title": "Nowa podróż",

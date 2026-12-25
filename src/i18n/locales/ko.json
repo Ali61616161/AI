@@ -956,7 +956,10 @@
       "pro_yearly": "Pro (연간)"
     },
     "manageHint": "구독 관리",
-    "upgradeHint": "무제한 계획, 번역 등"
+    "upgradeHint": "무제한 계획, 번역 등",
+    "pricesUnavailable": "지금은 가격을 불러올 수 없어요. 연결을 확인하고 다시 시도하세요.",
+    "notSynced": "결제는 완료됐지만 아직 계정에 반영되지 않았어요. 다시 시도를 누르세요. 다시 청구되지 않아요.",
+    "restoreFailed": "구매를 복원하지 못했어요. 다시 시도하세요."
   },
   "newTrip": {
     "title": "새 여행",
