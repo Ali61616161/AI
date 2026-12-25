@@ -43,7 +43,7 @@
   },
   "tabs": {
     "today": "Vandaag",
-    "trips": "Mijn reizen",
+    "trips": "Reizen",
     "assistant": "Assistent",
     "social": "Sociaal",
     "profile": "Profiel",
@@ -119,9 +119,9 @@
     "school_desc": "Het schoolprogramma staat voorop"
   },
   "budget": {
-    "low": "Laag (backpacker)",
+    "low": "Laag",
     "low_desc": "Hostels, lokale supermarkten, gratis musea",
-    "mid": "Midden (smart-casual)",
+    "mid": "Midden",
     "mid_desc": "Hotels met goede prijs-kwaliteit, lokale restaurants, enkele betaalde activiteiten",
     "lux": "Hoog (luxe)",
     "lux_desc": "Boutiquehotels, fine dining, privérondleidingen",

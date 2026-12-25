@@ -43,7 +43,7 @@
   },
   "tabs": {
     "today": "Bugün",
-    "trips": "Seyahatlerim",
+    "trips": "Seyahatler",
     "assistant": "Asistan",
     "social": "Sosyal",
     "profile": "Profil",
@@ -119,11 +119,11 @@
     "school_desc": "Okulun programı esas alınır"
   },
   "budget": {
-    "low": "Düşük (Backpacker)",
+    "low": "Ekonomik",
     "low_desc": "Hostel, yerel market, ücretsiz müzeler",
-    "mid": "Orta (Smart-Casual)",
+    "mid": "Orta",
     "mid_desc": "Uygun oteller, yerel restoranlar, birkaç ücretli aktivite",
-    "lux": "Yüksek (Lüks)",
+    "lux": "Lüks",
     "lux_desc": "Butik oteller, iyi restoranlar, özel turlar",
     "ok": "Bütçeye uygun",
     "near": "Bütçeye yakın",
@@ -574,8 +574,8 @@
     "buyTicket": "Bilet al",
     "reviews_one": "{{formatted}} yorum",
     "reviews_other": "{{formatted}} yorum",
-    "closedPermanently": "Kalıcı olarak kapanmış — bu durağı değiştirmeyi düşün",
-    "closedTemporarily": "Geçici olarak kapalı — gitmeden kontrol et",
+    "closedPermanently": "Kalıcı olarak kapanmış. Bu durağı değiştirmeyi düşün.",
+    "closedTemporarily": "Geçici olarak kapalı. Gitmeden kontrol et.",
     "details": "Fotoğraflar ve ayrıntılar",
     "hours": "Çalışma saatleri",
     "open": "Şu an açık",
@@ -632,7 +632,7 @@
   },
   "translate": {
     "title": "Çeviri",
-    "subtitle": "Konuş, yaz ya da kamerayı tut — Yola çevirsin.",
+    "subtitle": "Konuş, yaz ya da kamerayı tut; Yola çevirsin.",
     "tabs": {
       "conversation": "Konuşma",
       "text": "Metin",
@@ -834,14 +834,14 @@
     "title": "Jet lag planı",
     "noFlightTitle": "Uçuş bulunamadı",
     "noFlightBody": "Uçak biletini ekle; Yola yeni saat dilimine nasıl uyum sağlayacağını planlasın.",
-    "none": "Aynı saat dilimi — jet lag yok",
+    "none": "Aynı saat dilimi, jet lag yok",
     "east_one": "{{count}} saat ileride (doğuya uçuş)",
     "east_other": "{{count}} saat ileride (doğuya uçuş)",
     "west_one": "{{count}} saat geride (batıya uçuş)",
     "west_other": "{{count}} saat geride (batıya uçuş)",
     "recovery_one": "Uyum yaklaşık {{count}} gün sürer",
     "recovery_other": "Uyum yaklaşık {{count}} gün sürer",
-    "noneTip": "Keyfini çıkar — biyolojik saatin değişmiyor.",
+    "noneTip": "Keyfini çıkar, biyolojik saatin değişmiyor.",
     "beforeEast_one": "Uçmadan önceki {{count}} gün 1 saat erken yat ve erken kalk.",
     "beforeEast_other": "Uçmadan önceki {{count}} gün her gün 1 saat erken yat ve erken kalk.",
     "beforeWest_one": "Uçmadan önceki {{count}} gün 1 saat geç yat ve geç kalk.",
@@ -960,7 +960,7 @@
     "cancelAnytime": "İstediğin zaman iptal et",
     "save": "%{{percent}} tasarruf",
     "failed": "Satın alma tamamlanamadı. Tekrar dene.",
-    "continue": "Devam et — {{price}}",
+    "continue": "Devam et ({{price}})",
     "restore": "Satın alımları geri yükle",
     "nothingToRestore": "Geri yüklenecek satın alma yok.",
     "restored": "Satın alımlar geri yüklendi.",
@@ -1540,9 +1540,9 @@
     "day": "{{day}}. gün",
     "dayOf": "Gün {{day}}/{{total}}",
     "startsOn": "{{date}} başlıyor",
-    "noTrip": "Bugün seyahat yok — bu akşam için fikirler Yola'da",
+    "noTrip": "Bugün seyahat yok. Bu akşam için fikirler Yola'da",
     "noPlan": "Planını oluşturmak için Yola'yı aç",
-    "dayDone": "Bugünlük bu kadar — akşamın keyfini çıkar"
+    "dayDone": "Bugünlük bu kadar, akşamın keyfini çıkar"
   },
   "engagement": {
     "tripReminder": {
@@ -1663,7 +1663,7 @@
     "locate": "Konumum",
     "fitAll": "Tüm duraklar",
     "nearby": "Yakında ne var?",
-    "arrivedTitle": "{{title}} — geldin mi?",
+    "arrivedTitle": "{{title}}: geldin mi?",
     "arrivedYes": "Evet, buradayım",
     "notNow": "Şimdi değil",
     "freeDayThis": "Bu gün serbest",
@@ -1684,7 +1684,7 @@
     "act": {
       "go": "Yola çık",
       "arrive": "Vardım",
-      "done": "Bitirdim — sıradaki",
+      "done": "Bitirdim, sıradaki",
       "undo": "Geri al",
       "here": "Zaten buradayım"
     },
@@ -2014,7 +2014,7 @@
     "endsIn": "Bitmesine"
   },
   "building": {
-    "title": "Seyahatiniz oluşturuluyor",
+    "title": "Seyahatin oluşturuluyor",
     "step1": "Tarihlerin ve tercihlerin okunuyor…",
     "step2": "Bütçene uygun yerler seçiliyor…",
     "step3": "Açılış saatleri ve yol süreleri kontrol ediliyor…",

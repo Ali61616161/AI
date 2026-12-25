@@ -43,7 +43,7 @@
   },
   "tabs": {
     "today": "Today",
-    "trips": "My Trips",
+    "trips": "Trips",
     "assistant": "Assistant",
     "social": "Social",
     "profile": "Profile",
@@ -119,9 +119,9 @@
     "school_desc": "Your school's program is the plan"
   },
   "budget": {
-    "low": "Low (Backpacker)",
+    "low": "Low",
     "low_desc": "Hostels, local supermarkets, free museums",
-    "mid": "Mid (Smart-Casual)",
+    "mid": "Medium",
     "mid_desc": "Good-value hotels, local restaurants, a few paid activities",
     "lux": "High (Luxury)",
     "lux_desc": "Boutique hotels, fine dining, private tours",

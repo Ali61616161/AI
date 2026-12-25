@@ -43,7 +43,7 @@
   },
   "tabs": {
     "today": "Hoy",
-    "trips": "Mis viajes",
+    "trips": "Viajes",
     "assistant": "Asistente",
     "social": "Social",
     "profile": "Perfil",
@@ -119,9 +119,9 @@
     "school_desc": "El programa del colegio manda"
   },
   "budget": {
-    "low": "Bajo (Mochilero)",
+    "low": "Bajo",
     "low_desc": "Hostales, supermercados locales, museos gratuitos",
-    "mid": "Medio (Smart-Casual)",
+    "mid": "Medio",
     "mid_desc": "Hoteles asequibles, restaurantes locales, algunas actividades de pago",
     "lux": "Alto (Lujo)",
     "lux_desc": "Hoteles boutique, alta cocina, tours privados",

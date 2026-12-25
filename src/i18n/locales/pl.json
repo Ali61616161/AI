@@ -43,7 +43,7 @@
   },
   "tabs": {
     "today": "Dziś",
-    "trips": "Moje podróże",
+    "trips": "Podróże",
     "assistant": "Asystent",
     "social": "Społeczność",
     "profile": "Profil",
@@ -119,9 +119,9 @@
     "school_desc": "Najważniejszy jest program szkoły"
   },
   "budget": {
-    "low": "Niski (backpacker)",
+    "low": "Niski",
     "low_desc": "Hostele, lokalne supermarkety, bezpłatne muzea",
-    "mid": "Średni (smart-casual)",
+    "mid": "Średni",
     "mid_desc": "Hotele o dobrym stosunku jakości do ceny, lokalne restauracje, kilka płatnych atrakcji",
     "lux": "Wysoki (luksus)",
     "lux_desc": "Hotele butikowe, wykwintna kuchnia, prywatne wycieczki",

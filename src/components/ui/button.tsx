@@ -31,7 +31,7 @@ export function Button({ title, variant = 'primary', size = 'md', icon, loading 
   ) : (
     <View style={styles.row}>
       {icon && <Ionicons name={icon} size={size === 'sm' ? 16 : 18} color={foreground} style={icon.includes('forward') ? flip : undefined} />}
-      <Text variant={size === 'sm' ? 'caption' : 'bodyStrong'} numberOfLines={1} style={[styles.label, { color: foreground }]}>
+      <Text variant={size === 'sm' ? 'caption' : 'bodyStrong'} numberOfLines={2} style={[styles.label, { color: foreground }]}>
         {title}
       </Text>
     </View>
@@ -65,7 +65,8 @@ export function Button({ title, variant = 'primary', size = 'md', icon, loading 
 }
 
 const styles = StyleSheet.create({
-  label: { flexShrink: 1 },
+  // Uzun çeviriler dar düğmede kesilmesin, ikinci satıra insin.
+  label: { flexShrink: 1, textAlign: 'center' },
   base: {
     paddingHorizontal: Spacing.xl,
     borderRadius: Radius.pill,

@@ -29,7 +29,7 @@ export function PreTripTools({ trip }: { trip: TripListItem }) {
           <Tap key={x.key} accessibilityRole="button" accessibilityLabel={x.label} onPress={x.go} scaleTo={0.97} style={styles.cell}>
             <View style={[styles.tile, { backgroundColor: colors.surface, borderColor: colors.border }]}>
               <Ionicons name={x.icon} size={22} color={colors.primary} />
-              <Text variant="caption" numberOfLines={1}>
+              <Text variant="caption" numberOfLines={2}>
                 {x.label}
               </Text>
             </View>

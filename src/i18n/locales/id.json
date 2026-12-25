@@ -43,7 +43,7 @@
   },
   "tabs": {
     "today": "Hari ini",
-    "trips": "Perjalananku",
+    "trips": "Perjalanan",
     "assistant": "Asisten",
     "social": "Sosial",
     "profile": "Profil",
@@ -119,9 +119,9 @@
     "school_desc": "Program sekolah jadi acuan"
   },
   "budget": {
-    "low": "Rendah (backpacker)",
+    "low": "Rendah",
     "low_desc": "Hostel, supermarket lokal, museum gratis",
-    "mid": "Menengah (smart-casual)",
+    "mid": "Menengah",
     "mid_desc": "Hotel bernilai baik, restoran lokal, beberapa aktivitas berbayar",
     "lux": "Tinggi (mewah)",
     "lux_desc": "Hotel butik, restoran mewah, tur privat",

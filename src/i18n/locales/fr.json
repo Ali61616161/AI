@@ -43,7 +43,7 @@
   },
   "tabs": {
     "today": "Aujourd’hui",
-    "trips": "Mes voyages",
+    "trips": "Voyages",
     "assistant": "Assistant",
     "social": "Social",
     "profile": "Profil",
@@ -119,9 +119,9 @@
     "school_desc": "Le programme de l’école d’abord"
   },
   "budget": {
-    "low": "Petit (Backpacker)",
+    "low": "Petit",
     "low_desc": "Auberges, supermarchés locaux, musées gratuits",
-    "mid": "Moyen (Smart-Casual)",
+    "mid": "Moyen",
     "mid_desc": "Hôtels abordables, restaurants locaux, quelques activités payantes",
     "lux": "Élevé (Luxe)",
     "lux_desc": "Hôtels de charme, gastronomie, visites privées",

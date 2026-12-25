@@ -146,7 +146,7 @@ export default function TripScreen() {
         ].map((x) => (
           <Pressable key={x.key} accessibilityRole="button" accessibilityLabel={x.label} onPress={x.onPress} style={[styles.hubTile, { backgroundColor: colors.surface, borderColor: colors.border }]}>
             <Ionicons name={x.icon} size={26} color={x.key === 'sos' ? colors.danger : colors.primary} />
-            <Text variant="caption" numberOfLines={1} style={styles.hubText}>
+            <Text variant="caption" numberOfLines={2} style={styles.hubText}>
               {x.label}
             </Text>
           </Pressable>
@@ -295,8 +295,8 @@ const styles = StyleSheet.create({
   footerRow: { flexDirection: 'row', gap: Spacing.sm },
   flex1: { flex: 1 },
   hub: { flexDirection: 'row', gap: Spacing.sm },
-  hubTile: { flex: 1, alignItems: 'center', gap: Spacing.xs, paddingVertical: Spacing.md, paddingHorizontal: Spacing.xs, borderRadius: Radius.lg, borderWidth: 1 },
-  hubText: { textAlign: 'center' },
+  hubTile: { flex: 1, alignItems: 'center', gap: Spacing.xs, paddingVertical: Spacing.md, paddingHorizontal: 2, borderRadius: Radius.lg, borderWidth: 1 },
+  hubText: { textAlign: 'center', fontSize: 12, lineHeight: 15 },
   reportRow: { flexDirection: 'row', alignItems: 'center', gap: Spacing.md },
   section: { gap: Spacing.md },
   sectionHeader: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: Spacing.md },

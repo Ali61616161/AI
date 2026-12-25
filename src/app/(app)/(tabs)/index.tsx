@@ -199,6 +199,7 @@ const styles = StyleSheet.create({
   loading: { minHeight: 120 },
   rowCenter: { flexDirection: 'row', alignItems: 'center', gap: Spacing.md },
   pills: { flexDirection: 'row', gap: Spacing.sm },
-  pill: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: Spacing.xs, paddingVertical: Spacing.md, paddingHorizontal: Spacing.sm, borderRadius: Radius.xl, borderWidth: StyleSheet.hairlineWidth * 2 },
+  // Simge üstte: yan yanayken "Acil durum", "Übersetzen" gibi yazılar kesiliyordu.
+  pill: { alignItems: 'center', justifyContent: 'center', gap: Spacing.xs, paddingVertical: Spacing.md, paddingHorizontal: Spacing.sm, borderRadius: Radius.xl, borderWidth: StyleSheet.hairlineWidth * 2 },
   pillText: { flexShrink: 1 },
 });
