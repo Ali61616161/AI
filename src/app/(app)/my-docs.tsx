@@ -83,7 +83,7 @@ export default function MyDocsScreen() {
         <ModalHeader title={t('docs.title')} subtitle={t('docs.subtitle')} />
         <Card>
           <Text variant="body">{t('docs.needAccount')}</Text>
-          <Button title={t('profile.createAccount')} variant="secondary" onPress={() => router.push('/sign-in')} />
+          <Button title={t('profile.createAccount')} variant="secondary" onPress={() => router.push({ pathname: '/sign-in', params: { mode: 'signup' } })} />
         </Card>
       </Screen>
     );

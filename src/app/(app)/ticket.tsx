@@ -141,7 +141,7 @@ export default function TicketScreen() {
         <EmptyState icon="cloud-offline-outline" title={t('ticket.serverMissingTitle')} description={t('ticket.serverMissingBody')} />
       ) : !session ? (
         <EmptyState icon="person-circle-outline" title={t('ticket.accountRequiredTitle')} description={t('ticket.accountRequiredBody')}>
-          <Button title={t('profile.createAccount')} onPress={() => router.push('/sign-in')} />
+          <Button title={t('profile.createAccount')} onPress={() => router.push({ pathname: '/sign-in', params: { mode: 'signup' } })} />
         </EmptyState>
       ) : null}
 

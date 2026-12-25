@@ -90,7 +90,12 @@
     "passwordTooShort": "A senha precisa ter pelo menos {{count}} caracteres.",
     "passwordMismatch": "As senhas não coincidem.",
     "savePassword": "Salvar senha",
-    "passwordSaveError": "Não foi possível salvar a senha. Tente de novo."
+    "passwordSaveError": "Não foi possível salvar a senha. Tente de novo.",
+    "tooManyAttempts": "Muitas tentativas. Espere um minuto e tente de novo.",
+    "enterPassword": "Digite sua senha.",
+    "checkSpam": "Se o código não chegar em alguns minutos, confira a pasta de spam.",
+    "codeResent": "Novo código enviado.",
+    "resendIn": "Reenviar código ({{seconds}} s)"
   },
   "onboarding": {
     "companionTitle": "Com quem você vai viajar?",

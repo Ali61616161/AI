@@ -72,8 +72,8 @@
     "passwordSubtitle": "Hesabının e-postası ve şifresiyle giriş yap.",
     "continueWithGoogle": "Google ile devam et",
     "orWithEmail": "veya e-posta ile",
-    "socialError": "Giriş yapılamadı. Lütfen tekrar deneyin.",
-    "acceptFirst": "Lütfen önce koşulları kabul edin.",
+    "socialError": "Giriş yapılamadı. Tekrar dene.",
+    "acceptFirst": "Devam etmek için önce koşulları kabul et.",
     "signUpTitle": "Hesap oluştur",
     "signUpSubtitle": "E-postana 6 haneli bir doğrulama kodu göndereceğiz, ardından şifreni belirleyeceksin.",
     "resetTitle": "Şifreni sıfırla",
@@ -90,7 +90,12 @@
     "passwordTooShort": "Şifre en az {{count}} karakter olmalı.",
     "passwordMismatch": "Şifreler aynı değil.",
     "savePassword": "Şifreyi kaydet",
-    "passwordSaveError": "Şifre kaydedilemedi. Tekrar dene."
+    "passwordSaveError": "Şifre kaydedilemedi. Tekrar dene.",
+    "tooManyAttempts": "Çok sık denedin. Bir dakika bekleyip tekrar dene.",
+    "enterPassword": "Şifreni yaz.",
+    "checkSpam": "Kod birkaç dakika içinde gelmezse spam klasörüne bak.",
+    "codeResent": "Yeni kod gönderildi.",
+    "resendIn": "Kodu tekrar gönder ({{seconds}} sn)"
   },
   "onboarding": {
     "companionTitle": "Kiminle seyahat ediyorsun?",

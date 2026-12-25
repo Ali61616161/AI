@@ -90,7 +90,12 @@
     "passwordTooShort": "Das Passwort muss mindestens {{count}} Zeichen haben.",
     "passwordMismatch": "Die Passwörter stimmen nicht überein.",
     "savePassword": "Passwort speichern",
-    "passwordSaveError": "Passwort konnte nicht gespeichert werden. Bitte erneut versuchen."
+    "passwordSaveError": "Passwort konnte nicht gespeichert werden. Bitte erneut versuchen.",
+    "tooManyAttempts": "Zu viele Versuche. Warte eine Minute und versuche es erneut.",
+    "enterPassword": "Gib dein Passwort ein.",
+    "checkSpam": "Kommt der Code nicht in wenigen Minuten an, sieh im Spam-Ordner nach.",
+    "codeResent": "Neuer Code gesendet.",
+    "resendIn": "Code erneut senden ({{seconds}} s)"
   },
   "onboarding": {
     "companionTitle": "Mit wem reist du?",

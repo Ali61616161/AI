@@ -90,7 +90,12 @@
     "passwordTooShort": "パスワードは{{count}}文字以上にしてください。",
     "passwordMismatch": "パスワードが一致しません。",
     "savePassword": "パスワードを保存",
-    "passwordSaveError": "パスワードを保存できませんでした。もう一度お試しください。"
+    "passwordSaveError": "パスワードを保存できませんでした。もう一度お試しください。",
+    "tooManyAttempts": "試行回数が多すぎます。1分ほど待ってからもう一度お試しください。",
+    "enterPassword": "パスワードを入力してください。",
+    "checkSpam": "数分たってもコードが届かない場合は、迷惑メールフォルダをご確認ください。",
+    "codeResent": "新しいコードを送信しました。",
+    "resendIn": "コードを再送信（{{seconds}}秒）"
   },
   "onboarding": {
     "companionTitle": "誰と旅行しますか？",

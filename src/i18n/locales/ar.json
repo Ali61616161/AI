@@ -90,7 +90,12 @@
     "passwordTooShort": "يجب أن تتكون كلمة المرور من {{count}} أحرف على الأقل.",
     "passwordMismatch": "كلمتا المرور غير متطابقتين.",
     "savePassword": "حفظ كلمة المرور",
-    "passwordSaveError": "تعذّر حفظ كلمة المرور. حاول مرة أخرى."
+    "passwordSaveError": "تعذّر حفظ كلمة المرور. حاول مرة أخرى.",
+    "tooManyAttempts": "محاولات كثيرة. انتظر دقيقة ثم حاول مرة أخرى.",
+    "enterPassword": "أدخل كلمة المرور.",
+    "checkSpam": "إذا لم يصل الرمز خلال دقائق، تحقق من مجلد الرسائل غير المرغوب فيها.",
+    "codeResent": "تم إرسال رمز جديد.",
+    "resendIn": "إعادة إرسال الرمز ({{seconds}} ث)"
   },
   "onboarding": {
     "companionTitle": "مع من تسافر؟",

@@ -160,7 +160,7 @@ export default function PriceWatchScreen() {
 
       {!session ? (
         <EmptyState icon="person-circle-outline" title={t('ticket.accountRequiredTitle')} description={t('ticket.accountRequiredBody')}>
-          <Button title={t('profile.createAccount')} onPress={() => router.push('/sign-in')} />
+          <Button title={t('profile.createAccount')} onPress={() => router.push({ pathname: '/sign-in', params: { mode: 'signup' } })} />
         </EmptyState>
       ) : (
         <>

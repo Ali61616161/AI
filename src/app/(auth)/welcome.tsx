@@ -1,7 +1,7 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { Redirect, router } from 'expo-router';
 import type { ComponentProps } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { StyleSheet, useWindowDimensions, View } from 'react-native';
 import Animated, { FadeInDown } from 'react-native-reanimated';
 import { useTranslation } from 'react-i18next';
 
@@ -23,6 +23,8 @@ const PILLS: { icon: ComponentProps<typeof Ionicons>['name']; key: 'pillRoute' |
 export default function WelcomeScreen() {
   const { t } = useTranslation();
   const { colors } = useTheme();
+  // Küçük telefonda (ör. iPhone SE) metin ve özellikler düğmelerin arkasında kalmasın.
+  const compact = useWindowDimensions().height < 750;
   const introSeen = useSessionStore((s) => s.introSeen);
 
   // İlk açılışta önce tanıtım slaytları gösterilir.
@@ -32,7 +34,8 @@ export default function WelcomeScreen() {
     <Screen
       footer={
         <>
-          <Button title={t('welcome.getStarted')} icon="arrow-forward" onPress={() => router.push('/sign-in')} />
+          <Button title={t('welcome.getStarted')} icon="arrow-forward" onPress={() => router.push({ pathname: '/sign-in', params: { mode: 'signup' } })} />
+          <Button title={t('auth.haveAccount')} variant="ghost" size="sm" onPress={() => router.push('/sign-in')} />
           <Text variant="caption" color="textMuted" style={styles.legal}>
             {t('consent.guestNote')}{' '}
             <Text variant="caption" color="textSecondary" style={styles.link} onPress={() => router.push({ pathname: '/legal', params: { doc: 'terms' } })}>
@@ -42,7 +45,7 @@ export default function WelcomeScreen() {
         </>
       }>
       <Animated.View entering={FadeInDown.duration(700)} style={styles.hero}>
-        <OrbitHero size={260} />
+        <OrbitHero size={compact ? 150 : 260} />
       </Animated.View>
 
       <Animated.View entering={FadeInDown.delay(120).duration(600)} style={styles.section}>

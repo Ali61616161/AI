@@ -90,7 +90,12 @@
     "passwordTooShort": "Password must be at least {{count}} characters.",
     "passwordMismatch": "Passwords don't match.",
     "savePassword": "Save password",
-    "passwordSaveError": "Couldn't save the password. Try again."
+    "passwordSaveError": "Couldn't save the password. Try again.",
+    "tooManyAttempts": "Too many attempts. Wait a minute and try again.",
+    "enterPassword": "Enter your password.",
+    "checkSpam": "If the code doesn't arrive in a few minutes, check your spam folder.",
+    "codeResent": "New code sent.",
+    "resendIn": "Resend code ({{seconds}}s)"
   },
   "onboarding": {
     "companionTitle": "Who are you traveling with?",

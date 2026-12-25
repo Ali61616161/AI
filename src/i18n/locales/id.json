@@ -90,7 +90,12 @@
     "passwordTooShort": "Kata sandi minimal {{count}} karakter.",
     "passwordMismatch": "Kata sandi tidak cocok.",
     "savePassword": "Simpan kata sandi",
-    "passwordSaveError": "Tidak bisa menyimpan kata sandi. Coba lagi."
+    "passwordSaveError": "Tidak bisa menyimpan kata sandi. Coba lagi.",
+    "tooManyAttempts": "Terlalu banyak percobaan. Tunggu satu menit lalu coba lagi.",
+    "enterPassword": "Masukkan kata sandimu.",
+    "checkSpam": "Jika kode belum tiba dalam beberapa menit, periksa folder spam.",
+    "codeResent": "Kode baru terkirim.",
+    "resendIn": "Kirim ulang kode ({{seconds}} dtk)"
   },
   "onboarding": {
     "companionTitle": "Kamu bepergian dengan siapa?",

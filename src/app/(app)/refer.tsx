@@ -35,7 +35,7 @@ export default function ReferScreen() {
         <ModalHeader title={t('referral.title')} subtitle={t('referral.subtitle')} />
         <Card>
           <Text variant="body">{t('referral.needAccount')}</Text>
-          <Button title={t('profile.createAccount')} variant="secondary" onPress={() => router.push('/sign-in')} />
+          <Button title={t('profile.createAccount')} variant="secondary" onPress={() => router.push({ pathname: '/sign-in', params: { mode: 'signup' } })} />
         </Card>
       </Screen>
     );

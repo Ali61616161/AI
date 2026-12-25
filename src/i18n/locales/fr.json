@@ -90,7 +90,12 @@
     "passwordTooShort": "Le mot de passe doit contenir au moins {{count}} caractères.",
     "passwordMismatch": "Les mots de passe ne correspondent pas.",
     "savePassword": "Enregistrer le mot de passe",
-    "passwordSaveError": "Impossible d'enregistrer le mot de passe. Réessaie."
+    "passwordSaveError": "Impossible d'enregistrer le mot de passe. Réessaie.",
+    "tooManyAttempts": "Trop de tentatives. Patiente une minute et réessaie.",
+    "enterPassword": "Saisis ton mot de passe.",
+    "checkSpam": "Si le code n’arrive pas d’ici quelques minutes, vérifie tes spams.",
+    "codeResent": "Nouveau code envoyé.",
+    "resendIn": "Renvoyer le code ({{seconds}} s)"
   },
   "onboarding": {
     "companionTitle": "Avec qui voyages-tu ?",

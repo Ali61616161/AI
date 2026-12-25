@@ -90,7 +90,12 @@
     "passwordTooShort": "Hasło musi mieć co najmniej {{count}} znaków.",
     "passwordMismatch": "Hasła nie są takie same.",
     "savePassword": "Zapisz hasło",
-    "passwordSaveError": "Nie udało się zapisać hasła. Spróbuj ponownie."
+    "passwordSaveError": "Nie udało się zapisać hasła. Spróbuj ponownie.",
+    "tooManyAttempts": "Zbyt wiele prób. Odczekaj minutę i spróbuj ponownie.",
+    "enterPassword": "Wpisz hasło.",
+    "checkSpam": "Jeśli kod nie dotrze w ciągu kilku minut, sprawdź folder ze spamem.",
+    "codeResent": "Wysłano nowy kod.",
+    "resendIn": "Wyślij kod ponownie ({{seconds}} s)"
   },
   "onboarding": {
     "companionTitle": "Z kim podróżujesz?",

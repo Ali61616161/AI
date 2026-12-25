@@ -90,7 +90,12 @@
     "passwordTooShort": "Het wachtwoord moet minstens {{count}} tekens hebben.",
     "passwordMismatch": "De wachtwoorden komen niet overeen.",
     "savePassword": "Wachtwoord opslaan",
-    "passwordSaveError": "Het wachtwoord kon niet worden opgeslagen. Probeer het opnieuw."
+    "passwordSaveError": "Het wachtwoord kon niet worden opgeslagen. Probeer het opnieuw.",
+    "tooManyAttempts": "Te veel pogingen. Wacht een minuut en probeer het opnieuw.",
+    "enterPassword": "Vul je wachtwoord in.",
+    "checkSpam": "Komt de code niet binnen een paar minuten aan? Kijk dan in je spammap.",
+    "codeResent": "Nieuwe code verstuurd.",
+    "resendIn": "Code opnieuw sturen ({{seconds}} s)"
   },
   "onboarding": {
     "companionTitle": "Met wie ga je reizen?",
