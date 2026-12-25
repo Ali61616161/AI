@@ -2,7 +2,7 @@ import Ionicons from '@expo/vector-icons/Ionicons';
 import { LinearGradient } from 'expo-linear-gradient';
 import { router, type Href } from 'expo-router';
 import type { ComponentProps } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { ActivityIndicator, StyleSheet, View } from 'react-native';
 import Animated, { FadeInDown } from 'react-native-reanimated';
 import { useTranslation } from 'react-i18next';
 
@@ -10,10 +10,12 @@ import { AskYolaBar } from '@/features/assistant/ask-bar';
 import { Button } from '@/components/ui/button';
 import { DirIcon } from '@/components/ui/dir-icon';
 import { Card } from '@/components/ui/card';
+import { EmptyState } from '@/components/ui/empty-state';
 import { IconBadge } from '@/components/ui/icon-badge';
 import { Screen } from '@/components/ui/screen';
 import { Tap } from '@/components/ui/tap';
 import { Text } from '@/components/ui/text';
+import { tripListState } from '@/features/trips/list-state';
 import { useTrips } from '@/features/trips/queries';
 import { PreTripTools } from '@/features/trips/pre-trip-tools';
 import { TripBrief } from '@/features/trips/trip-brief';
@@ -44,9 +46,13 @@ export default function TodayScreen() {
   const { t, i18n } = useTranslation();
   const { colors } = useTheme();
   const session = useSessionStore((s) => s.session);
-  const { data: trips } = useTrips();
+  const tripsQuery = useTrips();
+  const { data: trips } = tripsQuery;
+  const listState = tripListState(tripsQuery);
   const today = todayIsoDate();
   const nextTrip = trips?.find((trip) => (trip.end_date ?? trip.start_date ?? today) >= today);
+  // Liste henüz bilinmiyorken "seyahatin yok" denmez.
+  const noTrip = listState === 'ready' && !nextTrip;
   // Son 30 günde biten ve henüz raporu oluşturulmamış seyahat.
   const monthAgo = isoDateDaysAgo(30);
   const endedTrip = trips?.find((trip) => trip.end_date && trip.end_date < today && trip.end_date >= monthAgo && trip.status !== 'completed');
@@ -92,6 +98,14 @@ export default function TodayScreen() {
         <Animated.View entering={enter(1)}>
           <TripCard trip={nextTrip} highlight />
         </Animated.View>
+      ) : listState === 'loading' ? (
+        <Card padding={Spacing.xl}>
+          <ActivityIndicator color={colors.primary} accessibilityLabel={t('common.loading')} style={styles.loading} />
+        </Card>
+      ) : listState === 'failed' ? (
+        <EmptyState icon="cloud-offline-outline" title={t('trips.loadFailed')} description={t('ticket.errors.network')}>
+          <Button title={t('common.retry')} variant="secondary" onPress={() => tripsQuery.refetch()} />
+        </EmptyState>
       ) : (
         <Animated.View entering={enter(1)}>
           <Card variant="glow" padding={Spacing.xl}>
@@ -140,14 +154,14 @@ export default function TodayScreen() {
       )}
 
       {/* Seyahat yokken ya da çok uzaktayken: yaşanılan şehirden en ucuz uçuş fırsatları. */}
-      {(!nextTrip || phase === 'far') && (
+      {(noTrip || phase === 'far') && (
         <Animated.View entering={enter(2)}>
           <DealsSection />
         </Animated.View>
       )}
 
       {/* İkinci ana özellik: bulunduğun şehirde bu akşam ne yapılır. Seyahat yokken öne çıkar. */}
-      {!nextTrip && (
+      {noTrip && (
         <Animated.View entering={enter(3)}>
           <MyCitySection />
         </Animated.View>
@@ -182,6 +196,7 @@ const styles = StyleSheet.create({
   white: { color: '#FFFFFF' },
   section: { gap: Spacing.md },
   flex: { flex: 1 },
+  loading: { minHeight: 120 },
   rowCenter: { flexDirection: 'row', alignItems: 'center', gap: Spacing.md },
   pills: { flexDirection: 'row', gap: Spacing.sm },
   pill: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: Spacing.xs, paddingVertical: Spacing.md, paddingHorizontal: Spacing.sm, borderRadius: Radius.xl, borderWidth: StyleSheet.hairlineWidth * 2 },

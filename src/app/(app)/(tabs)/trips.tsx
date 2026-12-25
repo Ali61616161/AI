@@ -7,6 +7,7 @@ import { Button } from '@/components/ui/button';
 import { EmptyState } from '@/components/ui/empty-state';
 import { Screen } from '@/components/ui/screen';
 import { Text } from '@/components/ui/text';
+import { tripListState } from '@/features/trips/list-state';
 import { useTrips } from '@/features/trips/queries';
 import { TripCard } from '@/features/trips/trip-card';
 import { todayIsoDate } from '@/lib/format';
@@ -20,7 +21,9 @@ export default function TripsScreen() {
   const { t } = useTranslation();
   const { colors } = useTheme();
   const [segment, setSegment] = useState<Segment>('upcoming');
-  const { data: trips, isLoading, isError, refetch } = useTrips();
+  const tripsQuery = useTrips();
+  const { data: trips, refetch } = tripsQuery;
+  const listState = tripListState(tripsQuery);
 
   const today = todayIsoDate();
   const isPast = (end: string | null) => Boolean(end && end < today);
@@ -51,9 +54,9 @@ export default function TripsScreen() {
         })}
       </View>
 
-      {isLoading ? (
+      {listState === 'loading' ? (
         <ActivityIndicator color={colors.primary} />
-      ) : isError ? (
+      ) : listState === 'failed' ? (
         <EmptyState icon="cloud-offline-outline" title={t('trips.loadFailed')} description={t('ticket.errors.network')}>
           <Button title={t('common.retry')} variant="secondary" onPress={() => refetch()} />
         </EmptyState>

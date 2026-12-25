@@ -200,8 +200,8 @@ export default function PaywallScreen() {
         {t(Platform.OS === 'ios' ? 'paywall.legalIos' : 'paywall.legalAndroid')}
       </Text>
       <View style={styles.row}>
-        <Button title={t('legal.terms')} variant="ghost" onPress={() => router.push({ pathname: '/legal', params: { doc: 'terms' } })} />
-        <Button title={t('legal.privacy')} variant="ghost" onPress={() => router.push({ pathname: '/legal', params: { doc: 'privacy' } })} />
+        <Button title={t('legal.terms')} variant="ghost" size="sm" onPress={() => router.push({ pathname: '/legal', params: { doc: 'terms' } })} />
+        <Button title={t('legal.privacy')} variant="ghost" size="sm" onPress={() => router.push({ pathname: '/legal', params: { doc: 'privacy' } })} />
       </View>
     </Screen>
   );
